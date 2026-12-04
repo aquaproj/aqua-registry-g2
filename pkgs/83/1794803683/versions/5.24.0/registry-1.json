@@ -1,0 +1,82 @@
+{
+  "published_at": "2026-10-30T15:17:57Z",
+  "assets": [
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "timmo001",
+      "repo_name": "system-bridge",
+      "repo_id": 337043865,
+      "asset": "system-bridge-5.24.0-linux-x86_64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "2d52b49e120b44d435377f80b7dbf0c2e4a4fa2b0a12bb1b388aefd4fec3f83b",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "system-bridge",
+          "src": "system-bridge"
+        }
+      ],
+      "github_artifact_attestations": {
+        "signer_workflow": "timmo001/system-bridge/.github/workflows/build-and-package-application.yml",
+        "source_ref": "refs/tags/5.24.0",
+        "source_digest": "fc49ab2720e3ed804f8b0a7955513808e5f901e4",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "timmo001",
+      "repo_name": "system-bridge",
+      "repo_id": 337043865,
+      "asset": "system-bridge-5.24.0-windows-x86_64.zip",
+      "format": "zip",
+      "checksum": "a4d4169b8819306f4f3bfa92b813a792a8f2e3fc646abebf162138183c605d22",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "system-bridge",
+          "src": "system-bridge.exe"
+        }
+      ],
+      "github_artifact_attestations": {
+        "signer_workflow": "timmo001/system-bridge/.github/workflows/build-and-package-application.yml",
+        "source_ref": "refs/tags/5.24.0",
+        "source_digest": "fc49ab2720e3ed804f8b0a7955513808e5f901e4",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
+      "type": "github_release",
+      "repo_owner": "timmo001",
+      "repo_name": "system-bridge",
+      "repo_id": 337043865,
+      "asset": "system-bridge-5.24.0-windows-x86_64.zip",
+      "format": "zip",
+      "checksum": "a4d4169b8819306f4f3bfa92b813a792a8f2e3fc646abebf162138183c605d22",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "system-bridge",
+          "src": "system-bridge.exe"
+        }
+      ],
+      "github_artifact_attestations": {
+        "signer_workflow": "timmo001/system-bridge/.github/workflows/build-and-package-application.yml",
+        "source_ref": "refs/tags/5.24.0",
+        "source_digest": "fc49ab2720e3ed804f8b0a7955513808e5f901e4",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    }
+  ]
+}
