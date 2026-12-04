@@ -1,0 +1,97 @@
+{
+  "published_at": "2026-12-03T05:39:33Z",
+  "assets": [
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "containerd",
+      "repo_name": "containerd",
+      "repo_id": 46089560,
+      "asset": "containerd-static-2.3.8-linux-amd64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "d48f59cc73527a4f3f212e24004ff31e6819515ee0e96f289a3fbd7201c4fda6",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "containerd",
+          "src": "bin/containerd"
+        },
+        {
+          "name": "containerd-shim-runc-v2",
+          "src": "bin/containerd-shim-runc-v2"
+        },
+        {
+          "name": "containerd-stress",
+          "src": "bin/containerd-stress"
+        },
+        {
+          "name": "ctr",
+          "src": "bin/ctr"
+        }
+      ],
+      "cosign": {
+        "bundle": {
+          "type": "github_release",
+          "asset": "containerd-2.3.8-attestation.intoto.jsonl"
+        },
+        "certificate_identity": "https://github.com/containerd/containerd/.github/workflows/release.yml@refs/tags/v2.3.8",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com"
+      },
+      "github_artifact_attestations": {
+        "signer_workflow": "containerd/containerd/.github/workflows/release.yml",
+        "source_ref": "refs/tags/v2.3.8",
+        "source_digest": "016b29729935b9c36a2c20a88ec3a648f8550e2f",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "containerd",
+      "repo_name": "containerd",
+      "repo_id": 46089560,
+      "asset": "containerd-static-2.3.8-linux-arm64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "5bd23eb06ec158d5aa19ef54ea7e6061971bdea86fb041869bd8713e8483eef0",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "containerd",
+          "src": "bin/containerd"
+        },
+        {
+          "name": "containerd-shim-runc-v2",
+          "src": "bin/containerd-shim-runc-v2"
+        },
+        {
+          "name": "containerd-stress",
+          "src": "bin/containerd-stress"
+        },
+        {
+          "name": "ctr",
+          "src": "bin/ctr"
+        }
+      ],
+      "cosign": {
+        "bundle": {
+          "type": "github_release",
+          "asset": "containerd-2.3.8-attestation.intoto.jsonl"
+        },
+        "certificate_identity": "https://github.com/containerd/containerd/.github/workflows/release.yml@refs/tags/v2.3.8",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com"
+      },
+      "github_artifact_attestations": {
+        "signer_workflow": "containerd/containerd/.github/workflows/release.yml",
+        "source_ref": "refs/tags/v2.3.8",
+        "source_digest": "016b29729935b9c36a2c20a88ec3a648f8550e2f",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    }
+  ]
+}
