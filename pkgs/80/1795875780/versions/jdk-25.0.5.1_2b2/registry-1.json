@@ -2,18 +2,553 @@
   "published_at": "2026-11-18T19:34:09Z",
   "assets": [
     {
-      "os": "linux",
+      "os": "darwin",
       "arch": "amd64",
-      "variants": {
-        "libc": "glibc"
-      },
       "type": "github_release",
       "repo_owner": "adoptium",
       "repo_name": "temurin25-binaries",
       "repo_id": 901810329,
-      "asset": "OpenJDK25U-static-libs-glibc_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+      "asset": "OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz",
       "format": "tar.gz",
-      "checksum": "ebfa52c95f02d42027a571e931dbae91a9a0a043c4761eb53919699423af024e",
+      "checksum": "b4b96fb7b9babd1b4faab1238e1835d0d7dd77b0690d220643c749a9ac00db36",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "jar",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jar"
+        },
+        {
+          "name": "jarsigner",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jarsigner"
+        },
+        {
+          "name": "java",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/java"
+        },
+        {
+          "name": "javac",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/javac"
+        },
+        {
+          "name": "javadoc",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/javadoc"
+        },
+        {
+          "name": "javap",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/javap"
+        },
+        {
+          "name": "jcmd",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jcmd"
+        },
+        {
+          "name": "jconsole",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jconsole"
+        },
+        {
+          "name": "jdb",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jdb"
+        },
+        {
+          "name": "jdeprscan",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jdeprscan"
+        },
+        {
+          "name": "jdeps",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jdeps"
+        },
+        {
+          "name": "jfr",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jfr"
+        },
+        {
+          "name": "jhsdb",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jhsdb"
+        },
+        {
+          "name": "jimage",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jimage"
+        },
+        {
+          "name": "jinfo",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jinfo"
+        },
+        {
+          "name": "jlink",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jlink"
+        },
+        {
+          "name": "jmap",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jmap"
+        },
+        {
+          "name": "jmod",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jmod"
+        },
+        {
+          "name": "jnativescan",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jnativescan"
+        },
+        {
+          "name": "jpackage",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jpackage"
+        },
+        {
+          "name": "jps",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jps"
+        },
+        {
+          "name": "jrunscript",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jrunscript"
+        },
+        {
+          "name": "jshell",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jshell"
+        },
+        {
+          "name": "jstack",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jstack"
+        },
+        {
+          "name": "jstat",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jstat"
+        },
+        {
+          "name": "jstatd",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jstatd"
+        },
+        {
+          "name": "jwebserver",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jwebserver"
+        },
+        {
+          "name": "keytool",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/keytool"
+        },
+        {
+          "name": "rmiregistry",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/rmiregistry"
+        },
+        {
+          "name": "serialver",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/serialver"
+        }
+      ]
+    },
+    {
+      "os": "darwin",
+      "arch": "arm64",
+      "type": "github_release",
+      "repo_owner": "adoptium",
+      "repo_name": "temurin25-binaries",
+      "repo_id": 901810329,
+      "asset": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+      "format": "tar.gz",
+      "checksum": "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "jar",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jar"
+        },
+        {
+          "name": "jarsigner",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jarsigner"
+        },
+        {
+          "name": "java",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/java"
+        },
+        {
+          "name": "javac",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/javac"
+        },
+        {
+          "name": "javadoc",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/javadoc"
+        },
+        {
+          "name": "javap",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/javap"
+        },
+        {
+          "name": "jcmd",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jcmd"
+        },
+        {
+          "name": "jconsole",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jconsole"
+        },
+        {
+          "name": "jdb",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jdb"
+        },
+        {
+          "name": "jdeprscan",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jdeprscan"
+        },
+        {
+          "name": "jdeps",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jdeps"
+        },
+        {
+          "name": "jfr",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jfr"
+        },
+        {
+          "name": "jhsdb",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jhsdb"
+        },
+        {
+          "name": "jimage",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jimage"
+        },
+        {
+          "name": "jinfo",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jinfo"
+        },
+        {
+          "name": "jlink",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jlink"
+        },
+        {
+          "name": "jmap",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jmap"
+        },
+        {
+          "name": "jmod",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jmod"
+        },
+        {
+          "name": "jnativescan",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jnativescan"
+        },
+        {
+          "name": "jpackage",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jpackage"
+        },
+        {
+          "name": "jps",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jps"
+        },
+        {
+          "name": "jrunscript",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jrunscript"
+        },
+        {
+          "name": "jshell",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jshell"
+        },
+        {
+          "name": "jstack",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jstack"
+        },
+        {
+          "name": "jstat",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jstat"
+        },
+        {
+          "name": "jstatd",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jstatd"
+        },
+        {
+          "name": "jwebserver",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/jwebserver"
+        },
+        {
+          "name": "keytool",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/keytool"
+        },
+        {
+          "name": "rmiregistry",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/rmiregistry"
+        },
+        {
+          "name": "serialver",
+          "src": "jdk-25.0.5.1+2/Contents/Home/bin/serialver"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "adoptium",
+      "repo_name": "temurin25-binaries",
+      "repo_id": 901810329,
+      "asset": "OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+      "format": "tar.gz",
+      "checksum": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "jar",
+          "src": "jdk-25.0.5.1+2/bin/jar"
+        },
+        {
+          "name": "jarsigner",
+          "src": "jdk-25.0.5.1+2/bin/jarsigner"
+        },
+        {
+          "name": "java",
+          "src": "jdk-25.0.5.1+2/bin/java"
+        },
+        {
+          "name": "javac",
+          "src": "jdk-25.0.5.1+2/bin/javac"
+        },
+        {
+          "name": "javadoc",
+          "src": "jdk-25.0.5.1+2/bin/javadoc"
+        },
+        {
+          "name": "javap",
+          "src": "jdk-25.0.5.1+2/bin/javap"
+        },
+        {
+          "name": "jcmd",
+          "src": "jdk-25.0.5.1+2/bin/jcmd"
+        },
+        {
+          "name": "jconsole",
+          "src": "jdk-25.0.5.1+2/bin/jconsole"
+        },
+        {
+          "name": "jdb",
+          "src": "jdk-25.0.5.1+2/bin/jdb"
+        },
+        {
+          "name": "jdeprscan",
+          "src": "jdk-25.0.5.1+2/bin/jdeprscan"
+        },
+        {
+          "name": "jdeps",
+          "src": "jdk-25.0.5.1+2/bin/jdeps"
+        },
+        {
+          "name": "jfr",
+          "src": "jdk-25.0.5.1+2/bin/jfr"
+        },
+        {
+          "name": "jhsdb",
+          "src": "jdk-25.0.5.1+2/bin/jhsdb"
+        },
+        {
+          "name": "jimage",
+          "src": "jdk-25.0.5.1+2/bin/jimage"
+        },
+        {
+          "name": "jinfo",
+          "src": "jdk-25.0.5.1+2/bin/jinfo"
+        },
+        {
+          "name": "jlink",
+          "src": "jdk-25.0.5.1+2/bin/jlink"
+        },
+        {
+          "name": "jmap",
+          "src": "jdk-25.0.5.1+2/bin/jmap"
+        },
+        {
+          "name": "jmod",
+          "src": "jdk-25.0.5.1+2/bin/jmod"
+        },
+        {
+          "name": "jnativescan",
+          "src": "jdk-25.0.5.1+2/bin/jnativescan"
+        },
+        {
+          "name": "jpackage",
+          "src": "jdk-25.0.5.1+2/bin/jpackage"
+        },
+        {
+          "name": "jps",
+          "src": "jdk-25.0.5.1+2/bin/jps"
+        },
+        {
+          "name": "jrunscript",
+          "src": "jdk-25.0.5.1+2/bin/jrunscript"
+        },
+        {
+          "name": "jshell",
+          "src": "jdk-25.0.5.1+2/bin/jshell"
+        },
+        {
+          "name": "jstack",
+          "src": "jdk-25.0.5.1+2/bin/jstack"
+        },
+        {
+          "name": "jstat",
+          "src": "jdk-25.0.5.1+2/bin/jstat"
+        },
+        {
+          "name": "jstatd",
+          "src": "jdk-25.0.5.1+2/bin/jstatd"
+        },
+        {
+          "name": "jwebserver",
+          "src": "jdk-25.0.5.1+2/bin/jwebserver"
+        },
+        {
+          "name": "keytool",
+          "src": "jdk-25.0.5.1+2/bin/keytool"
+        },
+        {
+          "name": "rmiregistry",
+          "src": "jdk-25.0.5.1+2/bin/rmiregistry"
+        },
+        {
+          "name": "serialver",
+          "src": "jdk-25.0.5.1+2/bin/serialver"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "musl",
+      "type": "github_release",
+      "repo_owner": "adoptium",
+      "repo_name": "temurin25-binaries",
+      "repo_id": 901810329,
+      "asset": "OpenJDK25U-jdk_x64_alpine-linux_hotspot_25.0.5.1_2.tar.gz",
+      "format": "tar.gz",
+      "checksum": "dbd75c6332ad995d20b6e25624b84652ef332d6babee4e9ddac3f36ee38d57be",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "jar",
+          "src": "jdk-25.0.5.1+2/bin/jar"
+        },
+        {
+          "name": "jarsigner",
+          "src": "jdk-25.0.5.1+2/bin/jarsigner"
+        },
+        {
+          "name": "java",
+          "src": "jdk-25.0.5.1+2/bin/java"
+        },
+        {
+          "name": "javac",
+          "src": "jdk-25.0.5.1+2/bin/javac"
+        },
+        {
+          "name": "javadoc",
+          "src": "jdk-25.0.5.1+2/bin/javadoc"
+        },
+        {
+          "name": "javap",
+          "src": "jdk-25.0.5.1+2/bin/javap"
+        },
+        {
+          "name": "jcmd",
+          "src": "jdk-25.0.5.1+2/bin/jcmd"
+        },
+        {
+          "name": "jdb",
+          "src": "jdk-25.0.5.1+2/bin/jdb"
+        },
+        {
+          "name": "jdeprscan",
+          "src": "jdk-25.0.5.1+2/bin/jdeprscan"
+        },
+        {
+          "name": "jdeps",
+          "src": "jdk-25.0.5.1+2/bin/jdeps"
+        },
+        {
+          "name": "jfr",
+          "src": "jdk-25.0.5.1+2/bin/jfr"
+        },
+        {
+          "name": "jhsdb",
+          "src": "jdk-25.0.5.1+2/bin/jhsdb"
+        },
+        {
+          "name": "jimage",
+          "src": "jdk-25.0.5.1+2/bin/jimage"
+        },
+        {
+          "name": "jinfo",
+          "src": "jdk-25.0.5.1+2/bin/jinfo"
+        },
+        {
+          "name": "jlink",
+          "src": "jdk-25.0.5.1+2/bin/jlink"
+        },
+        {
+          "name": "jmap",
+          "src": "jdk-25.0.5.1+2/bin/jmap"
+        },
+        {
+          "name": "jmod",
+          "src": "jdk-25.0.5.1+2/bin/jmod"
+        },
+        {
+          "name": "jnativescan",
+          "src": "jdk-25.0.5.1+2/bin/jnativescan"
+        },
+        {
+          "name": "jpackage",
+          "src": "jdk-25.0.5.1+2/bin/jpackage"
+        },
+        {
+          "name": "jps",
+          "src": "jdk-25.0.5.1+2/bin/jps"
+        },
+        {
+          "name": "jrunscript",
+          "src": "jdk-25.0.5.1+2/bin/jrunscript"
+        },
+        {
+          "name": "jshell",
+          "src": "jdk-25.0.5.1+2/bin/jshell"
+        },
+        {
+          "name": "jstack",
+          "src": "jdk-25.0.5.1+2/bin/jstack"
+        },
+        {
+          "name": "jstat",
+          "src": "jdk-25.0.5.1+2/bin/jstat"
+        },
+        {
+          "name": "jstatd",
+          "src": "jdk-25.0.5.1+2/bin/jstatd"
+        },
+        {
+          "name": "jwebserver",
+          "src": "jdk-25.0.5.1+2/bin/jwebserver"
+        },
+        {
+          "name": "keytool",
+          "src": "jdk-25.0.5.1+2/bin/keytool"
+        },
+        {
+          "name": "rmiregistry",
+          "src": "jdk-25.0.5.1+2/bin/rmiregistry"
+        },
+        {
+          "name": "serialver",
+          "src": "jdk-25.0.5.1+2/bin/serialver"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "adoptium",
+      "repo_name": "temurin25-binaries",
+      "repo_id": 901810329,
+      "asset": "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz",
+      "format": "tar.gz",
+      "checksum": "c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984",
       "checksum_algorithm": "sha256",
       "files": [
         {
@@ -142,15 +677,16 @@
       "os": "linux",
       "arch": "arm64",
       "variants": {
-        "libc": "glibc"
+        "libc": "musl"
       },
+      "linked_libc": "musl",
       "type": "github_release",
       "repo_owner": "adoptium",
       "repo_name": "temurin25-binaries",
       "repo_id": 901810329,
-      "asset": "OpenJDK25U-static-libs-glibc_aarch64_linux_hotspot_25.0.5.1_2.tar.gz",
+      "asset": "OpenJDK25U-jdk_aarch64_alpine-linux_hotspot_25.0.5.1_2.tar.gz",
       "format": "tar.gz",
-      "checksum": "de1b060225db74300a3b4c65df3b7ca1230f59da4dd7ecb4d423bb88f1277620",
+      "checksum": "0501ef55ea9ec19b14987def7a73e044cd1748f7f3b97237b49007d387a84a1a",
       "checksum_algorithm": "sha256",
       "files": [
         {
@@ -180,10 +716,6 @@
         {
           "name": "jcmd",
           "src": "jdk-25.0.5.1+2/bin/jcmd"
-        },
-        {
-          "name": "jconsole",
-          "src": "jdk-25.0.5.1+2/bin/jconsole"
         },
         {
           "name": "jdb",
@@ -272,6 +804,331 @@
         {
           "name": "serialver",
           "src": "jdk-25.0.5.1+2/bin/serialver"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "adoptium",
+      "repo_name": "temurin25-binaries",
+      "repo_id": 901810329,
+      "asset": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+      "format": "zip",
+      "checksum": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "jabswitch",
+          "src": "jdk-25.0.5.1+2/bin/jabswitch.exe"
+        },
+        {
+          "name": "jaccessinspector",
+          "src": "jdk-25.0.5.1+2/bin/jaccessinspector.exe"
+        },
+        {
+          "name": "jaccesswalker",
+          "src": "jdk-25.0.5.1+2/bin/jaccesswalker.exe"
+        },
+        {
+          "name": "jar",
+          "src": "jdk-25.0.5.1+2/bin/jar.exe"
+        },
+        {
+          "name": "jarsigner",
+          "src": "jdk-25.0.5.1+2/bin/jarsigner.exe"
+        },
+        {
+          "name": "java",
+          "src": "jdk-25.0.5.1+2/bin/java.exe"
+        },
+        {
+          "name": "javac",
+          "src": "jdk-25.0.5.1+2/bin/javac.exe"
+        },
+        {
+          "name": "javadoc",
+          "src": "jdk-25.0.5.1+2/bin/javadoc.exe"
+        },
+        {
+          "name": "javap",
+          "src": "jdk-25.0.5.1+2/bin/javap.exe"
+        },
+        {
+          "name": "javaw",
+          "src": "jdk-25.0.5.1+2/bin/javaw.exe"
+        },
+        {
+          "name": "jcmd",
+          "src": "jdk-25.0.5.1+2/bin/jcmd.exe"
+        },
+        {
+          "name": "jconsole",
+          "src": "jdk-25.0.5.1+2/bin/jconsole.exe"
+        },
+        {
+          "name": "jdb",
+          "src": "jdk-25.0.5.1+2/bin/jdb.exe"
+        },
+        {
+          "name": "jdeprscan",
+          "src": "jdk-25.0.5.1+2/bin/jdeprscan.exe"
+        },
+        {
+          "name": "jdeps",
+          "src": "jdk-25.0.5.1+2/bin/jdeps.exe"
+        },
+        {
+          "name": "jfr",
+          "src": "jdk-25.0.5.1+2/bin/jfr.exe"
+        },
+        {
+          "name": "jhsdb",
+          "src": "jdk-25.0.5.1+2/bin/jhsdb.exe"
+        },
+        {
+          "name": "jimage",
+          "src": "jdk-25.0.5.1+2/bin/jimage.exe"
+        },
+        {
+          "name": "jinfo",
+          "src": "jdk-25.0.5.1+2/bin/jinfo.exe"
+        },
+        {
+          "name": "jlink",
+          "src": "jdk-25.0.5.1+2/bin/jlink.exe"
+        },
+        {
+          "name": "jmap",
+          "src": "jdk-25.0.5.1+2/bin/jmap.exe"
+        },
+        {
+          "name": "jmod",
+          "src": "jdk-25.0.5.1+2/bin/jmod.exe"
+        },
+        {
+          "name": "jnativescan",
+          "src": "jdk-25.0.5.1+2/bin/jnativescan.exe"
+        },
+        {
+          "name": "jpackage",
+          "src": "jdk-25.0.5.1+2/bin/jpackage.exe"
+        },
+        {
+          "name": "jps",
+          "src": "jdk-25.0.5.1+2/bin/jps.exe"
+        },
+        {
+          "name": "jrunscript",
+          "src": "jdk-25.0.5.1+2/bin/jrunscript.exe"
+        },
+        {
+          "name": "jshell",
+          "src": "jdk-25.0.5.1+2/bin/jshell.exe"
+        },
+        {
+          "name": "jstack",
+          "src": "jdk-25.0.5.1+2/bin/jstack.exe"
+        },
+        {
+          "name": "jstat",
+          "src": "jdk-25.0.5.1+2/bin/jstat.exe"
+        },
+        {
+          "name": "jstatd",
+          "src": "jdk-25.0.5.1+2/bin/jstatd.exe"
+        },
+        {
+          "name": "jwebserver",
+          "src": "jdk-25.0.5.1+2/bin/jwebserver.exe"
+        },
+        {
+          "name": "keytool",
+          "src": "jdk-25.0.5.1+2/bin/keytool.exe"
+        },
+        {
+          "name": "kinit",
+          "src": "jdk-25.0.5.1+2/bin/kinit.exe"
+        },
+        {
+          "name": "klist",
+          "src": "jdk-25.0.5.1+2/bin/klist.exe"
+        },
+        {
+          "name": "ktab",
+          "src": "jdk-25.0.5.1+2/bin/ktab.exe"
+        },
+        {
+          "name": "rmiregistry",
+          "src": "jdk-25.0.5.1+2/bin/rmiregistry.exe"
+        },
+        {
+          "name": "serialver",
+          "src": "jdk-25.0.5.1+2/bin/serialver.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
+      "type": "github_release",
+      "repo_owner": "adoptium",
+      "repo_name": "temurin25-binaries",
+      "repo_id": 901810329,
+      "asset": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+      "format": "zip",
+      "checksum": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "jabswitch",
+          "src": "jdk-25.0.5.1+2/bin/jabswitch.exe"
+        },
+        {
+          "name": "jaccessinspector",
+          "src": "jdk-25.0.5.1+2/bin/jaccessinspector.exe"
+        },
+        {
+          "name": "jaccesswalker",
+          "src": "jdk-25.0.5.1+2/bin/jaccesswalker.exe"
+        },
+        {
+          "name": "jar",
+          "src": "jdk-25.0.5.1+2/bin/jar.exe"
+        },
+        {
+          "name": "jarsigner",
+          "src": "jdk-25.0.5.1+2/bin/jarsigner.exe"
+        },
+        {
+          "name": "java",
+          "src": "jdk-25.0.5.1+2/bin/java.exe"
+        },
+        {
+          "name": "javac",
+          "src": "jdk-25.0.5.1+2/bin/javac.exe"
+        },
+        {
+          "name": "javadoc",
+          "src": "jdk-25.0.5.1+2/bin/javadoc.exe"
+        },
+        {
+          "name": "javap",
+          "src": "jdk-25.0.5.1+2/bin/javap.exe"
+        },
+        {
+          "name": "javaw",
+          "src": "jdk-25.0.5.1+2/bin/javaw.exe"
+        },
+        {
+          "name": "jcmd",
+          "src": "jdk-25.0.5.1+2/bin/jcmd.exe"
+        },
+        {
+          "name": "jconsole",
+          "src": "jdk-25.0.5.1+2/bin/jconsole.exe"
+        },
+        {
+          "name": "jdb",
+          "src": "jdk-25.0.5.1+2/bin/jdb.exe"
+        },
+        {
+          "name": "jdeprscan",
+          "src": "jdk-25.0.5.1+2/bin/jdeprscan.exe"
+        },
+        {
+          "name": "jdeps",
+          "src": "jdk-25.0.5.1+2/bin/jdeps.exe"
+        },
+        {
+          "name": "jfr",
+          "src": "jdk-25.0.5.1+2/bin/jfr.exe"
+        },
+        {
+          "name": "jhsdb",
+          "src": "jdk-25.0.5.1+2/bin/jhsdb.exe"
+        },
+        {
+          "name": "jimage",
+          "src": "jdk-25.0.5.1+2/bin/jimage.exe"
+        },
+        {
+          "name": "jinfo",
+          "src": "jdk-25.0.5.1+2/bin/jinfo.exe"
+        },
+        {
+          "name": "jlink",
+          "src": "jdk-25.0.5.1+2/bin/jlink.exe"
+        },
+        {
+          "name": "jmap",
+          "src": "jdk-25.0.5.1+2/bin/jmap.exe"
+        },
+        {
+          "name": "jmod",
+          "src": "jdk-25.0.5.1+2/bin/jmod.exe"
+        },
+        {
+          "name": "jnativescan",
+          "src": "jdk-25.0.5.1+2/bin/jnativescan.exe"
+        },
+        {
+          "name": "jpackage",
+          "src": "jdk-25.0.5.1+2/bin/jpackage.exe"
+        },
+        {
+          "name": "jps",
+          "src": "jdk-25.0.5.1+2/bin/jps.exe"
+        },
+        {
+          "name": "jrunscript",
+          "src": "jdk-25.0.5.1+2/bin/jrunscript.exe"
+        },
+        {
+          "name": "jshell",
+          "src": "jdk-25.0.5.1+2/bin/jshell.exe"
+        },
+        {
+          "name": "jstack",
+          "src": "jdk-25.0.5.1+2/bin/jstack.exe"
+        },
+        {
+          "name": "jstat",
+          "src": "jdk-25.0.5.1+2/bin/jstat.exe"
+        },
+        {
+          "name": "jstatd",
+          "src": "jdk-25.0.5.1+2/bin/jstatd.exe"
+        },
+        {
+          "name": "jwebserver",
+          "src": "jdk-25.0.5.1+2/bin/jwebserver.exe"
+        },
+        {
+          "name": "keytool",
+          "src": "jdk-25.0.5.1+2/bin/keytool.exe"
+        },
+        {
+          "name": "kinit",
+          "src": "jdk-25.0.5.1+2/bin/kinit.exe"
+        },
+        {
+          "name": "klist",
+          "src": "jdk-25.0.5.1+2/bin/klist.exe"
+        },
+        {
+          "name": "ktab",
+          "src": "jdk-25.0.5.1+2/bin/ktab.exe"
+        },
+        {
+          "name": "rmiregistry",
+          "src": "jdk-25.0.5.1+2/bin/rmiregistry.exe"
+        },
+        {
+          "name": "serialver",
+          "src": "jdk-25.0.5.1+2/bin/serialver.exe"
         }
       ]
     }
