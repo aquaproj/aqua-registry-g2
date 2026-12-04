@@ -14,9 +14,9 @@ version_overrides:
       cosign:
         opts:
           - --insecure-ignore-sct
-  # v0.2.0 to v0.3.0 sign checksums.txt with a certificate from the Sigstore of 2022, which
+  # v0.1.0 to v0.3.0 sign checksums.txt with a certificate from the Sigstore of 2022, which
   # today's trusted root doesn't vouch for: leaf certificate verification failed.
-  - version_constraint: Version in ["v0.2.0", "v0.2.1", "v0.3.0"]
+  - version_constraint: Version in ["v0.1.0", "v0.2.0", "v0.2.1", "v0.3.0"]
     checksum:
       cosign:
         enabled: false

@@ -24,10 +24,12 @@ version_overrides:
     supported_envs:
       - linux/amd64
       - darwin
+  # From v0.13.6 to v0.14.3 the macOS asset, mlc-x86_64-apple-darwin, is a zip of the CI
+  # build tree with no extension, and a definition can't declare a format for a name that
+  # doesn't end in it, so macOS is left out of those versions.
   - version_constraint: semver("> 0.13.5")
     supported_envs:
       - linux/amd64
-      - darwin
   - version_constraint: semver("<= 0.13.5")
     supported_envs:
       - linux/amd64
@@ -36,6 +38,9 @@ version_overrides:
       - darwin/arm64
       - windows
       - linux
+asset_filters:
+  - version_constraint: semver("> 0.13.5") and semver("<= 0.14.3")
+    all_assets_filter: not (Asset == "mlc-x86_64-apple-darwin")
 asset_rules:
   - envs:
       - linux/amd64

@@ -13,8 +13,9 @@ supported_envs:
   - linux
   - amd64
 version_overrides:
-  # The signatures of checksums.txt from v0.5.1 to v0.9.2 aren't in the transparency log.
-  - version_constraint: semver(">= 0.5.1") and semver("<= 0.9.2")
+  # The signatures of checksums.txt up to v0.9.2 aren't in the transparency log.
+  # semver() compares prereleases plainly, so this covers the alphas and rcs too.
+  - version_constraint: semver("<= 0.9.2")
     checksum:
       cosign:
         enabled: false

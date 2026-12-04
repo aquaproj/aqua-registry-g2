@@ -6,7 +6,9 @@ repo_id: 318566178
 description: A global DNS propagation checker that gives pretty output. Written in
   dotnet core
 asset_rules:
+  # dug.exe is the Windows binary. A wider filter also takes dug.<version>.nupkg, which
+  # isn't one.
   - envs:
       - windows/amd64
       - windows/arm64
-    filter: Asset matches "^dug([.].+)?$"
+    filter: Asset == "dug.exe"

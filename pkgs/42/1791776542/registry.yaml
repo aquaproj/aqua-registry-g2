@@ -4,6 +4,8 @@ repo_owner: tamasfe
 repo_name: taplo
 repo_id: 266330343
 description: A TOML toolkit written in Rust
+# release-lsp-* tags publish taplo-lsp, the language server, which is another command.
+version_filter: not (Version startsWith "release-lsp-")
 overrides:
   - goos: windows
     format: zip

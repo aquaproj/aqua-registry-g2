@@ -8,8 +8,10 @@ description: A Golang Tool to discover unused Kubernetes Resources
 version_filter: Version startsWith "v"
 version_overrides:
   - version_constraint: semver(">= 0.2.0")
-  - version_constraint: semver("< 0.2.0")
+  # Only v0.1.3 and older name the binary after the platform, and every one of their builds
+  # is amd64, including the ones windows/arm64 and darwin/arm64 run through emulation.
+  - version_constraint: semver("<= 0.1.3")
     files:
       - name: kor
-        src: kor-{{.GOOS}}-{{if eq .GOOS "darwin"}}amd64{{else}}{{.GOARCH}}{{end}}
+        src: kor-{{.GOOS}}-amd64
   - version_constraint: "true"

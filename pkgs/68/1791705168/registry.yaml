@@ -22,3 +22,8 @@ version_overrides:
   - version_constraint: "true"
     files:
       - name: dekit
+# v0.1.0 ships mprocs-0.1.0-win64-upx.zip, a UPX-packed duplicate of
+# mprocs-0.1.0-win64.zip, so the windows build is a tie.
+asset_filters:
+  - version_constraint: Version == "v0.1.0"
+    all_assets_filter: not (Asset contains "-upx")

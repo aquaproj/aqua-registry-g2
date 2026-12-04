@@ -4,6 +4,8 @@ repo_owner: dotenvx
 repo_name: dotenvx
 repo_id: 720267554
 description: a better dotenv–from the creator of `dotenv`
+# ruby-v* tags release the Ruby gems, not the CLI.
+version_filter: not (Version startsWith "ruby-")
 version_overrides:
   - version_constraint: Version == "v0.2.8"
     files:

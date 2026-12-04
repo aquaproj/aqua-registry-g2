@@ -40,6 +40,7 @@ version_overrides:
       - linux
       - amd64
 asset_rules:
+  # v0.3.4 publishes a bare zeitgeist, which is a linux/ppc64le build, beside zeitgeist.exe.
   - envs:
       - windows/amd64
-    filter: Asset matches "^zeitgeist([.].+)?$"
+    filter: Asset == "zeitgeist.exe"
