@@ -12,6 +12,14 @@ version_overrides:
     supported_envs:
       - linux
       - darwin
+  # v0.3.2's archives name the gocloc executable git-bump.
+  - version_constraint: Version == "v0.3.2"
+    supported_envs:
+      - linux/amd64
+      - darwin
+    files:
+      - name: gocloc
+        src: git-bump
   - version_constraint: semver("> 0.3.1")
     supported_envs:
       - linux/amd64

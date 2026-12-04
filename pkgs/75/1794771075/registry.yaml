@@ -8,3 +8,21 @@ description: Concurrent task runner, developer's routine tasks automation toolki
 supported_envs:
   - darwin
   - amd64
+# From 0.5.0 to 0.6.1 each archive, taskctl-<os>-<arch>.tar.gz, holds the binary at
+# bin/taskctl_<os>_<arch>. The Windows one has no .exe suffix, which Windows can't run, so
+# Windows is left out of those versions. Releases before 0.5.0 ship another command, wilson.
+asset_filters:
+  - version_constraint: semver(">= 0.5.0") and semver("<= 0.6.1")
+    all_assets_filter: not (Asset contains "windows")
+version_overrides:
+  - version_constraint: semver("> 0.6.1")
+  - version_constraint: semver(">= 0.5.0")
+    supported_envs:
+      - darwin
+      - linux/amd64
+    files:
+      - name: taskctl
+        src: bin/taskctl_{{.OS}}_amd64
+  - version_constraint: semver("< 0.5.0")
+    no_asset: true
+  - version_constraint: "true"

@@ -20,3 +20,14 @@ asset_rules:
       - linux/amd64
       - linux/arm64
     filter: Asset matches "^firecracker-.+-.+[.]tgz([.].+)?$"
+version_overrides:
+  - version_constraint: semver(">= 1.1.0")
+  # rebase-snap first ships in v1.1.0.
+  - version_constraint: semver(">= 1.0.0")
+    files:
+      - name: firecracker
+        src: release-{{.Version}}-{{.Arch}}/firecracker-{{.Version}}-{{.Arch}}
+      - name: jailer
+        src: release-{{.Version}}-{{.Arch}}/jailer-{{.Version}}-{{.Arch}}
+      - name: seccompiler-bin
+        src: release-{{.Version}}-{{.Arch}}/seccompiler-bin-{{.Version}}-{{.Arch}}

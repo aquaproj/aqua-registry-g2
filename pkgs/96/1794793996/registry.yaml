@@ -7,3 +7,19 @@ description: Count Kubernetes objects across namespaces and clusters
 supported_envs:
   - darwin
   - amd64
+# Up to v0.1.1 each archive, kcount-<os>-<arch>.tar.gz, holds one binary named like the
+# archive. kcount-linux-arm is a 32-bit ARM build rather than arm64, and the Windows binary
+# has no .exe suffix, which Windows can't run, so both are left out of those versions.
+asset_filters:
+  - version_constraint: semver("<= 0.1.1")
+    all_assets_filter: not (Asset in ["kcount-linux-arm.tar.gz", "kcount-windows-amd64.tar.gz"])
+version_overrides:
+  - version_constraint: semver("> 0.1.1")
+  - version_constraint: semver("<= 0.1.1")
+    supported_envs:
+      - darwin
+      - linux/amd64
+    files:
+      - name: kcount
+        src: '{{.AssetWithoutExt}}'
+  - version_constraint: "true"

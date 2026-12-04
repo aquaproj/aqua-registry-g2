@@ -12,6 +12,14 @@ version_overrides:
       - darwin
       - linux
       - amd64
+  # HashiCorp published no darwin_arm64 zip before 0.2.3, so darwin/arm64 takes the amd64 one
+  # through Rosetta 2.
+  - version_constraint: semver("<= 0.2.2")
+    url: https://releases.hashicorp.com/waypoint/{{trimV .Version}}/waypoint_{{trimV .Version}}_{{.OS}}_{{.Arch}}.zip
+    rosetta2: true
+    supported_envs:
+      - darwin
+      - amd64
   - version_constraint: semver("< 0.10.0")
     url: https://releases.hashicorp.com/waypoint/{{trimV .Version}}/waypoint_{{trimV .Version}}_{{.OS}}_{{.Arch}}.zip
     supported_envs:

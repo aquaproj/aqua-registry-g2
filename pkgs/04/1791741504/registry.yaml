@@ -15,3 +15,27 @@ cosign:
   bundle:
     type: github_release
     asset: '{{.Asset}}.sigstore.json'
+version_overrides:
+  # v3.6.0 signs its assets and checksums.txt with certificates that carry no SCT, which
+  # today's cosign requires: certificate does not include required embedded SCT.
+  # The signer is still checked; this leaves out the SCT alone. It has no .sigstore.json,
+  # so the signature and certificate are each asset's .sig and .pem.
+  - version_constraint: Version == "v3.6.0"
+    cosign:
+      opts:
+        - --certificate-identity
+        - https://github.com/helm/chart-testing/.github/workflows/release.yaml@refs/heads/main
+        - --certificate-oidc-issuer
+        - https://token.actions.githubusercontent.com
+        - --insecure-ignore-sct
+      signature:
+        type: github_release
+        asset: '{{.Asset}}.sig'
+      certificate:
+        type: github_release
+        asset: '{{.Asset}}.pem'
+    checksum:
+      cosign:
+        opts:
+          - --insecure-ignore-sct
+  - version_constraint: "true"

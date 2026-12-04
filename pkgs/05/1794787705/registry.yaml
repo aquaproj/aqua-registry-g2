@@ -29,7 +29,9 @@ version_overrides:
   - version_constraint: semver(">= 3.31.0")
     github_artifact_attestations:
       signer_workflow: UpCloudLtd/workflows/.github/workflows/build-provenance.yaml
-  - version_constraint: semver(">= 3.24.0")
+  # v3.16.0 to v3.24.x are attested by the repository's own publish.yml.
+  # v3.15.0 and older carry no attestation.
+  - version_constraint: semver(">= 3.16.0")
     github_artifact_attestations:
       signer_workflow: UpCloudLtd/upcloud-cli/.github/workflows/publish.yml
   - version_constraint: semver("> 0.5.0")

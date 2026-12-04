@@ -12,3 +12,21 @@ overrides:
 files:
   - name: aws-nuke
     src: aws-nuke-{{.Version}}-{{.OS}}-{{.Arch}}
+version_overrides:
+  - version_constraint: semver(">= 2.15.0") and Version != "v2.18.0"
+  # v2.18.0 was built from a dirty tree, and its file names carry ".dirty" after the version.
+  - version_constraint: Version == "v2.18.0"
+    overrides:
+      - goos: windows
+        files:
+          - name: aws-nuke
+            src: aws-nuke-{{.Version}}.dirty-windows-{{.Arch}}.exe
+    files:
+      - name: aws-nuke
+        src: aws-nuke-{{.Version}}.dirty-{{.OS}}-{{.Arch}}
+  # v2.11.0 to v2.14.0 put the binary under dist/ in the tarball.
+  - version_constraint: semver(">= 2.11.0, <= 2.14.0")
+    files:
+      - name: aws-nuke
+        src: dist/aws-nuke-{{.Version}}-{{.OS}}-{{.Arch}}
+  - version_constraint: "true"

@@ -8,4 +8,9 @@ description: Effortless remote mini environments generated directly from docker 
 version_overrides:
   - version_constraint: Version == "v0.1.0"
     no_asset: true
+  # v0.1.1 alone names the binary after the version and the platform.
+  - version_constraint: Version == "v0.1.1"
+    files:
+      - name: minienv
+        src: minienv-{{.Version}}-{{.OS}}-{{.Arch}}
   - version_constraint: "true"

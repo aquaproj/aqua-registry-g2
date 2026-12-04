@@ -11,6 +11,12 @@ version_overrides:
   - version_constraint: semver("> 3.1.0")
     github_artifact_attestations:
       signer_workflow: caarlos0/svu/.github/workflows/release.yml
+  # checksums.txt of v1.9.0 is signed with a certificate from the Sigstore of 2021, which
+  # today's trusted root doesn't vouch for: leaf certificate verification failed.
+  - version_constraint: Version == "v1.9.0"
+    checksum:
+      cosign:
+        enabled: false
   - version_constraint: semver("> 1.3.2")
   - version_constraint: semver("<= 1.3.2")
     supported_envs:

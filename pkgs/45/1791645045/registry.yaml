@@ -4,3 +4,10 @@ repo_owner: projectdiscovery
 repo_name: naabu
 repo_id: 235320869
 description: A fast port scanner written in go with a focus on reliability and simplicity. Designed to be used in combination with other tools for attack surface discovery in bug bounties and pentests
+version_overrides:
+  # v2.0.3 alone names the binary naabu-<os>-<arch> rather than naabu.
+  - version_constraint: Version == "v2.0.3"
+    files:
+      - name: naabu
+        src: naabu-{{.OS}}-{{.Arch}}
+  - version_constraint: "true"

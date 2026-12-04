@@ -28,4 +28,8 @@ version_overrides:
           - name: smsgate
       - files:
           - name: smsgate
+  # smsgate-ca came with v1.2.0: v0.0.4 to v1.1.0 hold smsgate only.
+  - version_constraint: semver("<= 1.1.0")
+    files:
+      - name: smsgate
   - version_constraint: "true"

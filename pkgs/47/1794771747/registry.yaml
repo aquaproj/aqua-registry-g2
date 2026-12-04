@@ -32,3 +32,8 @@ version_overrides:
       - darwin
       - windows
       - amd64
+# v1.3.0-beta to v1.5.0 ship each target twice, as -openssl and -rustls. Keep the
+# rustls build, which doesn't depend on the system libssl.
+asset_filters:
+  - version_constraint: Version in ["v1.3.0-beta", "v1.3.0", "v1.4.0-beta", "v1.4.0", "v1.4.1", "v1.4.2", "v1.5.0"]
+    all_assets_filter: not (Asset contains "-openssl")

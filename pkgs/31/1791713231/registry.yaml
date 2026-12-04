@@ -35,7 +35,8 @@ version_overrides:
   - version_constraint: semver("> 2.0.1")
     github_artifact_attestations:
       signer_workflow: wasmCloud/wasmCloud/.github/workflows/wash.yml
-  - version_constraint: semver(">= 2.0.0")
+  # wash-v2.0.0-rc.8 is attested by wash.yml like v2.0.0 and v2.0.1.
+  - version_constraint: semver(">= 2.0.0-rc.8")
     github_artifact_attestations:
       signer_workflow: wasmCloud/wasmCloud/.github/workflows/wash.yml
   - version_constraint: semver("< 2.0.0")

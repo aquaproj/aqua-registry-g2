@@ -7,3 +7,10 @@ description: The Full-Stack Web Framework for Go
 files:
   - name: bud
     src: bud_{{.Version}}_{{.OS}}_{{.Arch}}/bud
+version_overrides:
+  # v0.0.2 alone puts the binary at release/bud_<os>_<arch>, without a directory of its own.
+  - version_constraint: Version == "v0.0.2"
+    files:
+      - name: bud
+        src: release/bud_{{.OS}}_{{.Arch}}
+  - version_constraint: "true"

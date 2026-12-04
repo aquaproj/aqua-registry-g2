@@ -171,6 +171,44 @@ version_overrides:
           - name: wast2json
           - name: wat-desugar
           - name: wat2wasm
+  # 1.0.6 to 1.0.12 ship wasm-strip on Windows instead of wabt-unittests, which only
+  # 1.0.5 has.
+  - version_constraint: semver(">= 1.0.6")
+    files:
+      - name: spectest-interp
+        src: wabt-{{.Version}}/spectest-interp
+      - name: wasm-interp
+        src: wabt-{{.Version}}/wasm-interp
+      - name: wasm-objdump
+        src: wabt-{{.Version}}/wasm-objdump
+      - name: wasm-opcodecnt
+        src: wabt-{{.Version}}/wasm-opcodecnt
+      - name: wasm-validate
+        src: wabt-{{.Version}}/wasm-validate
+      - name: wasm2c
+        src: wabt-{{.Version}}/wasm2c
+      - name: wasm2wat
+        src: wabt-{{.Version}}/wasm2wat
+      - name: wast2json
+        src: wabt-{{.Version}}/wast2json
+      - name: wat-desugar
+        src: wabt-{{.Version}}/wat-desugar
+      - name: wat2wasm
+        src: wabt-{{.Version}}/wat2wasm
+    overrides:
+      - goos: windows
+        files:
+          - name: spectest-interp
+          - name: wasm-interp
+          - name: wasm-objdump
+          - name: wasm-opcodecnt
+          - name: wasm-strip
+          - name: wasm-validate
+          - name: wasm2c
+          - name: wasm2wat
+          - name: wast2json
+          - name: wat-desugar
+          - name: wat2wasm
   - version_constraint: semver(">= 1.0.5")
     files:
       - name: spectest-interp

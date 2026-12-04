@@ -4,6 +4,9 @@ repo_owner: vercel-labs
 repo_name: agent-desktop
 repo_id: 1161958643
 description: Computer use CLI for AI agents
+# The agent-desktop-ffi-* assets are a C library (libagent_desktop_ffi.so,
+# agent_desktop_ffi.dll), not the CLI.
+all_assets_filter: not (Asset startsWith "agent-desktop-ffi-")
 version_overrides:
   - version_constraint: Version == "agent-desktop-v0.1.2"
     supported_envs:

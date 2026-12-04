@@ -8,25 +8,29 @@ version_source: github_tag
 replacements:
   darwin: macos
   amd64: x64
+url: https://download.blender.org/release/Blender{{(semver .Version).Major}}.{{(semver .Version).Minor}}/blender-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+format: tar.xz
+files:
+  - name: blender
+    src: blender-{{trimV .Version}}-{{.OS}}-{{.Arch}}/blender
+overrides:
+  - goos: windows
+    format: zip
+    files:
+      - name: blender
+        src: blender-{{trimV .Version}}-{{.OS}}-{{.Arch}}/blender.exe
+  - goos: darwin
+    format: dmg
+    files:
+      - name: blender
+        src: Blender.app/Contents/MacOS/Blender
+supported_envs:
+  - linux/amd64
+  - windows
+  - darwin/arm64
 version_overrides:
-    - version_constraint: "true"
-      url: https://download.blender.org/release/Blender{{(semver .Version).Major}}.{{(semver .Version).Minor}}/blender-{{trimV .Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
-      format: tar.xz
-      files:
-        - name: blender
-          src: blender-{{trimV .Version}}-{{.OS}}-{{.Arch}}/blender
-      overrides:
-        - goos: windows
-          format: zip
-          files:
-            - name: blender
-              src: blender-{{trimV .Version}}-{{.OS}}-{{.Arch}}/blender.exe
-        - goos: darwin
-          format: dmg
-          files:
-            - name: blender
-              src: Blender.app/Contents/MacOS/Blender
-      supported_envs:
-        - linux/amd64
-        - windows
-        - darwin/arm64
+  - version_constraint: semver(">= 4.3.0")
+  # blender-<version>-windows-arm64.zip came with 4.3.0: 4.2 LTS and older ship the x64 zip
+  # alone, which Windows on Arm runs under emulation.
+  - version_constraint: "true"
+    windows_arm_emulation: true

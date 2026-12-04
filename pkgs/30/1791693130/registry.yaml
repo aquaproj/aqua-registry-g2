@@ -25,7 +25,8 @@ description: |
   - https://github.com/oracle/truffleruby/blob/master/doc/user/installing-libyaml.md
   - https://github.com/oracle/truffleruby/blob/master/doc/user/installing-zlib.md
   - https://github.com/oracle/truffleruby/blob/master/doc/user/installing-truffleruby.md#after-downloading
-version_filter: not (Version matches "-(dev|rc|preview)")
+# graal-23.0.1 has only the community edition, nothing of this package.
+version_filter: not (Version matches "-(dev|rc|preview)") and Version != "graal-23.0.1"
 version_prefix: graal-
 files:
   - name: bundle
@@ -58,10 +59,11 @@ files:
     src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
   - name: truffleruby-polyglot-get
     src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
-# graal-24.0.2 ships no bin/syntax_suggest.
+# bin/syntax_suggest first ships in graal-24.1.0, and bin/truffleruby-polyglot-get in
+# graal-23.1.0.
 version_overrides:
-  - version_constraint: Version != "graal-24.0.2"
-  - version_constraint: Version == "graal-24.0.2"
+  - version_constraint: semver(">= 24.1.0")
+  - version_constraint: semver(">= 23.1.0")
     files:
       - name: bundle
         src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
@@ -91,5 +93,34 @@ version_overrides:
         src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
       - name: truffleruby-polyglot-get
         src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
-# The community and jvm editions tied with the Oracle GraalVM native one.
-all_assets_filter: not (Asset contains "community" or Asset contains "jvm")
+  - version_constraint: "true"
+    files:
+      - name: bundle
+        src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
+      - name: bundler
+        src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
+      - name: erb
+        src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
+      - name: gem
+        src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
+      - name: irb
+        src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
+      - name: racc
+        src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
+      - name: rake
+        src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
+      - name: rbs
+        src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
+      - name: rdbg
+        src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
+      - name: rdoc
+        src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
+      - name: ri
+        src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
+      - name: ruby
+        src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
+      - name: truffleruby
+        src: '{{.AssetWithoutExt}}/bin/{{.FileName}}'
+# The community and jvm editions tied with the Oracle GraalVM native one, and graal-23.0.0
+# also ships GraalVM component jars.
+all_assets_filter: not (Asset contains "community" or Asset contains "jvm" or Asset startsWith "ruby-installable-")

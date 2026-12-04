@@ -15,3 +15,10 @@ files:
     src: sessionmanager-bundle/bin/session-manager-plugin
 supported_envs:
   - darwin
+version_overrides:
+  - version_constraint: semver(">= 1.2.463.0")
+  # AWS published no mac_arm64 bundle before 1.2.463.0, so darwin/arm64 takes the amd64 one
+  # through Rosetta 2.
+  - version_constraint: "true"
+    rosetta2: true
+    overrides: []
