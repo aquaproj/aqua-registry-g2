@@ -1,0 +1,14 @@
+name: EuroZig/git-native-issuez
+type: github_release
+repo_owner: EuroZig
+repo_name: git-native-issuez
+repo_id: 1429172459
+description: 'Sane issue tracking for humans (and agents), stored in git: a drop-in
+  git-issue command, a terminal UI, an MCP server for coding agents and a Zig library'
+files:
+  - name: git-issue
+    src: '{{.AssetWithoutExt}}/bin/git-issue'
+packslip:
+  identity_prefix: https://github.com/EuroZig/git-native-issuez/
+  issuer: https://token.actions.githubusercontent.com
+all_assets_filter: not ((Asset startsWith "libissuez-") or (Asset contains "-minimal-"))
