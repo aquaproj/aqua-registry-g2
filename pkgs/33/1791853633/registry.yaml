@@ -7,5 +7,7 @@ description: Small tool to convert an IAM Policy in JSON format into a Terraform
 supported_envs:
   - darwin
   - amd64
+  # Windows on Arm runs the amd64 build under emulation.
+  - windows
 version_overrides:
   - version_constraint: "true"
