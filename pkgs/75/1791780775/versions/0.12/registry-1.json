@@ -25,6 +25,30 @@
       }
     },
     {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "jedisct1",
+      "repo_name": "minisign",
+      "repo_id": 37023739,
+      "asset": "minisign-0.12-linux.tar.gz",
+      "format": "tar.gz",
+      "checksum": "9a599b48ba6eb7b1e80f12f36b94ceca7c00b7a5173c95c3efc88d9822957e73",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "minisign",
+          "src": "minisign-linux/x86_64/minisign"
+        }
+      ],
+      "minisign": {
+        "type": "github_release",
+        "asset": "minisign-0.12-linux.tar.gz.minisig",
+        "public_key": "RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3"
+      }
+    },
+    {
       "os": "windows",
       "arch": "amd64",
       "type": "github_release",
@@ -38,7 +62,7 @@
       "files": [
         {
           "name": "minisign",
-          "src": "minisign-win64/aarch64/minisign.exe"
+          "src": "minisign-win64/x86_64/minisign.exe"
         }
       ],
       "minisign": {
@@ -67,30 +91,6 @@
       "minisign": {
         "type": "github_release",
         "asset": "minisign-0.12-win64.zip.minisig",
-        "public_key": "RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3"
-      }
-    },
-    {
-      "os": "linux",
-      "arch": "amd64",
-      "linked_libc": "static",
-      "type": "github_release",
-      "repo_owner": "jedisct1",
-      "repo_name": "minisign",
-      "repo_id": 37023739,
-      "asset": "minisign-0.12-linux.tar.gz",
-      "format": "tar.gz",
-      "checksum": "9a599b48ba6eb7b1e80f12f36b94ceca7c00b7a5173c95c3efc88d9822957e73",
-      "checksum_algorithm": "sha256",
-      "files": [
-        {
-          "name": "minisign",
-          "src": "minisign-linux/aarch64/minisign"
-        }
-      ],
-      "minisign": {
-        "type": "github_release",
-        "asset": "minisign-0.12-linux.tar.gz.minisig",
         "public_key": "RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3"
       }
     }
