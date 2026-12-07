@@ -6,3 +6,15 @@ repo_id: 51800292
 description: sq data wrangler
 # The Arch Linux package, .pkg.tar.zst, tied with the tar.gz.
 all_assets_filter: not (Asset endsWith ".pkg.tar.zst")
+# v0.41.0 and v0.41.1 name their Linux and Windows builds without an OS:
+# sq-0.41.x-amd64-amd64.tar.gz and sq-0.41.x-arm64-arm64.tar.gz are Linux,
+# sq-0.41.x-amd64-amd64.zip is Windows. Windows on arm64 isn't listed: an asset rule
+# doesn't give the amd64 build to arm64 through emulation.
+asset_rules:
+  - envs:
+      - linux/amd64
+      - linux/arm64
+    filter: Asset matches "^sq-0[.]41[.][0-9]+-(amd64-amd64|arm64-arm64)[.]tar[.]gz$"
+  - envs:
+      - windows/amd64
+    filter: Asset matches "^sq-0[.]41[.][0-9]+-amd64-amd64[.]zip$"

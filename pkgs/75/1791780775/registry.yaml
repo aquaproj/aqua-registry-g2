@@ -48,10 +48,12 @@ version_overrides:
       - darwin
       - windows
       - amd64
-  - version_constraint: "true"
+  # From 0.12 the Linux and Windows archives hold a build per architecture, under
+  # minisign-linux/{x86_64,aarch64}/ and minisign-win64/{x86_64,aarch64}/, and the macOS
+  # zip holds minisign at its root. 0.12's macOS build is arm64 alone; 2.0.0's is universal.
+  - version_constraint: Version == "0.12"
     files:
       - name: minisign
-        src: minisign-{{.OS}}/{{.Arch}}/minisign
     minisign:
       type: github_release
       asset: '{{.Asset}}.minisig'
@@ -60,7 +62,62 @@ version_overrides:
       - goos: darwin
         files:
           - name: minisign
+      - goos: linux
+        goarch: amd64
+        files:
+          - name: minisign
+            src: minisign-linux/x86_64/minisign
+      - goos: linux
+        goarch: arm64
+        files:
+          - name: minisign
+            src: minisign-linux/aarch64/minisign
+      - goos: windows
+        goarch: amd64
+        files:
+          - name: minisign
+            src: minisign-win64/x86_64/minisign
+      - goos: windows
+        goarch: arm64
+        files:
+          - name: minisign
+            src: minisign-win64/aarch64/minisign
     supported_envs:
       - darwin/arm64
       - windows
-      - linux/amd64
+      - linux
+  - version_constraint: "true"
+    files:
+      - name: minisign
+    minisign:
+      type: github_release
+      asset: '{{.Asset}}.minisig'
+      public_key: RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3
+    overrides:
+      - goos: darwin
+        files:
+          - name: minisign
+      - goos: linux
+        goarch: amd64
+        files:
+          - name: minisign
+            src: minisign-linux/x86_64/minisign
+      - goos: linux
+        goarch: arm64
+        files:
+          - name: minisign
+            src: minisign-linux/aarch64/minisign
+      - goos: windows
+        goarch: amd64
+        files:
+          - name: minisign
+            src: minisign-win64/x86_64/minisign
+      - goos: windows
+        goarch: arm64
+        files:
+          - name: minisign
+            src: minisign-win64/aarch64/minisign
+    supported_envs:
+      - darwin
+      - windows
+      - linux

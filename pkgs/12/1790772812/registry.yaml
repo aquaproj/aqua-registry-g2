@@ -194,4 +194,7 @@ version_overrides:
           - name: fastfetch
 # Each Linux build is also published polyfilled for older glibc, which tied with the
 # ordinary one.
-all_assets_filter: not (Asset contains "polyfilled")
+# 2.57.0 to 2.60.0 also publish fastfetch-windows-amd64-win7.{zip,7z} beside
+# fastfetch-windows-amd64.{zip,7z}, which tied. The match is case-sensitive so that
+# 1.8.2's fastfetch-1.8.2-Win7.zip, which that version selects on purpose, stays.
+all_assets_filter: not (Asset contains "polyfilled") and not (Asset contains "-win7")

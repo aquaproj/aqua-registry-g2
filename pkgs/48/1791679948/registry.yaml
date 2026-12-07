@@ -10,6 +10,11 @@ version_overrides:
   - version_constraint: Version == "v0.19.3"
   - version_constraint: Version == "v0.15-alpha1"
   - version_constraint: semver("> 0.15.0")
+  # Archives before v0.6.0 hold the binary as ag; from v0.6.0 it is agrind.
+  - version_constraint: semver("< 0.6.0")
+    files:
+      - name: agrind
+        src: ag
   - version_constraint: semver("> 0.3.0")
   - version_constraint: semver("<= 0.3.0")
     files:
