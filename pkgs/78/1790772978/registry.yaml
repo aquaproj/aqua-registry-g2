@@ -13,4 +13,14 @@ files:
   - name: restic
     src: restic_{{trimV .Version}}_{{.OS}}_{{.Arch}}
 version_overrides:
+  # v0.3.3 and older name the binary without the version.
+  - version_constraint: semver("<= 0.3.3")
+    files:
+      - name: restic
+        src: restic_{{.OS}}_{{.Arch}}
+    overrides:
+      - goos: windows
+        files:
+          - name: restic
+            src: restic_windows_{{.Arch}}.exe
   - version_constraint: "true"
