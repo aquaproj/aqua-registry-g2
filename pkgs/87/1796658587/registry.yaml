@@ -4,15 +4,20 @@ repo_owner: h0lang
 repo_name: h0-jq
 repo_id: 1478064094
 description: A standalone JSON processing tool written in H0
+# Releases also carry Windows builds of other tools (h0-Just-*, h0-Task-*, ...), which tied
+# with h0-jq-windows-x64.exe.
+all_assets_filter: Asset startsWith "h0-jq-"
 version_overrides:
   - version_constraint: semver("> 0.1.0")
     supported_envs:
       - linux/amd64
-      - windows/amd64
+      # Windows on Arm runs the amd64 build under emulation.
+      - windows
   - version_constraint: semver("<= 0.1.0")
     supported_envs:
       - linux/amd64
   - version_constraint: "true"
     supported_envs:
       - linux/amd64
-      - windows/amd64
+      # Windows on Arm runs the amd64 build under emulation.
+      - windows
