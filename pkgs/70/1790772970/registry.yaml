@@ -9,3 +9,10 @@ files:
     src: alertmanager-{{trimV .Version}}.{{.OS}}-{{.Arch}}/alertmanager
   - name: amtool
     src: alertmanager-{{trimV .Version}}.{{.OS}}-{{.Arch}}/amtool
+version_overrides:
+  - version_constraint: semver(">= 0.6.0")
+  # amtool first ships in v0.6.0; the archives before it hold alertmanager alone.
+  - version_constraint: semver("< 0.6.0")
+    files:
+      - name: alertmanager
+        src: alertmanager-{{trimV .Version}}.{{.OS}}-{{.Arch}}/alertmanager

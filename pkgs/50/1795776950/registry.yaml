@@ -23,3 +23,6 @@ version_overrides:
   - version_constraint: "true"
     supported_envs:
       - linux
+# v0.2.12-alpha.3 also publishes zeroserve-<arch>-linux-iroh, a variant built with iroh,
+# which tied with zeroserve-<arch>-linux. No other release has an asset ending in -iroh.
+all_assets_filter: not (Asset endsWith "-iroh")
