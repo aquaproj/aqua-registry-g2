@@ -1,0 +1,18 @@
+name: h0lang/h0-jq
+type: github_release
+repo_owner: h0lang
+repo_name: h0-jq
+repo_id: 1478064094
+description: A standalone JSON processing tool written in H0
+version_overrides:
+  - version_constraint: semver("> 0.1.0")
+    supported_envs:
+      - linux/amd64
+      - windows/amd64
+  - version_constraint: semver("<= 0.1.0")
+    supported_envs:
+      - linux/amd64
+  - version_constraint: "true"
+    supported_envs:
+      - linux/amd64
+      - windows/amd64
