@@ -7,6 +7,8 @@ description: A blazing-fast modern Lua linter written in Rust
 supported_envs:
   - darwin
   - amd64
+  # Windows on Arm runs the amd64 build under emulation.
+  - windows
 version_overrides:
   - version_constraint: semver(">= 0.4.3")
   - version_constraint: "true"
