@@ -16,6 +16,8 @@ version_overrides:
     supported_envs:
       - darwin
       - amd64
+      # Windows on Arm runs the amd64 build under emulation.
+      - windows
   - version_constraint: semver("< 1.1.0")
     supported_envs:
       - linux/amd64
