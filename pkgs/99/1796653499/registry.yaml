@@ -1,0 +1,12 @@
+name: github/gh-stack
+type: github_release
+repo_owner: github
+repo_name: gh-stack
+repo_id: 1151630728
+description: GitHub Stacked PRs
+github_artifact_attestations:
+  signer_workflow: github/gh-stack/.github/workflows/release.yml
+version_overrides:
+  - version_constraint: "true"
+    github_artifact_attestations:
+      signer_workflow: github/gh-stack/.github/workflows/release.yml
