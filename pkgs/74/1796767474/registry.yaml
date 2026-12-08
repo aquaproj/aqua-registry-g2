@@ -1,0 +1,23 @@
+name: gridpin/gridpin
+type: github_release
+repo_owner: gridpin
+repo_name: gridpin
+repo_id: 1339885725
+description: 'Offline geocoder: a country in a file. Forward and reverse geocoding
+  with Python, CLI, DuckDB and an MCP server for AI agents. No server, no API key'
+version_overrides:
+  - version_constraint: semver("> 0.8.0")
+    supported_envs:
+      - linux
+      - darwin/arm64
+      - windows/amd64
+  - version_constraint: semver("<= 0.8.0")
+    supported_envs:
+      - linux/amd64
+      - darwin/arm64
+      - windows/amd64
+  - version_constraint: "true"
+    supported_envs:
+      - linux
+      - darwin/arm64
+      - windows/amd64
