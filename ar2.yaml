@@ -2,6 +2,12 @@
 # ar2's configuration for this registry. See
 # https://github.com/aquaproj/ar2 for what it means.
 ignored_packages:
+  - name_regexp: hashicorp/.*
+    reason: |
+      Paused after HashiCorp's security incident (HCSEC-2026-64): its CI systems were
+      compromised and release signing keys are reported stolen, so new releases can't be
+      trusted until HashiCorp says which are affected.
+      https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844
   - name: odigos-io/odigos
     reason: |
       The repository odigos-io/odigos is gone: it answers 404 by name and by its id (501095512), while the organization remains. No asset can be downloaded, so aqua can't install any version, published or not.
