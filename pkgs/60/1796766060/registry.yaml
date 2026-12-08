@@ -1,0 +1,19 @@
+name: zenbu-labs/terminal-browser
+type: github_release
+repo_owner: zenbu-labs
+repo_name: terminal-browser
+repo_id: 1291255325
+description: A real browser inside your terminal
+version_filter: Version startsWith "v"
+files:
+  - name: terminal-browser
+    src: terminal-browser/bin/terminal-browser
+version_overrides:
+  - version_constraint: semver("> 0.4.9")
+    supported_envs:
+      - linux
+  - version_constraint: semver("<= 0.4.9")
+    no_asset: true
+  - version_constraint: "true"
+    supported_envs:
+      - linux
