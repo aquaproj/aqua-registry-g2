@@ -124,6 +124,18 @@ version_overrides:
       bundle:
         type: http
         url: https://storage.googleapis.com/cri-o/artifacts/cri-o.{{.Arch}}.{{.Version}}.tar.gz.bundle
+  # Patch releases of older branches switched to a .bundle too, from v1.33.6 and v1.32.10:
+  # they have no .cert or .sig. v1.31 and v1.30 never did.
+  - version_constraint: (semver(">= 1.33.6") and semver("< 1.34.0")) or (semver(">= 1.32.10") and semver("< 1.33.0"))
+    cosign:
+      opts:
+        - --certificate-identity
+        - https://github.com/cri-o/packaging/.github/workflows/obs.yml@refs/heads/main
+        - --certificate-oidc-issuer
+        - https://token.actions.githubusercontent.com
+      bundle:
+        type: http
+        url: https://storage.googleapis.com/cri-o/artifacts/cri-o.{{.Arch}}.{{.Version}}.tar.gz.bundle
   - version_constraint: semver("> 1.30.3")
     cosign:
       opts:

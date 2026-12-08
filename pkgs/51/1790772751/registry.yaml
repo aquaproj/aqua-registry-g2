@@ -21,4 +21,12 @@ version_overrides:
   - version_constraint: Version == "v0.17.0"
   - version_constraint: semver("<= 0.17.3")
   - version_constraint: semver("<= 0.17.5")
+  # v0.18.0 to v0.20.2 sign checksums.txt and each asset with cosign.pub, but the signatures
+  # were never uploaded to Rekor: signature not found in transparency log.
+  - version_constraint: semver("<= 0.20.2")
+    cosign:
+      enabled: false
+    checksum:
+      cosign:
+        enabled: false
   - version_constraint: "true"
