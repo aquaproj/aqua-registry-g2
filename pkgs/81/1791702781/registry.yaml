@@ -4,6 +4,8 @@ repo_owner: kcp-dev
 repo_name: kcp
 repo_id: 353364259
 description: kcp is a Kubernetes-like control plane for workloads on many clusters
+# The Windows assets hold only kubectl plugins (bin/kubectl-kcp.exe and so on), never kcp.
+all_assets_filter: not (Asset contains "windows")
 files:
   - name: kcp
     src: bin/kcp
