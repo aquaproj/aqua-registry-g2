@@ -33,9 +33,11 @@ sleep "${SETTLE:-60}"
 
 # A run naming its packages runs beside the chain rather than as part of it, so it isn't
 # the chain going.
+# A run that has been queued for over an hour is one GitHub will never start (see
+# chain.sh), so it isn't the chain going either.
 going=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ar2.yaml --limit 20 \
-	--json status,displayTitle \
-	--jq '[.[] | select(.displayTitle | contains(" named ") | not) | select(.status != "completed")] | length')
+	--json status,displayTitle,createdAt \
+	--jq '[.[] | select(.displayTitle | contains(" named ") | not) | select(.status != "completed") | select(.status != "queued" or (now - (.createdAt | fromdateiso8601)) < 3600)] | length')
 if [ "$going" != 0 ]; then
 	echo "an ar2 run is already queued or running" >&2
 	exit 0
