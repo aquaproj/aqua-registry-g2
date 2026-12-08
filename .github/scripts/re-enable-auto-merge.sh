@@ -5,7 +5,7 @@
 #
 # - The base branch was updated: the branch is brought up to date, and auto-merge turned on.
 # - Anything else: GitHub is asked whether the pull request can be merged, once it has
-#   worked that out. It usually can -- the reason was a moment after a push -- and auto-merge
+#   worked that out (or merged directly, if it never does). It usually can -- the reason was a moment after a push -- and auto-merge
 #   is turned on. A catalogue that conflicts is made again by the index workflow, from
 #   main, which turns auto-merge on as it opens the pull request. A version that conflicts
 #   is left with a comment: its files are its package's own, so a conflict there is not a
@@ -88,8 +88,15 @@ behind)
 	enable
 	;;
 unknown)
-	echo "GitHub didn't say whether the pull request can be merged, so nothing is done" >&2
-	exit 1
+	# GitHub can stay at "unknown" for good: for a week from 2026-11-29 nearly every pull
+	# request of ar2's did, and each of them merged at once when a person merged it by hand
+	# (#43205, #47682, #57584 and more). So it is merged directly, and auto-merge is turned on
+	# instead if GitHub refuses that, as it does while a required check hasn't passed.
+	if gh pr merge "$PR" --squash; then
+		exit 0
+	fi
+	echo "GitHub didn't say whether the pull request can be merged and refused to merge it; turning auto-merge on" >&2
+	enable
 	;;
 *)
 	enable
