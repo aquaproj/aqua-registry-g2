@@ -14,6 +14,8 @@ readonly FLOOR=180
 # How many runs in a row that didn't succeed end the chain. The run that has just failed
 # is one of them, so four more are read from the history.
 readonly RECENT=4
+# How long a run may stay queued before it is taken for one GitHub will never start.
+readonly STALE=3600
 
 # next is what the successor is told to chain in turn.
 next() {
@@ -57,14 +59,19 @@ wait_out_the_floor() {
 # each found a run waiting when none was, dispatched nothing, and the chain stood still for
 # hours until the schedule, which GitHub runs late, started it again.
 #
+# A run created more than STALE seconds ago is passed over as well. A run left queued by
+# GitHub stays queued for good -- run 47899866591, from the Actions outage of 2026-12-07,
+# could be neither cancelled nor deleted -- and counting it stopped the chain for twelve
+# hours. A run a person dispatches starts within seconds, so an hour leaves room enough.
+#
 # A lookup that fails answers no, so the chain goes on as it did before.
 waiting() {
 	local runs
 	runs=$(gh run list \
 		--repo "$GITHUB_REPOSITORY" \
 		--workflow ar2.yaml \
-		--json databaseId,status,displayTitle \
-		--jq ".[] | select(.databaseId != $RUN_ID) | select(.displayTitle | contains(\" named \") | not) | select(.status == \"queued\" or .status == \"pending\" or .status == \"waiting\" or .status == \"requested\") | \"\\(.databaseId) \\(.status)\"") || return 1
+		--json databaseId,status,displayTitle,createdAt \
+		--jq ".[] | select(.databaseId != $RUN_ID) | select(.displayTitle | contains(\" named \") | not) | select(.status == \"queued\" or .status == \"pending\" or .status == \"waiting\" or .status == \"requested\") | select((now - (.createdAt | fromdateiso8601)) < $STALE) | \"\\(.databaseId) \\(.status)\"") || return 1
 	if [ -z "$runs" ]; then
 		return 1
 	fi
