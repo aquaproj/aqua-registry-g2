@@ -1,0 +1,28 @@
+name: sinelaw/fresh
+type: github_release
+repo_owner: sinelaw
+repo_name: fresh
+repo_id: 907990001
+description: Terminal based IDE and text editor
+files:
+  - name: fresh
+    src: '{{.AssetWithoutExt}}/fresh'
+version_overrides:
+  - version_constraint: semver("> 0.1.27")
+    overrides:
+      - goos: windows
+        format: zip
+        files:
+          - name: fresh
+  - version_constraint: semver("<= 0.1.27")
+    overrides:
+      - goos: windows
+        format: zip
+        files:
+          - name: fresh
+  - version_constraint: "true"
+    overrides:
+      - goos: windows
+        format: zip
+        files:
+          - name: fresh
