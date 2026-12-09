@@ -221,6 +221,20 @@ jobs:
             ~/.local/share/aquaproj-aqua/pkgs/github_release/github.com/aquaproj/ar2
             ~/AppData/Local/aquaproj-aqua/pkgs/github_release/github.com/aquaproj/ar2
           key: ar2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('aqua/aqua.yaml', 'aqua/aqua-checksums.json') }}
+      # The Windows runners stopped shipping unzip around 2026-12-09, and aqua-installer
+      # unzips aqua with it ("unzip: command not found"). Windows' own tar (bsdtar) reads
+      # zip, so a stand-in named unzip hands the archive to it. Remove once aqua-installer
+      # no longer needs unzip.
+      - if: runner.os == 'Windows'
+        run: |
+          if command -v unzip >/dev/null; then
+            exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/unzip-shim"
+          # shellcheck disable=SC2016 # $1 belongs to the stand-in, not to this script
+          printf '#!/usr/bin/env bash\nexec /c/Windows/System32/tar.exe -xf "$1"\n' > "$RUNNER_TEMP/unzip-shim/unzip"
+          chmod +x "$RUNNER_TEMP/unzip-shim/unzip"
+          echo "$RUNNER_TEMP/unzip-shim" >> "$GITHUB_PATH"
       - uses: aquaproj/aqua-installer@c4b4103e24fc1a5271e45efb5e80190c7871362a # v4.2.0
         with:
           aqua_version: v2.67.0-lock.0
