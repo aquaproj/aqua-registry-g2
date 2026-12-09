@@ -1,6 +1,12 @@
 ---
 # ar2's configuration for this registry. See
 # https://github.com/aquaproj/ar2 for what it means.
+breadth:
+  # A package with a hole in its history is walked on every turn until it is filled, and
+  # each walk lists its releases from the newest down to the hole. 30 versions a turn
+  # rather than 10 fills cli/cli's 181 missing releases in 7 turns rather than 19, with a
+  # third of the listing requests.
+  step: 30
 ignored_packages:
   - name_regexp: hashicorp/.*
     reason: |
