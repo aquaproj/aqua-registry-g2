@@ -4,8 +4,9 @@
 # - Packages: of the packages in ar2's order, how many have a version published here, which
 #   is a pkgs/<shard>/<id>/versions.json on main.
 # - Backfill: how many have had their whole history walked (last_deep_check), since a sweep
-#   only sees the newest releases; and of those, how many also hold every version the last
-#   sweep saw (caught_up).
+#   only sees the newest releases; and of those, how many hold every version: the newest the
+#   last sweep saw (caught_up) and the whole history as the last walk read it
+#   (history_held).
 #
 # The state is the JSON layer of the artifact ar2 keeps in the container registry, read
 # with the registry's own API rather than GitHub's.
@@ -30,7 +31,7 @@ read -r total walked complete templates < <(jq -r '
 	[.packages[] | select(.template != true)] as $generated | [
 	($generated | length),
 	([$generated[] | select(.last_deep_check != null)] | length),
-	([$generated[] | select(.last_deep_check != null and .caught_up == true)] | length),
+	([$generated[] | select(.last_deep_check != null and .caught_up == true and .history_held == true)] | length),
 	([.packages[] | select(.template == true)] | length)
 ] | @tsv' state.json)
 
@@ -62,7 +63,7 @@ body=$(cat <<BODY
 |---|---:|---:|
 | Packages with a version published | $published / $total | $(percent "$published" "$total")% |
 | Packages whose history was walked | $walked / $total | $(percent "$walked" "$total")% |
-| Walked and holding every version swept | $complete / $total | $(percent "$complete" "$total")% |
+| Walked and holding every version | $complete / $total | $(percent "$complete" "$total")% |
 | Packages served as templates | $templates | |
 
 $versions versions published$(since "$versions" "$last_versions"). State saved at $saved, main at $(git rev-parse --short HEAD).

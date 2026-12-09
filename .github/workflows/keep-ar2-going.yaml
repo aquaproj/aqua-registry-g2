@@ -64,4 +64,9 @@ jobs:
           # that generates more spends less of the day sweeping. The app's token used at
           # most about 600 of its 5000 REST requests an hour at 10, and the job's timeout
           # is 30 minutes.
-          LIMIT: "30"
+          #
+          # 60 rather than 30: a package's turn takes up to 30 versions (ar2.yaml's step),
+          # so 30 was one package a run while history is being filled. Most runs end on
+          # their 20-minute time budget first, at 40 to 60 versions, so this is what lets
+          # them use it; the runs peaked at about 1500 REST requests an hour at 30.
+          LIMIT: "60"
