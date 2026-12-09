@@ -4,6 +4,9 @@ repo_owner: sinelaw
 repo_name: fresh
 repo_id: 907990001
 description: Terminal based IDE and text editor
+# Releases also carry a GUI build (fresh-gui-*) and a size-optimised one (fresh-min-size-*),
+# which tied with the editor's own fresh-editor-* archives.
+all_assets_filter: Asset startsWith "fresh-editor-"
 files:
   - name: fresh
     src: '{{.AssetWithoutExt}}/fresh'
