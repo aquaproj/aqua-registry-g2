@@ -4,5 +4,7 @@ repo_owner: ms-jpq
 repo_name: sad
 repo_id: 262460365
 description: CLI search and replace | Space Age seD
+# ci_* tags are builds CI made between releases, not releases.
+version_filter: not (Version startsWith "ci_")
 version_overrides:
   - version_constraint: "true"
