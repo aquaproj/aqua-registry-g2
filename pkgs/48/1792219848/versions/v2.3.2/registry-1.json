@@ -1,0 +1,73 @@
+{
+  "published_at": "2025-01-20T02:20:46Z",
+  "assets": [
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "rootless-containers",
+      "repo_name": "rootlesskit",
+      "repo_id": 135564955,
+      "asset": "rootlesskit-x86_64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "5d402d7995f1e2c369240de3c6f8eb4cc2a3d1f0f4877ac5362044b2e83962e9",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "rootlessctl",
+          "src": "rootlessctl"
+        },
+        {
+          "name": "rootlesskit",
+          "src": "rootlesskit"
+        },
+        {
+          "name": "rootlesskit-docker-proxy",
+          "src": "rootlesskit-docker-proxy"
+        }
+      ],
+      "github_artifact_attestations": {
+        "signer_workflow": "rootless-containers/rootlesskit/.github/workflows/release.yaml",
+        "source_ref": "refs/tags/v2.3.2",
+        "source_digest": "b8175e1f0b3987b9e2bd04e373f63b0ba0aa17c9",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "rootless-containers",
+      "repo_name": "rootlesskit",
+      "repo_id": 135564955,
+      "asset": "rootlesskit-aarch64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "0a4ed18c6794bfe5821cc6548f52b26b3b2296170f05df194c2073545200d968",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "rootlessctl",
+          "src": "rootlessctl"
+        },
+        {
+          "name": "rootlesskit",
+          "src": "rootlesskit"
+        },
+        {
+          "name": "rootlesskit-docker-proxy",
+          "src": "rootlesskit-docker-proxy"
+        }
+      ],
+      "github_artifact_attestations": {
+        "signer_workflow": "rootless-containers/rootlesskit/.github/workflows/release.yaml",
+        "source_ref": "refs/tags/v2.3.2",
+        "source_digest": "b8175e1f0b3987b9e2bd04e373f63b0ba0aa17c9",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    }
+  ]
+}
