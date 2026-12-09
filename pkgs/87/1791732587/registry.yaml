@@ -17,6 +17,13 @@ version_overrides:
       type: github_release
       asset: multiple.intoto.jsonl
   - version_constraint: semver("> 1.0.0-beta.49")
+  # Built before the move from GoogleContainerTools/kpt, so the provenance names the old
+  # repository and slsa-verifier rejects it against kptdev/kpt.
+  - version_constraint: semver("> 1.0.0-beta.35") and semver("<= 1.0.0-beta.44")
+    slsa_provenance:
+      type: github_release
+      asset: multiple.intoto.jsonl
+      source_uri: github.com/GoogleContainerTools/kpt
   - version_constraint: semver("> 1.0.0-beta.35")
     slsa_provenance:
       type: github_release
