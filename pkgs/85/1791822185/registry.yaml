@@ -7,10 +7,25 @@ description: Software Supply Chain Transparency Log
 files:
   - name: rekor-cli
 version_overrides:
-  # rekor_checksums.txt of v0.5.0 to v0.7.0 is signed with a certificate that carries no
-  # SCT, which today's cosign requires. The signer is still checked; this leaves out the
-  # SCT alone.
-  - version_constraint: semver(">= 0.5.0, <= 0.7.0")
+  # v0.6.0 and v0.7.0 sign rekor_checksums.txt and each asset (-keyless.sig) with
+  # certificates that carry no SCT, which today's cosign requires. The signer is still
+  # checked; this leaves out the SCT alone. Spelling the asset's signature out keeps ar2
+  # from inferring one without the option. v0.5.0's certificate doesn't verify at all
+  # (leaf certificate verification failed), so it is left out.
+  - version_constraint: semver(">= 0.6.0, <= 0.7.0")
+    cosign:
+      opts:
+        - --certificate-identity
+        - keyless@projectsigstore.iam.gserviceaccount.com
+        - --certificate-oidc-issuer
+        - https://accounts.google.com
+        - --insecure-ignore-sct
+      signature:
+        type: github_release
+        asset: '{{.Asset}}-keyless.sig'
+      certificate:
+        type: github_release
+        asset: '{{.Asset}}-keyless.pem'
     checksum:
       cosign:
         opts:
