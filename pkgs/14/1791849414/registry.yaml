@@ -11,3 +11,20 @@ supported_envs:
   - darwin
   - linux
   - amd64
+# A 32-bit ARM build is named linux_arm up to v1.0.3.
+asset_filters:
+  - version_constraint: semver("<= 1.0.3")
+    all_assets_filter: not (Asset contains "_arm.")
+version_overrides:
+  - version_constraint: semver("> 1.0.3")
+  # Up to v1.0.3 the darwin and linux archives keep the binary in a directory named after
+  # the archive, and the linux "arm" build is 32-bit, not arm64.
+  - version_constraint: "true"
+    files:
+      - name: speedtest
+        src: '{{.AssetWithoutExt}}/speedtest-go'
+    overrides:
+      - goos: windows
+        files:
+          - name: speedtest
+            src: speedtest-go
