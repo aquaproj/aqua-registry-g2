@@ -7,10 +7,13 @@ description: Software Supply Chain Transparency Log
 files:
   - name: rekor-cli
 version_overrides:
-  # rekor_checksums.txt of v0.5.0 to v0.7.0 is signed with a certificate that carries no
-  # SCT, which today's cosign requires. The signer is still checked; this leaves out the
-  # SCT alone.
+  # v0.5.0 to v0.7.0 sign rekor_checksums.txt and each asset (-keyless.sig) with
+  # certificates that carry no SCT, which today's cosign requires. The signer is still
+  # checked; this leaves out the SCT alone.
   - version_constraint: semver(">= 0.5.0, <= 0.7.0")
+    cosign:
+      opts:
+        - --insecure-ignore-sct
     checksum:
       cosign:
         opts:
