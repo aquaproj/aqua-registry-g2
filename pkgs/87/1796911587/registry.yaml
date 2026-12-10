@@ -1,0 +1,15 @@
+name: netbirdio/netbird
+type: github_release
+repo_owner: netbirdio
+repo_name: netbird
+repo_id: 357897199
+description: Connect devices in a secure peer-to-peer network using WireGuard
+version_filter: not (Version matches "-")
+files:
+  - name: netbird
+version_overrides:
+  - version_constraint: semver("> 0.5.1")
+  - version_constraint: semver("<= 0.5.1")
+    no_asset: true
+  - version_constraint: "true"
+all_assets_filter: Asset startsWith "netbird_" and not (Asset matches "_signed|\\.pkg$|\\.wasm$")
