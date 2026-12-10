@@ -1,0 +1,26 @@
+name: easyp-tech/easyp
+type: github_release
+repo_owner: easyp-tech
+repo_name: easyp
+repo_id: 705261484
+description: 'Protocol Buffers CLI: lint, breaking-change detection, code generation
+  and package management'
+version_overrides:
+  - version_constraint: semver("> 0.17.0")
+    files:
+      - name: easyp
+        src: '{{.AssetWithoutExt}}/easyp'
+      - name: easyp-mcp
+        src: '{{.AssetWithoutExt}}/easyp-mcp'
+  - version_constraint: semver("> 0.7.0")
+    files:
+      - name: easyp
+        src: '{{.AssetWithoutExt}}/easyp'
+  - version_constraint: semver("<= 0.7.0")
+    no_asset: true
+  - version_constraint: "true"
+    files:
+      - name: easyp
+        src: '{{.AssetWithoutExt}}/easyp'
+      - name: easyp-mcp
+        src: '{{.AssetWithoutExt}}/easyp-mcp'
