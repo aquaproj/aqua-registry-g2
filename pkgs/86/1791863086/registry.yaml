@@ -4,7 +4,20 @@ repo_owner: tkuchiki
 repo_name: alp
 repo_id: 43059568
 description: Access Log Profiler
+# Up to v0.2.3 the only linux ARM build is alp_linux_arm, which is 32-bit.
+asset_filters:
+  - version_constraint: semver("<= 0.2.3")
+    all_assets_filter: not (Asset contains "_arm.")
 version_overrides:
+  # Up to v0.2.3 the binary in the archive is named after the platform.
+  - version_constraint: semver("<= 0.2.3")
+    files:
+      - name: alp
+        src: alp_{{.OS}}_{{.Arch}}
+    supported_envs:
+      - darwin
+      - windows
+      - amd64
   - version_constraint: semver("> 1.0.8")
   - version_constraint: semver("<= 1.0.8")
     supported_envs:
