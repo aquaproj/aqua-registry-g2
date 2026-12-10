@@ -35,6 +35,20 @@ asset_rules:
     filter: Asset == "inletsctl.exe.tgz"
 version_overrides:
   - version_constraint: semver(">= 0.8.16")
+  # 0.5.0 to 0.8.0 keep the executables under bin/ in their archives.
+  - version_constraint: semver(">= 0.5.0, <= 0.8.0")
+    files:
+      - name: inletsctl
+        src: bin/inletsctl
+    overrides:
+      - goos: darwin
+        files:
+          - name: inletsctl
+            src: bin/inletsctl-darwin
+      - goarch: arm64
+        files:
+          - name: inletsctl
+            src: bin/inletsctl-arm64
   # inletsctl-darwin-arm64.tgz came with 0.8.16: 0.8.14 and older have no darwin/arm64 build,
   # so darwin/arm64 runs inletsctl-darwin from inletsctl-darwin.tgz under Rosetta.
   - version_constraint: "true"
