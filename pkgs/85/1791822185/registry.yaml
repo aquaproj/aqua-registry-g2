@@ -13,7 +13,17 @@ version_overrides:
   - version_constraint: semver(">= 0.5.0, <= 0.7.0")
     cosign:
       opts:
+        - --certificate-identity
+        - keyless@projectsigstore.iam.gserviceaccount.com
+        - --certificate-oidc-issuer
+        - https://accounts.google.com
         - --insecure-ignore-sct
+      signature:
+        type: github_release
+        asset: '{{.Asset}}-keyless.sig'
+      certificate:
+        type: github_release
+        asset: '{{.Asset}}-keyless.pem'
     checksum:
       cosign:
         opts:
