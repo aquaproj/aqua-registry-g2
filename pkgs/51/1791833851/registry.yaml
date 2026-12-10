@@ -9,3 +9,12 @@ files:
     src: ktunnel
   - name: ktunnel
     src: ktunnel
+version_overrides:
+  # v1.0.0-alpha keeps the binary under releases/<os>-<arch>/ in its archives.
+  - version_constraint: Version == "v1.0.0-alpha"
+    files:
+      - name: kubectl-tunnel
+        src: releases/{{.OS}}-{{.Arch}}/ktunnel
+      - name: ktunnel
+        src: releases/{{.OS}}-{{.Arch}}/ktunnel
+  - version_constraint: "true"
