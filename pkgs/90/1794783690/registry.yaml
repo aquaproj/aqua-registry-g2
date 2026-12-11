@@ -5,6 +5,11 @@ repo_name: github-commenter
 repo_id: 124439918
 description: Command line utility for creating GitHub comments on Commits, Pull Request
   Reviews or Issues
+# 0.10.1 publishes each darwin build twice, with and without a -r0 suffix, and nothing tells
+# the two apart. The ones without the suffix are taken.
+asset_filters:
+  - version_constraint: Version == "0.10.1"
+    all_assets_filter: not (Asset endsWith "-r0")
 version_overrides:
   - version_constraint: Version in ["0.11.1", "0.11.3", "0.11.4"]
     no_asset: true
