@@ -1,0 +1,39 @@
+{
+  "published_at": "2022-10-05T08:23:19Z",
+  "assets": [
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "kubernetes-sigs",
+      "repo_name": "zeitgeist",
+      "repo_id": 203176976,
+      "asset": "zeitgeist.exe",
+      "format": "raw",
+      "checksum": "4511e63b0dbba7184161b1c97a3bbe1c912570d1b628e5412ac8e82cd223391e",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "zeitgeist",
+          "src": "zeitgeist.exe"
+        }
+      ],
+      "cosign": {
+        "signature": {
+          "type": "github_release",
+          "repo_owner": "kubernetes-sigs",
+          "repo_name": "zeitgeist",
+          "asset": "zeitgeist.exe.sig"
+        },
+        "certificate": {
+          "type": "github_release",
+          "repo_owner": "kubernetes-sigs",
+          "repo_name": "zeitgeist",
+          "asset": "zeitgeist.exe.pem"
+        },
+        "certificate_identity": "https://github.com/kubernetes-sigs/zeitgeist/.github/workflows/release.yml@refs/tags/v0.3.4",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com"
+      }
+    }
+  ]
+}
