@@ -9,3 +9,9 @@ files:
 supported_envs:
   - linux/amd64
   - darwin
+version_overrides:
+  # Before v2.0.0 the command was redskyctl, which is what those archives hold.
+  - version_constraint: semver("< 2.0.0")
+    files:
+      - name: redskyctl
+  - version_constraint: "true"
