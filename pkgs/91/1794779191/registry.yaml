@@ -18,6 +18,14 @@ version_overrides:
       - linux
       - darwin
       - windows/arm64
+  # v0.1.0 to v0.3.0 publish each darwin build twice, with and without _signed, and nothing
+  # tells the two apart; v0.1.0 also carries a stray 0.2.0 _signed asset. The unsigned ones
+  # are taken, which every one of these releases has.
+  - version_constraint: semver(">= 0.1.0, <= 0.3.0")
+    all_assets_filter: not (Asset contains "_signed")
+    files:
+      - name: okta-aws-cli
+        src: okta-aws-cli_{{.Version}}
   - version_constraint: semver("> 0.0.3")
     files:
       - name: okta-aws-cli
