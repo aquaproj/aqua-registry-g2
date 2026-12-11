@@ -15,11 +15,26 @@ cosign:
     type: github_release
     asset: '{{.Asset}}.sigstore.json'
 version_overrides:
-  # The checksum files of v0.1.8 to v0.1.11 are signed with certificates that carry no SCT,
+  # The checksum files and assets of v0.1.8 to v0.1.11 are signed with certificates that carry no SCT,
   # which today's cosign requires. The signer is still checked; this leaves out the SCT
   # alone. v0.1.7 and older (certificates up to April 2022) don't verify even so (leaf
   # certificate verification failed), and are left unpublished.
   - version_constraint: semver(">= 0.1.8, <= 0.1.11")
+    # Each asset is signed the same way, as <asset>.sig with <asset>.pem, by the workflow of
+    # testifysec/witness, the repository's former name.
+    cosign:
+      opts:
+        - --certificate-identity
+        - https://github.com/testifysec/witness/.github/workflows/release.yml@refs/tags/{{.Version}}
+        - --certificate-oidc-issuer
+        - https://token.actions.githubusercontent.com
+        - --insecure-ignore-sct
+      signature:
+        type: github_release
+        asset: '{{.Asset}}.sig'
+      certificate:
+        type: github_release
+        asset: '{{.Asset}}.pem'
     checksum:
       cosign:
         opts:
