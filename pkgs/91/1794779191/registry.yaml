@@ -4,6 +4,12 @@ repo_owner: okta
 repo_name: okta-aws-cli
 repo_id: 511703407
 description: A CLI for having Okta as the IdP for AWS CLI operations
+# v0.1.0 to v0.3.0 publish each darwin build twice, with and without _signed, and nothing
+# tells the two apart; v0.1.0 also carries a stray 0.2.0 _signed asset. The unsigned ones
+# are taken, which every one of these releases has.
+asset_filters:
+  - version_constraint: semver(">= 0.1.0, <= 0.3.0")
+    all_assets_filter: not (Asset contains "_signed")
 version_overrides:
   - version_constraint: Version == "v1.2.2"
     files:
