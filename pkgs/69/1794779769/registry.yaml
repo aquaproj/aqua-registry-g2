@@ -9,6 +9,16 @@ supported_envs:
   - darwin
   - linux
 version_overrides:
+  # v2.0.0 alone names the binary in its archives kubitect-cli; v2.0.1 and later name it
+  # kubitect again.
+  - version_constraint: Version == "v2.0.0"
+    supported_envs:
+      - darwin
+      - linux
+      - amd64
+    files:
+      - name: kubitect
+        src: kubitect-cli
   - version_constraint: semver(">= 2.1.0")
   - version_constraint: "true"
     supported_envs:
