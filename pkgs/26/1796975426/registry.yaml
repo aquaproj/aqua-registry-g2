@@ -1,0 +1,27 @@
+name: datastax/astra-cli
+type: github_release
+repo_owner: datastax
+repo_name: astra-cli
+repo_id: 527557934
+description: Command Line Interface for DataStax Astra
+files:
+  - name: astra
+version_overrides:
+  - version_constraint: Version == "0.1.1"
+    no_asset: true
+  - version_constraint: Version == "0.6"
+    supported_envs:
+      - linux/amd64
+      - darwin
+  - version_constraint: semver("> 0.5")
+    files:
+      - name: astra
+        src: astra/bin/astra
+  - version_constraint: semver("<= 0.5")
+    supported_envs:
+      - linux/amd64
+      - darwin
+  - version_constraint: "true"
+    files:
+      - name: astra
+        src: astra/bin/astra
