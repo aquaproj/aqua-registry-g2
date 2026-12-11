@@ -1,0 +1,27 @@
+name: sattyamjjain/agent-audit-kit
+type: github_release
+repo_owner: sattyamjjain
+repo_name: agent-audit-kit
+repo_id: 1202079505
+description: Security scanner for MCP-connected AI agent pipelines
+github_artifact_attestations:
+  signer_workflow: sattyamjjain/agent-audit-kit/.github/workflows/build-and-attest.yml
+version_overrides:
+  - version_constraint: semver(">= 0.7.0")
+    files:
+      - name: aak
+        src: agent-audit-kit_{{trimV .Version}}_{{.OS}}_{{.Arch}}/aak
+      - name: agent-audit-kit
+        src: agent-audit-kit_{{trimV .Version}}_{{.OS}}_{{.Arch}}/agent-audit-kit
+    github_artifact_attestations:
+      signer_workflow: sattyamjjain/agent-audit-kit/.github/workflows/build-and-attest.yml
+  - version_constraint: semver("< 0.7.0")
+    no_asset: true
+  - version_constraint: "true"
+    files:
+      - name: aak
+        src: agent-audit-kit_{{trimV .Version}}_{{.OS}}_{{.Arch}}/aak
+      - name: agent-audit-kit
+        src: agent-audit-kit_{{trimV .Version}}_{{.OS}}_{{.Arch}}/agent-audit-kit
+    github_artifact_attestations:
+      signer_workflow: sattyamjjain/agent-audit-kit/.github/workflows/build-and-attest.yml
