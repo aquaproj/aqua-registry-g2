@@ -1,0 +1,41 @@
+name: nitaking/azlogtail
+type: github_release
+repo_owner: nitaking
+repo_name: azlogtail
+repo_id: 1477292561
+description: Terminal log viewer for Azure Container Apps, Jobs, and App Service
+version_overrides:
+  - version_constraint: semver("> 0.8.0")
+    files:
+      - name: azlogtail
+      - name: atail
+        src: bin/atail
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: semver("> 0.6.0")
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: semver("> 0.2.0")
+    files:
+      - name: azlogtail
+        src: acatail
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: semver("<= 0.2.0")
+    files:
+      - name: azlogtail
+        src: acalog
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: "true"
+    files:
+      - name: azlogtail
+      - name: atail
+        src: bin/atail
+    supported_envs:
+      - linux
+      - darwin
