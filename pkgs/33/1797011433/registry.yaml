@@ -1,0 +1,25 @@
+name: conn3xorg/conn3x
+type: github_release
+repo_owner: conn3xorg
+repo_name: conn3x
+repo_id: 1431839745
+description: One binary to provision and configure your infrastructure
+github_artifact_attestations:
+  signer_workflow: conn3xorg/conn3x/.github/workflows/release.yml
+version_overrides:
+  - version_constraint: semver(">= 0.10.0")
+    github_artifact_attestations:
+      signer_workflow: conn3xorg/conn3x/.github/workflows/release.yml
+  - version_constraint: semver(">= 0.7.0")
+    github_artifact_attestations:
+      signer_workflow: conn3xorg/conn3x/.github/workflows/release.yml
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: semver("< 0.7.0")
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: "true"
+    github_artifact_attestations:
+      signer_workflow: conn3xorg/conn3x/.github/workflows/release.yml
