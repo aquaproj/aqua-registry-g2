@@ -14,3 +14,14 @@ cosign:
   bundle:
     type: github_release
     asset: '{{.Asset}}.sigstore.json'
+version_overrides:
+  # The checksum files of v0.1.8 to v0.1.11 are signed with certificates that carry no SCT,
+  # which today's cosign requires. The signer is still checked; this leaves out the SCT
+  # alone. v0.1.7 and older (certificates up to April 2022) don't verify even so (leaf
+  # certificate verification failed), and are left unpublished.
+  - version_constraint: semver(">= 0.1.8, <= 0.1.11")
+    checksum:
+      cosign:
+        opts:
+          - --insecure-ignore-sct
+  - version_constraint: "true"

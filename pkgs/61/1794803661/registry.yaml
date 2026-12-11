@@ -13,7 +13,12 @@ version_overrides:
   - version_constraint: semver("> 0.0.9")
     github_artifact_attestations:
       signer_workflow: github/gh-actions-lock/.github/workflows/release.yml
+  # v0.0.9 and older were built when the repository was github/gh-actions-pin, so their
+  # attestations name that repository and its workflow.
   - version_constraint: semver("<= 0.0.9")
+    github_artifact_attestations:
+      repository: github/gh-actions-pin
+      signer_workflow: github/gh-actions-pin/.github/workflows/release.yml
   - version_constraint: "true"
     github_artifact_attestations:
       signer_workflow: github/gh-actions-lock/.github/workflows/release.yml
