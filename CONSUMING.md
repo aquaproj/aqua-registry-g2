@@ -64,7 +64,7 @@ it is waiting for in `pending`, and for a few days entries for them can be added
 - An environment in `environments` has no entry in `assets` yet. A tool installing the
   version there can't install it now, and may be able to later.
 - Until `until`, an entry can be added for any of them, or one can be taken out of
-  `environments` without an entry when its asset failed a check. Entries already in
+  `environments` without an entry when its asset failed its checksum or signature. Entries already in
   `assets` don't change.
 - After `until`, read the file as if it had no `pending`: nothing more is added. The one
   exception is a pull request opened before `until` and merged after it, which is rarely

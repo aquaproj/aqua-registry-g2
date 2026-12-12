@@ -97,7 +97,8 @@ Its entries are compared with the environment's entry in the version `pending` n
 for a person has one of the reasons in this skill -- a signature `from` had, an asset named
 unlike the others -- and is read as that section says, with `from` as the version before.
 
-Nothing about a pending environment needs a person before the deadline, and regenerating
+Nothing about a pending environment needs a person before the deadline, except a failed
+checksum or signature (below), and regenerating
 the version writes a file without `pending`, which stops ar2 waiting for it. Closing the
 version's own pull request delays the environments it does have as well: generated again,
 its deadline counts from then. The deadline does the asking. An environment still pending then goes to the package's issue labelled
