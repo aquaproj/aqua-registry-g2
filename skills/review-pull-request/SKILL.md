@@ -7,7 +7,8 @@ description: Read a pull request ar2 opened in aqua-registry-g2 and decide wheth
 
 Most of them merge themselves. A run generates `versions/<escaped version>/registry-1.json`
 for each version a package is missing, opens one pull request per version, and turns on
-auto-merge; CI downloads every asset the files describe, on a machine of the
+auto-merge -- and does the same for a version that gains environments it was
+[waiting for](#environments-the-version-is-still-waiting-for); CI downloads every asset the files describe, on a machine of the
 environment each entry is for, and opens it. A pull request that merges without anyone
 reading it is the normal case, and the trust in it comes from that check rather than
 from anyone's judgement.
@@ -72,6 +73,44 @@ then [generate the version again](../regenerate-versions/SKILL.md).
 
 A version where no environment could be read against the definition is a pull request of
 its own instead, which is the next section.
+
+## Environments the version is still waiting for
+
+> These environments aren't available yet; ar2 retries them until <until>
+
+Right after a release, the assets of some environments often aren't uploaded yet. The
+version is published with the environments ar2 could get, and the others are recorded in
+the file's `pending` with that deadline
+([README.md](../../README.md#pending-environments)). They are not a reason to stop: a
+pull request whose only difference from the version before is these environments merges
+itself. If it is waiting for a person, it is for another reason, and that reason's section
+applies.
+
+Until the deadline, ar2 tries them again, and each one it gets arrives in a pull request
+that changes nothing but that version's `registry-1.json`: it adds the environment's
+entry, takes it out of `pending`, and leaves every entry already there as it was. It isn't
+labelled `replaces-published`, since nothing published is replaced, and it merges itself.
+Its entries are compared with the environment's entry in the version `pending` names as
+`from`, the way a new version's are compared with the version before it, so one that waits
+for a person has one of the reasons in this skill -- a signature `from` had, an asset named
+unlike the others -- and is read as that section says, with `from` as the version before.
+
+Nothing about a pending environment needs a person before the deadline. Closing the pull
+request only delays the environment, and regenerating the version writes a file without
+`pending`, which stops ar2 waiting for it. The deadline does the asking. An environment still pending then goes to the package's issue labelled
+`missing-environment`, which says it wasn't available by the deadline and why, from one
+last try. That is where to look:
+
+- No asset, and upstream no longer builds the environment: close the issue.
+- No asset, or the wrong one, because the asset is named differently now: the definition is
+  what to fix, then [generate the version again](../regenerate-versions/SKILL.md), which
+  writes the file without `pending`.
+- A checksum or signature that failed: it went to the issue at once rather than at the
+  deadline, since that is what tampering would look like. Read it as a failed integrity
+  check, not as a late upload.
+
+A pull request adding an environment that is still open at the deadline is not closed, and
+its environment isn't put in the issue: the pull request is the hand-over.
 
 ## The pull request is versions waiting for a definition
 

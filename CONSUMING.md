@@ -42,6 +42,38 @@ Until 2026-10 each package was kept on a branch of its own, `pkg_<id>`, at the r
 
 `1` of `registry-1.json` is the major version of the registry schema. See [README.md](README.md#schema-version) for what a reader should do when a new one arrives.
 
+### A file that is still waiting for environments
+
+A registry.json is written once, with one exception. A version published while some of its
+assets weren't uploaded yet records the environments it is waiting for in `pending`, and for
+a few days entries for them can be added to the file
+([README.md](README.md#pending-environments)):
+
+```json
+{
+  "pending": {
+    "until": "2026-12-13T23:42:00Z",
+    "environments": [
+      {"os": "linux", "arch": "amd64", "from": "3.50.2", "commands": ["flutter"]}
+    ]
+  }
+}
+```
+
+- An environment in `environments` has no entry in `assets` yet. A tool installing the
+  version there can't install it now, and may be able to later.
+- Until `until`, an entry can be added for any of them. Entries already in `assets` don't
+  change.
+- After `until`, read the file as if it had no `pending`: nothing more is added, and the
+  file stays as it is. The one exception is a pull request opened before `until` and merged
+  after it, which is rarely more than a day after `until`.
+- A file without `pending` doesn't change, as before.
+
+So a tool that caches registry.json can keep a file without `pending` for good. One with
+`pending` should be fetched again while `until` hasn't passed, and once more after it -- a day
+after `until` is late enough for the exception above. `aqua lock update` does the second: it
+fetches such a file again when the copy it has was fetched before a day after `until`.
+
 ### A package served as a template
 
 A package that can't have its versions generated has `template-1.json` instead of
@@ -94,7 +126,9 @@ gh api 'repos/aquaproj/aqua-registry-g2/contents/pkgs/60/1790772860/versions.jso
   that orders the versions of a package whose tags aren't semver. It is empty where there is
   no release to ask, which is a package whose versions are tags.
 - `digest` is the SHA-256 of the `registry-1.json` the registry serves for that version, so
-  a reader that has the file can tell whether it is still the one the registry holds.
+  a reader that has the file can tell whether it is still the one the registry holds. It
+  changes when an entry is added to a file [waiting for environments](#a-file-that-is-still-waiting-for-environments),
+  once the list catches up with it.
 - `source` is the sha of the `versions` tree the list was made from. It is what says whether
   the list is still the package's: compare it with that tree, which is one request.
 
