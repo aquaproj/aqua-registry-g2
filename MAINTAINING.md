@@ -226,7 +226,8 @@ A release whose assets arrive one by one -- or outside GitHub, where ar2 can't s
 upload finished -- is often generated before every environment is there. ar2 publishes the
 environments it could get and records the others in the file's `pending`, with a deadline
 three days after the version was generated
-([README.md](README.md#pending-environments)). None of it needs a person until the deadline, except a checksum or signature that failed:
+([README.md](README.md#pending-environments)). None of it needs a person until the
+deadline, except a checksum or signature that failed:
 
 - The version's pull request merges itself. Its body lists the pending environments and
   the deadline ("These environments aren't available yet; ar2 retries them until ..."),
@@ -270,9 +271,9 @@ and a check that failed at generation are not recorded, and are handled as befor
 
 A run opens one issue per package for the environments a version was published without,
 labelled `missing-environment` -- for an environment that was
-[pending](#pending-environments), once its deadline passes, or at once if its asset turned
-up and failed its checksum or signature -- one for the versions a check of the release's integrity
-stopped, labelled `integrity`, and one for the versions that failed three runs in a row for a
+[pending](#pending-environments), once its deadline passes, or at once if its asset
+turned up and failed its checksum or signature -- one for the versions a check of the
+release's integrity stopped, labelled `integrity`, and one for the versions that failed three runs in a row for a
 reason that should pass on another try -- a server error, a rate limit -- labelled
 `transient-failure`, and comments on it again rather than opening another. Each
 says what it is about in a record the rendered issue doesn't show.

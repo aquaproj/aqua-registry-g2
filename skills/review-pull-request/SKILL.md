@@ -8,10 +8,10 @@ description: Read a pull request ar2 opened in aqua-registry-g2 and decide wheth
 Most of them merge themselves. A run generates `versions/<escaped version>/registry-1.json`
 for each version a package is missing, opens one pull request per version, and turns on
 auto-merge -- and does the same for a version that gains environments it was
-[waiting for](#environments-the-version-is-still-waiting-for); CI downloads every asset the files describe, on a machine of the
-environment each entry is for, and opens it. A pull request that merges without anyone
-reading it is the normal case, and the trust in it comes from that check rather than
-from anyone's judgement.
+[waiting for](#environments-the-version-is-still-waiting-for); CI downloads every asset the
+files describe, on a machine of the environment each entry is for, and opens it. A pull
+request that merges without anyone reading it is the normal case, and the trust in it
+comes from that check rather than from anyone's judgement.
 
 So a pull request waiting for a human is a pull request ar2 decided it could not answer
 for -- or one a person asked for, which `ar2 regenerate` opens and never auto-merges. Its
@@ -92,16 +92,19 @@ entry, takes it out of `pending`, and leaves every entry already there as it was
 labelled `replaces-published`, since it only adds to the file, and it merges itself. So
 does one that takes an environment out of `pending` without an entry, which is the case of
 a failed checksum or signature below.
+
 Its entries are compared with the environment's entry in the version `pending` names as
 `from`, the way a new version's are compared with the version before it, so one that waits
 for a person has one of the reasons in this skill -- a signature `from` had, an asset named
 unlike the others -- and is read as that section says, with `from` as the version before.
 
 Nothing about a pending environment needs a person before the deadline, except a failed
-checksum or signature (below), and regenerating
-the version writes a file without `pending`, which stops ar2 waiting for it. Closing the
-version's own pull request delays the environments it does have as well: generated again,
-its deadline counts from then. The deadline does the asking. An environment still pending then goes to the package's issue labelled
+checksum or signature (below). Regenerating the version writes a file without `pending`,
+which stops ar2 waiting for it. Closing the version's own pull request delays the
+environments it does have as well: generated again, its deadline counts from then. The
+deadline does the asking.
+
+An environment still pending at the deadline goes to the package's issue labelled
 `missing-environment`, which says it wasn't available by the deadline and why, from one
 last try. That is where to look:
 
