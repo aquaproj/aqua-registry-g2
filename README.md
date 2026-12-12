@@ -56,13 +56,65 @@ pkgs/
   for, and `registry-1.json` is generated from it. It also names the package, which is how
   the directory says which one it holds -- its own name doesn't.
 - `versions/<escaped version>/registry-1.json`: the static registry file, which is what
-  aqua reads. One per version, written once. We call it `registry.json` for short.
+  aqua reads. One per version, written once -- except that for a few days after a release,
+  a file that records [pending environments](#pending-environments) can still gain the
+  entries it is waiting for. We call it `registry.json` for short.
 - `versions.json`: the versions above as one list, with the date each release was published
   and the digest of the file the registry serves for it. It is brought up to date after the
   versions it lists merge, by [update-versions.yaml](.github/workflows/update-versions.yaml),
   and `versions/` stays the thing that decides what the registry holds.
 - `template-1.json`: for a [package served as a template](#a-package-served-as-a-template),
   in place of `versions.json` and `versions/`.
+
+#### Pending environments
+
+Right after a release, some of its assets may not be there yet: a project that uploads its
+builds one by one, or keeps them outside GitHub, can take hours to finish. ar2 doesn't hold
+the whole version back for them. It publishes the environments it could get, and records
+the ones it couldn't in the file's `pending`:
+
+```json
+{
+  "published_at": "2026-12-10T23:39:00Z",
+  "pending": {
+    "until": "2026-12-13T23:42:00Z",
+    "environments": [
+      {"os": "linux", "arch": "amd64", "from": "3.50.2", "commands": ["flutter"]},
+      {"os": "windows", "arch": "amd64", "from": "3.50.2", "commands": ["flutter"]}
+    ]
+  },
+  "assets": [ ... the darwin entries ... ]
+}
+```
+
+- `until` is when ar2 stops trying, in RFC 3339: three days after the version was first
+  generated. A file has one, and it is never extended. A pull request that was closed and
+  generated again counts from the new generation.
+- Each of `environments` has the `os`, `arch` and `variants` an entry has, and two more:
+  `from`, the newest version before this one that had an entry for that environment, and
+  `commands`, the names of the commands that entry provides. Both are carried over as they
+  are when the next version records the same environment.
+- Until `until`, ar2 tries the pending environments again, about once an hour. Each one it
+  can get is added in a pull request that writes its entry and takes it out of
+  `environments`, and `pending` goes with the last one. One whose asset turns up but fails
+  its checksum or signature is taken out of `environments` without an entry, and goes to a
+  person at once. The entries already in the file don't change in either.
+- After `until`, ar2 doesn't change the file and `pending` stays in it, but means nothing:
+  aqua and ar2 read a `pending` whose `until` has passed as if it weren't there. The one
+  exception is a pull request ar2 opened before `until` that merges after it. A person
+  [generating the version again](skills/regenerate-versions/SKILL.md) changes it, as for
+  any file. An
+  environment still pending at `until` goes to a person instead, through the package's
+  issue labelled `missing-environment`.
+- A file without `pending` waits for nothing, which is every file but these. A version
+  [generated again](skills/regenerate-versions/SKILL.md) by a person never has one.
+
+An environment is recorded only for a new release -- one published in the last three days,
+or for a package whose versions are tags, one newer than every version the registry holds --
+and only when the version before it had that environment and the asset for it couldn't be
+found: not in the release, or refused by the server. One whose asset was found
+but failed a check -- a checksum, a signature, an archive without the command -- isn't
+waiting for anything, and is left out as before.
 
 #### A package served as a template
 
