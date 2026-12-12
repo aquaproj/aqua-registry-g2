@@ -8,6 +8,13 @@ description: 'Free & Open Source CLI for Wolt: discover venues, inspect menus an
 github_artifact_attestations:
   signer_workflow: mekedron/wolt-cli/.github/workflows/release.yml
 version_overrides:
+  # v1.x archives hold wolt alone; wolt-mcp came later.
+  - version_constraint: semver("< 2.0.0")
+    files:
+      - name: wolt
+    supported_envs:
+      - linux
+      - darwin
   - version_constraint: semver("> 2.4.0")
     files:
       - name: wolt
