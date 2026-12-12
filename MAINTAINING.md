@@ -53,9 +53,10 @@ called from there:
   `replaces-published`, and ar2 doesn't turn auto-merge on for it, so it waits for a person:
   merging it, or turning auto-merge on for it, is what says the change was read and is
   meant. The checks don't read whether auto-merge is on, so it can be turned on before they
-  finish. The exception is a pull request that adds to a file the entries it was
-  [waiting for](README.md#pending-environments): nothing published changes in it, so it
-  isn't labelled and merges itself like a new version's. When
+  finish. The exception is a pull request that changes only the environments a file was
+  [waiting for](README.md#pending-environments) -- adding their entries, or taking one out
+  of `pending` -- and leaves every entry already published as it was: it isn't labelled and
+  merges itself. When
   every package had a branch of its own, a pull request couldn't reach another package; on
   `main` that is this check.
 - A package's definition may be deleted only once nothing it served is left beside it, and a
@@ -269,7 +270,8 @@ and a check that failed at generation are not recorded, and are handled as befor
 
 A run opens one issue per package for the environments a version was published without,
 labelled `missing-environment` -- for an environment that was
-[pending](#pending-environments), only once its deadline passes -- one for the versions a check of the release's integrity
+[pending](#pending-environments), once its deadline passes, or at once if its asset turned
+up and failed a check -- one for the versions a check of the release's integrity
 stopped, labelled `integrity`, and one for the versions that failed three runs in a row for a
 reason that should pass on another try -- a server error, a rate limit -- labelled
 `transient-failure`, and comments on it again rather than opening another. Each

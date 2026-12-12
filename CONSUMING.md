@@ -44,9 +44,10 @@ Until 2026-10 each package was kept on a branch of its own, `pkg_<id>`, at the r
 
 ### A file that is still waiting for environments
 
-A registry.json is written once, with one exception. A version published while some of its
-assets weren't uploaded yet records the environments it is waiting for in `pending`, and for
-a few days entries for them can be added to the file
+A registry.json is written once. Leaving aside what a person does -- generating a version
+again, or removing one ([README.md](README.md#schema-version)) -- there is one exception. A
+version published while some of its assets weren't uploaded yet records the environments
+it is waiting for in `pending`, and for a few days entries for them can be added to the file
 ([README.md](README.md#pending-environments)):
 
 ```json
@@ -62,17 +63,19 @@ a few days entries for them can be added to the file
 
 - An environment in `environments` has no entry in `assets` yet. A tool installing the
   version there can't install it now, and may be able to later.
-- Until `until`, an entry can be added for any of them. Entries already in `assets` don't
-  change.
-- After `until`, read the file as if it had no `pending`: nothing more is added, and the
-  file stays as it is. The one exception is a pull request opened before `until` and merged
-  after it, which is rarely more than a day after `until`.
-- A file without `pending` doesn't change, as before.
+- Until `until`, an entry can be added for any of them, or one can be taken out of
+  `environments` without an entry when its asset failed a check. Entries already in
+  `assets` don't change.
+- After `until`, read the file as if it had no `pending`: nothing more is added. The one
+  exception is a pull request opened before `until` and merged after it, which is rarely
+  more than a day after `until`.
+- A file without `pending` is like any other: ar2 doesn't add to it.
 
-So a tool that caches registry.json can keep a file without `pending` for good. One with
-`pending` should be fetched again while `until` hasn't passed, and once more after it -- a day
-after `until` is late enough for the exception above. `aqua lock update` does the second: it
-fetches such a file again when the copy it has was fetched before a day after `until`.
+So a tool that caches registry.json can treat a file without `pending` as it did before.
+One with `pending` is worth fetching again until a copy fetched a day after `until` is in
+hand, which is late enough for the exception above. That is what `aqua lock update` does:
+it fetches such a file again whenever the copy it has was fetched before a day after
+`until`, and uses the copy for good after that.
 
 ### A package served as a template
 

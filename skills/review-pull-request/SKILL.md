@@ -89,15 +89,18 @@ applies.
 Until the deadline, ar2 tries them again, and each one it gets arrives in a pull request
 that changes nothing but that version's `registry-1.json`: it adds the environment's
 entry, takes it out of `pending`, and leaves every entry already there as it was. It isn't
-labelled `replaces-published`, since nothing published is replaced, and it merges itself.
+labelled `replaces-published`, since it only adds to the file, and it merges itself. So
+does one that takes an environment out of `pending` without an entry, which is the case of
+a failed checksum or signature below.
 Its entries are compared with the environment's entry in the version `pending` names as
 `from`, the way a new version's are compared with the version before it, so one that waits
 for a person has one of the reasons in this skill -- a signature `from` had, an asset named
 unlike the others -- and is read as that section says, with `from` as the version before.
 
-Nothing about a pending environment needs a person before the deadline. Closing the pull
-request only delays the environment, and regenerating the version writes a file without
-`pending`, which stops ar2 waiting for it. The deadline does the asking. An environment still pending then goes to the package's issue labelled
+Nothing about a pending environment needs a person before the deadline, and regenerating
+the version writes a file without `pending`, which stops ar2 waiting for it. Closing the
+version's own pull request delays the environments it does have as well: generated again,
+its deadline counts from then. The deadline does the asking. An environment still pending then goes to the package's issue labelled
 `missing-environment`, which says it wasn't available by the deadline and why, from one
 last try. That is where to look:
 

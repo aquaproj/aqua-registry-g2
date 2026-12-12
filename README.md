@@ -91,15 +91,19 @@ the ones it couldn't in the file's `pending`:
   generated. A file has one, and it is never extended. A pull request that was closed and
   generated again counts from the new generation.
 - Each of `environments` has the `os`, `arch` and `variants` an entry has, and two more:
-  `from`, the newest version that has an entry for that environment, and `commands`, the
-  names of the commands that entry provides.
+  `from`, the newest version before this one that had an entry for that environment, and
+  `commands`, the names of the commands that entry provides. Both are carried over as they
+  are when the next version records the same environment.
 - Until `until`, ar2 tries the pending environments again, about once an hour. Each one it
   can get is added in a pull request that writes its entry and takes it out of
-  `environments`, and `pending` goes with the last one. The entries already in the file
-  don't change.
-- After `until`, the file doesn't change and `pending` stays in it, but means nothing: aqua
-  and ar2 read a `pending` whose `until` has passed as if it weren't there. The one
-  exception is a pull request ar2 opened before `until` that merges after it. An
+  `environments`, and `pending` goes with the last one. One whose asset turns up but fails
+  its checksum or signature is taken out of `environments` without an entry, and goes to a
+  person at once. The entries already in the file don't change in either.
+- After `until`, ar2 doesn't change the file and `pending` stays in it, but means nothing:
+  aqua and ar2 read a `pending` whose `until` has passed as if it weren't there. The one
+  exception is a pull request ar2 opened before `until` that merges after it. A person
+  [generating the version again](skills/regenerate-versions/SKILL.md) changes it, as for
+  any file. An
   environment still pending at `until` goes to a person instead, through the package's
   issue labelled `missing-environment`.
 - A file without `pending` waits for nothing, which is every file but these. A version
