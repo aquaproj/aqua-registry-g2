@@ -58,7 +58,7 @@ jobs:
       - if: steps.plan.outputs.packages != ''
         uses: aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1 # v4.2.1
         with:
-          aqua_version: v2.67.0-lock.0
+          aqua_version: v2.67.0-lock.1
           packages: ar2
           # -a includes the global configuration. Without it the packages pinned there
           # are not linked and the command isn't found.
@@ -223,7 +223,7 @@ jobs:
           key: ar2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('aqua/aqua.yaml', 'aqua/aqua-checksums.json') }}
       - uses: aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1 # v4.2.1
         with:
-          aqua_version: v2.67.0-lock.0
+          aqua_version: v2.67.0-lock.1
           packages: ar2
           aqua_opts: -l -a
       # The entries of this environment, on a machine of this environment, a package at a
@@ -304,7 +304,7 @@ jobs:
           key: ar2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('aqua/aqua.yaml', 'aqua/aqua-checksums.json') }}
       - uses: aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1 # v4.2.1
         with:
-          aqua_version: v2.67.0-lock.0
+          aqua_version: v2.67.0-lock.1
           packages: ar2
           aqua_opts: -l -a
       # Every definition and registry.json in the pull request has to be exactly what
