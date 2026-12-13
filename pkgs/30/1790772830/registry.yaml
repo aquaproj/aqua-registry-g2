@@ -8,6 +8,25 @@ files:
   - name: git-lfs
     src: git-lfs-{{trimV .Version}}/git-lfs
 version_overrides:
+  # v2.6.0's and v1.4.3's Windows archives name the command after the build.
+  - version_constraint: Version == "v2.6.0"
+    files:
+      - name: git-lfs
+        src: git-lfs
+    overrides:
+      - goos: windows
+        files:
+          - name: git-lfs
+            src: git-lfs-windows-amd64
+  - version_constraint: Version == "v1.4.3"
+    files:
+      - name: git-lfs
+        src: git-lfs
+    overrides:
+      - goos: windows
+        files:
+          - name: git-lfs
+            src: git-lfs-x64
   - version_constraint: semver(">= 3.2.0")
   - version_constraint: "true"
     files:
