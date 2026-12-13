@@ -7,6 +7,9 @@ description: Yet another cross-platform graphical process/system monitor
 version_filter: not (Version == "nightly")
 files:
   - name: btm
+# The x86_64 linux gnu build also comes built against glibc 2.17 (named gnu2-17, from 0.9.7
+# gnu-2-17), which nothing else tells apart from the usual one.
+all_assets_filter: not (Asset contains "2-17")
 github_artifact_attestations:
   signer_workflow: ClementTsang/bottom/.github/workflows/build_releases.yml
 version_overrides:
