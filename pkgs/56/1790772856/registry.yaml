@@ -6,11 +6,13 @@ repo_id: 565629124
 description: Vulnerability scanner written in Go which uses the data provided by https://osv.dev
 version_overrides:
   - version_constraint: Version == "v1.4.2"
-  # v1.4.3's provenance is signed but names no source ref, so slsa-verifier fails with
-  # "verifying tag: invalid ref".
-  - version_constraint: Version == "v1.4.3"
+  # v1.4.2's and v1.4.3's provenance comes from a workflow_dispatch run on main and names no
+  # tag, so slsa-verifier checks it without --source-tag.
+  - version_constraint: Version in ["v1.4.2", "v1.4.3"]
     slsa_provenance:
-      enabled: false
+      type: github_release
+      asset: multiple.intoto.jsonl
+      source_tag: "-"
   - version_constraint: semver("> 1.6.2")
     slsa_provenance:
       type: github_release
