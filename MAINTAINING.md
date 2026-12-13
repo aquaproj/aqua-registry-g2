@@ -48,17 +48,13 @@ called from there:
   request touches, and refuses what no pull request may do. A package's pull request from
   `ar2_<id>`, `ar2_<id>_<version>` or `ar2_<id>__needs-definition` touches that package's
   directory and nothing else, the one from `ar2_versions` touches nothing but `versions.json`
-  files, and one from any other `ar2_` branch touches no package. A pull request that
-  changes or removes a `registry-*.json` already published is labelled
-  `replaces-published`, and ar2 doesn't turn auto-merge on for it, so it waits for a person:
-  merging it, or turning auto-merge on for it, is what says the change was read and is
-  meant. The checks don't read whether auto-merge is on, so it can be turned on before they
-  finish. The exception is a pull request that changes only the environments a file was
-  [waiting for](README.md#pending-environments) -- adding their entries, or taking one out
-  of `pending` -- and leaves every entry already published as it was: it isn't labelled
-  `replaces-published`, and merges itself unless an entry it adds has to be looked at, which
-  labels it `needs-review` instead. When every package had a branch of its own, a pull
-  request couldn't reach another package; on `main` that is this check.
+  files, and one from any other `ar2_` branch touches no package. A pull request
+  ar2 labels `replaces-published`
+  ([when it does](https://github.com/aquaproj/ar2/blob/main/docs/generating-a-version.md#when-something-goes-wrong))
+  waits for a person: merging it, or turning auto-merge on for it, is what says the change
+  was read and is meant. The checks don't read whether auto-merge is on, so it can be turned
+  on before they finish. When every package had a branch of its own, a pull request couldn't
+  reach another package; on `main` that is this check.
 - A package's definition may be deleted only once nothing it served is left beside it, and a
   new package directory may not take an id, a name or an alias the registry already holds
   ([check-packages.sh](.github/scripts/check-packages.sh)).
@@ -222,67 +218,28 @@ weren't uploaded yet, and the pull requests that add them afterwards: see
 
 ## Pending environments
 
-A release whose assets arrive one by one -- or outside GitHub, where ar2 can't see when the
-upload finished -- is often generated before every environment is there. ar2 publishes the
-environments it could get and records the others in the file's `pending`, with a deadline
-three days after the version was generated
-([README.md](README.md#pending-environments)). None of it needs a person until the
-deadline, except a checksum or signature that failed:
+A release whose assets arrive one by one is often generated before every environment is
+there. What ar2 does then -- publishes the environments it could get, records the others in
+the file's `pending` ([README.md](README.md#pending-environments)), and tries them again until
+a deadline -- is in
+[ar2's documentation](https://github.com/aquaproj/ar2/blob/main/docs/generating-a-version.md#environments-a-version-is-waiting-for).
 
-- The version's pull request merges itself. Its body lists the pending environments and
-  the deadline ("These environments aren't available yet; ar2 retries them until ..."),
-  and they aren't a reason to wait for a person. Anything else is, as before: a signature
-  the version before had, an asset named unlike the others.
-- A run tries every version with environments pending, about once an hour each, apart from
-  the order and whatever else the run does. An environment it can get is added in a pull
-  request that changes that version's `registry-1.json` and nothing else, and merges
-  itself. One pull request per version: an environment that
-  arrives while it is open is added to it. Its entries are checked against the
-  environment's entry in the version named in `from`, as a new version's are against the
-  version before it, so the same things stop it for a person.
-- The next version counts an environment pending in the one before it as one it had. If it
-  can't get it either, it records it as pending as well, rather than stopping for a person.
-
-What reaches a person is the package's issue labelled `missing-environment`:
-
-- An environment still pending at the deadline. The issue says it wasn't available by then
-  and why, from one last try: no asset, an asset of another architecture, an archive
-  without the command. The file keeps its `pending`, which nothing reads any more, and
-  nothing tries the environment again. Either upstream stopped building it -- close the
-  issue -- or the asset is named differently now, which is the definition to
-  [fix](skills/fix-definition/SKILL.md) and the version to
-  [generate again](skills/regenerate-versions/SKILL.md).
-- An environment whose asset turned up but failed its checksum or signature, after ar2 has
-  given an upload still in progress an hour to finish. That is what tampering would look
-  like, so ar2 stops waiting for it at once: it goes to the issue
-  with the reason, and a pull request that merges itself takes it out of `environments`.
-- A version that merged after its deadline -- one that waited for a person -- has every
-  environment it still has pending put in the issue by the next run, without trying again.
-
-A pull request adding an environment that is still open at the deadline stays open, and its
-environment isn't put in the issue: the pull request is what is in front of a person. One
-waiting for a person stopped for a reason a new version would stop for, and is read the
-same way.
-
-An environment the version before didn't have, a version filled in long after its release,
-and a check that failed at generation are not recorded, and are handled as before.
+What reaches a person is the package's issue labelled `missing-environment`. For an
+environment still pending at the deadline, it says why, from one last try: no asset, an asset
+of another architecture, an archive without the command. Either upstream stopped building it
+-- close the issue -- or the asset is named differently now, which is the definition to
+[fix](skills/fix-definition/SKILL.md) and the version to
+[generate again](skills/regenerate-versions/SKILL.md).
 
 ## The issues ar2 opens
 
-A run opens one issue per package for the environments a version was published without,
-labelled `missing-environment` -- for an environment that was
-[pending](#pending-environments), once its deadline passes, or at once if its asset
-turned up and failed its checksum or signature -- one for the versions a check of the
-release's integrity stopped, labelled `integrity`, and one for the versions that failed three runs in a row for a
-reason that should pass on another try -- a server error, a rate limit -- labelled
-`transient-failure`, and comments on it again rather than opening another. Each
-says what it is about in a record the rendered issue doesn't show.
+A run opens one issue per package for each kind of problem it couldn't settle --
+`missing-environment`, `integrity` and `transient-failure` -- and comments on it again rather
+than opening another. What each is about, and when `ar2 close-issues` closes it, is in
+[ar2's documentation](https://github.com/aquaproj/ar2/blob/main/docs/generating-a-version.md#the-issues).
 
-The close-issues job of [hourly.yaml](.github/workflows/hourly.yaml) runs `ar2 close-issues` every hour,
-not on each merge, since a run spends a REST call per version its issues name. It closes an issue once every environment it names is
-in the version's `registry.json` again -- `ar2 regenerate` puts it back -- or the version is no
-longer served, and every version it names as stopped or failing is served. An issue from before the
-records stays open until a person closes it.
+The close-issues job of [hourly.yaml](.github/workflows/hourly.yaml) runs `ar2 close-issues`
+every hour, not on each merge, since a run spends a REST call per version its issues name.
 
 ## The state
 

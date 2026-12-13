@@ -60,6 +60,10 @@ The definition, `registry.yaml` in each package's directory, is still there. It 
 release can't be read for -- a filter narrowing which assets are the command, the path of a
 file inside an archive, aliases -- and it is the one file a person writes.
 
+How a version is generated in detail -- which asset is picked, what is checked, and when a
+pull request waits for a person -- is in
+[ar2's documentation](https://github.com/aquaproj/ar2/blob/main/docs/generating-a-version.md).
+
 ## What it costs
 
 - A version can't be installed until its `registry.json` has been generated. The runs are

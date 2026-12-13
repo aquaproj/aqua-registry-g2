@@ -22,6 +22,13 @@ Editing files by hand is the other half, and it is ordinary git: a package's `re
 needs a pull request -- `main` requires one -- and the commit has to be signed, which it is when
 git is configured to sign.
 
+## ar2's behaviour is documented in ar2
+
+What ar2 does -- what it generates, when a pull request waits for a person, when it opens or
+closes an issue -- is documented in [ar2's docs/](https://github.com/aquaproj/ar2/tree/main/docs).
+Don't restate it in this repository's documents or skills: link there. What this repository's
+workflows and scripts decide -- when a command runs, what the checks refuse -- is written here.
+
 ## Where things are
 
 - [README.md](README.md): what the repository holds and how it is laid out.
