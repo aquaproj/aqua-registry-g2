@@ -6,8 +6,9 @@ name: rewrite
 # Run once, with the chain stopped until its pull request merges -- disable the ar2 workflow,
 # since cancelling a run no longer stops it (see keep-ar2-going.yaml). It opens one pull request,
 # which wc_packages.yaml checks with ar2 rewrite --verify instead of downloading every asset
-# again. A version merged while it is open conflicts with it, since both write the package's
-# versions.json.
+# again. A version merged while it is open leads to a conflict with it once
+# update-versions.yaml has brought that package's versions.json up to date, since both write
+# it.
 on:
   workflow_dispatch:
     inputs:
