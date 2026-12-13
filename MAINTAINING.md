@@ -55,10 +55,10 @@ called from there:
   meant. The checks don't read whether auto-merge is on, so it can be turned on before they
   finish. The exception is a pull request that changes only the environments a file was
   [waiting for](README.md#pending-environments) -- adding their entries, or taking one out
-  of `pending` -- and leaves every entry already published as it was: it isn't labelled and
-  merges itself. When
-  every package had a branch of its own, a pull request couldn't reach another package; on
-  `main` that is this check.
+  of `pending` -- and leaves every entry already published as it was: it isn't labelled
+  `replaces-published`, and merges itself unless an entry it adds has to be looked at, which
+  labels it `needs-review` instead. When every package had a branch of its own, a pull
+  request couldn't reach another package; on `main` that is this check.
 - A package's definition may be deleted only once nothing it served is left beside it, and a
   new package directory may not take an id, a name or an alias the registry already holds
   ([check-packages.sh](.github/scripts/check-packages.sh)).
