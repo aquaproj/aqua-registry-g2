@@ -4,3 +4,11 @@ repo_owner: projectdiscovery
 repo_name: subfinder
 repo_id: 127519518
 description: Subfinder is a subdomain discovery tool that discovers valid subdomains for websites. Designed as a passive framework to be useful for bug bounties and safe for penetration testing
+version_overrides:
+  # Up to v2.3.4 each archive holds the command as subfinder-<os>-amd64, and only amd64 is
+  # built.
+  - version_constraint: semver("<= 2.3.4")
+    files:
+      - name: subfinder
+        src: subfinder-{{.OS}}-amd64
+  - version_constraint: "true"
