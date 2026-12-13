@@ -4,3 +4,12 @@ repo_owner: Schniz
 repo_name: fnm
 repo_id: 166045424
 description: Fast and simple Node.js version manager, built in Rust
+version_overrides:
+  # v1.0.0 to v1.2.0's fnm-linux.zip holds fnm-linux/fnm-linux.
+  - version_constraint: semver(">= 1.0.0, < 1.3.0")
+    overrides:
+      - goos: linux
+        files:
+          - name: fnm
+            src: fnm-linux/fnm-linux
+  - version_constraint: "true"
