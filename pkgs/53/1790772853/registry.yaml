@@ -5,7 +5,7 @@ repo_name: tools
 repo_id: 27146054
 description: Goyacc is a version of yacc for Go. It is written in Go and generates parsers written in Go
 path: golang.org/x/tools/cmd/goyacc
-version_filter: not (Version startsWith "gopls/")
+version_filter: not (Version startsWith "gopls/" or Version startsWith "cmd/")
 version_source: github_tag
 files:
   - name: goyacc
