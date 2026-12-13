@@ -15,7 +15,11 @@
 # A registry-*.json already published may be changed or removed. ar2 never turns auto-merge
 # on for such a pull request and labels it replaces-published, so it waits for a person; a
 # person turning auto-merge on for one is that person's decision, and the checks don't
-# second-guess it.
+# second-guess it. The exception is a pull request that changes only the environments a file
+# was waiting for (README.md#pending-environments) -- adding their entries, or taking one out
+# of pending -- and leaves every entry already published as it was: it isn't labelled
+# replaces-published, and merges itself unless an entry it adds has to be looked at, which
+# labels it needs-review instead.
 #
 # It writes what the jobs after it need to $GITHUB_OUTPUT: the package directories, and the
 # registry files to check.

@@ -51,7 +51,10 @@ somebody installs it.
 A `registry.json` holds one version and no `version_overrides`, `overrides` or templates, so
 a tool reads it as it is. It is written once, and replaced only when the definition it came
 from turns out to be wrong: generated again from the fixed definition and reviewed by a
-person, never edited by hand.
+person, never edited by hand. The one thing added to it otherwise is what the release hadn't
+uploaded yet: for a few days after a release, a file records the environments it is still
+[waiting for](../README.md#pending-environments), and their entries are added as they come,
+leaving the entries already there as they were.
 
 The definition, `registry.yaml` in each package's directory, is still there. It holds what a
 release can't be read for -- a filter narrowing which assets are the command, the path of a

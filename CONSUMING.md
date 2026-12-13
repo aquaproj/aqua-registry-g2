@@ -141,13 +141,14 @@ has one.
 The list is derived, and `versions/` is what decides what the registry holds. A list that
 hasn't caught up is possible, and the tree is right when they disagree.
 
-The list is written in the same pull request as the versions it lists, so it is normally
-current the moment they are. What that doesn't cover is the pull request of versions that
-waited for somebody to write their definition: it leaves the list alone, because the
-package's other pull requests write it in the meantime and the two would conflict. Once
-it merges, the list is behind until the package's next pull request, which notices that
-`source` isn't the directory any more and writes the list again. So a reader that must
-not miss a version reads the tree.
+A pull request adding a version, or adding environments to one, leaves the list alone: the
+list records the sha of the `versions` tree it was made from, so two pull requests open for
+one package would conflict on it. Once one merges, the list is behind until
+[update-versions.yaml](.github/workflows/update-versions.yaml) brings it up to date, in a
+pull request that merges itself; its schedule, twice an hour, catches a merge that started
+no run. The pull requests about a package as a whole -- generating its versions again,
+removing them -- write the list themselves. So a reader that must not miss a version reads
+the tree.
 
 ### From the tree
 
