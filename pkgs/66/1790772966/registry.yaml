@@ -4,3 +4,10 @@ repo_owner: projectdiscovery
 repo_name: httpx
 repo_id: 267713284
 description: httpx is a fast and multi-purpose HTTP toolkit allows to run multiple probers using retryablehttp library, it is designed to maintain the result reliability with increased threads
+version_overrides:
+  # Up to v0.0.2 each archive holds the command as httpx-<os>-amd64, and only amd64 is built.
+  - version_constraint: semver("<= 0.0.2")
+    files:
+      - name: httpx
+        src: httpx-{{.OS}}-amd64
+  - version_constraint: "true"
