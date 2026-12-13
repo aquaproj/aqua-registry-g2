@@ -4,6 +4,7 @@ repo_owner: bazelbuild
 repo_name: bazel-watcher
 repo_id: 91018552
 description: Tools for building Bazel targets when source files change
+version_filter: Version != "V0.25.1"
 files:
   - name: ibazel
 version_overrides:
@@ -13,8 +14,6 @@ version_overrides:
     supported_envs:
       - linux/amd64
       - windows
-  - version_constraint: Version == "V0.25.1"
-    version_prefix: V
   - version_constraint: Version == "V0.26.4"
     version_prefix: V
     supported_envs:
