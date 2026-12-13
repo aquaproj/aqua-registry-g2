@@ -19,6 +19,9 @@ supported_envs:
   - darwin
   - linux
   - amd64
+# From v3.3.0 each macOS build comes in a JavaScriptCore flavour as well, which nothing in
+# the name tells apart from the usual one.
+all_assets_filter: not (Asset contains "-jsc")
 version_overrides:
   # v6.0.0's linux/arm64 archive holds bin/wasmer-headless alone.
   - version_constraint: Version == "v6.0.0"
@@ -35,8 +38,11 @@ version_overrides:
       - windows/amd64
   - version_constraint: semver(">= 3.0.0-beta")
   - version_constraint: semver(">= 3.0.0-alpha")
-  - version_constraint: semver(">= 2.2.1")
+  # Only 2.2.x ship wapm and wax; 2.3.0 dropped them again.
+  - version_constraint: semver(">= 2.2.1, < 2.3.0")
     files:
+      - name: wasmer
+        src: bin/wasmer
       - name: wapm
         src: bin/wapm
       - name: wasmer-headless
