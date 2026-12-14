@@ -243,14 +243,18 @@ every hour, not on each merge, since a run spends a REST call per version its is
 
 ## The state
 
-The order runs work through: how many turns each package has had, its stars, and the
-versions the registry was found to hold. It lives in this repository's container registry
-(`ghcr.io`) rather than in a branch, so writing it isn't a commit and doesn't need review.
+It holds the order runs work through, and what each package was last found to hold. What
+it records and how a run uses it is in
+[ar2's documentation](https://github.com/aquaproj/ar2/blob/main/docs/when-versions-are-generated.md#the-state).
+It lives in this repository's container registry (`ghcr.io`) rather than in a branch, so
+writing it isn't a commit and doesn't need review.
 
 `ar2 init` builds it and pushes it there. A run writes it back, and adds whatever
 aqua-registry has gained since, so `ar2 init` is not part of ordinary operation -- it is
-for the first time, or for rebuilding one that was lost. A run that finds no state builds
-it from scratch.
+for the first time, or for rebuilding one that was lost: rebuilding loses every package's
+turns and records
+([what the state holds](https://github.com/aquaproj/ar2/blob/main/docs/when-versions-are-generated.md#the-state)).
+A run that finds no state builds it from scratch.
 
 Reading it needs no workflow, since it writes nothing:
 
@@ -261,10 +265,8 @@ ar2 state --repository aquaproj/aqua-registry-g2 <package name>...
 
 Without a name it says how far the registry has got, which every run also writes into its
 job summary. With one it answers the question an issue asks -- why has this package not
-been generated -- with the things that decide it: how many turns it has had, how far behind
-the order that leaves it, whether it already holds every version the last sweep saw, and
-whether its history has ever been walked. A name the order doesn't hold says so, which is
-itself the answer.
+been generated. What each line means is in
+[ar2's documentation](https://github.com/aquaproj/ar2/blob/main/docs/when-versions-are-generated.md#reading-ar2-state).
 
 ## How To Update ar2
 
