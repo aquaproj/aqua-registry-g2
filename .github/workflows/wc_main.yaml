@@ -24,19 +24,33 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             aqua
-      # ar2's own install, kept between runs: with it restored aqua neither downloads ar2 nor
-      # verifies its attestation, which asks GitHub's API. Every pull request runs these jobs,
-      # and verifying ar2 for each used up GITHUB_TOKEN's thousand requests an hour. Only ar2's
-      # directory, so that a package a job tests is never restored rather than installed.
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      # aqua's install, made on main by cache-aqua.yaml, whose comment says why it can be
+      # restored without verifying it again. Restored, aqua-installer installs no aqua, and
+      # aqua downloads none of aqua-proxy, the registry, ar2 and yq, nor verifies ar2's
+      # attestation, which asks GitHub's API: verifying ar2 for every job used up
+      # GITHUB_TOKEN's thousand requests an hour. The whole root, because ar2 test installs
+      # no package it tests into it, so nothing restored stands in for what a job checks.
+      #
+      # The exact key is the one this job's aqua makes: keep its version the same as
+      # aqua_version below (Renovate raises both, and the aqua-version check fails when
+      # they differ). Without it, after aqua went back to an older version, the newest
+      # cache would still hold the newer one, and every job would install aqua again. The
+      # prefixes are for a pull request changing aqua/ or aqua's version: what is restored
+      # then is used where it fits, and the rest is installed as before. Nothing is saved.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            ~/.local/share/aquaproj-aqua/pkgs/github_release/github.com/aquaproj/ar2
-            ~/AppData/Local/aquaproj-aqua/pkgs/github_release/github.com/aquaproj/ar2
-          key: ar2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('aqua/aqua.yaml', 'aqua/aqua-checksums.json') }}
+            ~/.local/share/aquaproj-aqua
+            ~/AppData/Local/aquaproj-aqua
+          key: aqua-root-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('aqua/aqua.yaml', 'aqua/aqua-checksums.json') }}-v2.67.0-lock.1
+          restore-keys: |
+            aqua-root-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('aqua/aqua.yaml', 'aqua/aqua-checksums.json') }}-
+            aqua-root-${{ runner.os }}-${{ runner.arch }}-
       - uses: aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1 # v4.2.1
         with:
           aqua_version: v2.67.0-lock.1
+          # The restored aqua, when it is the version asked for.
+          skip_install_aqua: same_version
           packages: ar2
           # -a includes the global configuration, which is where ar2 is pinned.
           aqua_opts: -l -a
@@ -94,6 +108,24 @@ jobs:
           gh api rate_limit --jq '"api-budget end core=\(.resources.core.used)/\(.resources.core.limit) graphql=\(.resources.graphql.used)/\(.resources.graphql.limit) reset=\(.resources.core.reset)"'
         env:
           GH_TOKEN: ${{ github.token }}
+
+  # Every aqua_version the workflows name is one version, and every key restoring aqua's
+  # install names that version too. A key left behind still restores, so nothing would
+  # fail: the jobs would restore a cache of the old aqua and install the new one every
+  # time, and the cache would stop doing anything without a word.
+  aqua-version:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+      # In a script rather than here: the patterns it looks for would find themselves.
+      - run: bash .github/scripts/check-aqua-version.sh
 
   # A skill whose front matter doesn't parse doesn't load, and nothing says so until
   # somebody asks for it. 'claude plugin validate' won't catch it: it validates a plugin,

@@ -7,4 +7,20 @@
   // The packages are generated files, thousands of them, and none is a dependency
   // Renovate could update.
   ignorePaths: ["pkgs/**"],
+  customManagers: [
+    // The version at the end of each key restoring aqua's install, which has to be the
+    // aqua_version beside it (see cache-aqua.yaml). aqua-renovate-config raises
+    // aqua_version alone; the same dependency, datasource and versioning put this one in
+    // the same branch and pull request. The aqua-version check fails if they part.
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^\\.github/workflows/.*\\.ya?ml$/"],
+      matchStrings: [
+        "key: aqua-root-[^\\n]*-(?<currentValue>v[^'\" \\n]+)\\n",
+      ],
+      depNameTemplate: "aquaproj/aqua",
+      datasourceTemplate: "github-releases",
+      versioningTemplate: "semver",
+    },
+  ],
 }
