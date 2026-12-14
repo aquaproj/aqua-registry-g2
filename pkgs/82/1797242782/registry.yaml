@@ -1,0 +1,17 @@
+name: github/gh-aw
+type: github_release
+repo_owner: github
+repo_name: gh-aw
+repo_id: 1036865607
+description: GitHub Agentic Workflows
+github_artifact_attestations:
+  signer_workflow: github/gh-aw/.github/workflows/release.lock.yml
+version_overrides:
+  - version_constraint: semver("> 1.3.1")
+    github_artifact_attestations:
+      signer_workflow: github/gh-aw/.github/workflows/release.lock.yml
+  - version_constraint: semver("> 0.32.2")
+  - version_constraint: semver("<= 0.32.2")
+  - version_constraint: "true"
+    github_artifact_attestations:
+      signer_workflow: github/gh-aw/.github/workflows/release.lock.yml
