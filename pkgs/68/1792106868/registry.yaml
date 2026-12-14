@@ -33,6 +33,15 @@ version_overrides:
     supported_envs:
       - darwin
       - linux
+  # v2.28.0's release carries a v2.28.3 build for aarch64 Linux, which isn't this version.
+  - version_constraint: Version == "v2.28.0"
+    files:
+      - name: dua
+        src: '{{.AssetWithoutExt}}/dua'
+    supported_envs:
+      - darwin
+      - windows
+      - linux/amd64
   - version_constraint: semver("> 2.39.0")
     files:
       - name: dua
