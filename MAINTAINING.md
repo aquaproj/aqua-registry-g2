@@ -243,16 +243,18 @@ every hour, not on each merge, since a run spends a REST call per version its is
 
 ## The state
 
-The order runs work through, and what each package was last found to hold. What it records
-and how a run uses it is in
+It holds the order runs work through, and what each package was last found to hold. What
+it records and how a run uses it is in
 [ar2's documentation](https://github.com/aquaproj/ar2/blob/main/docs/when-versions-are-generated.md#the-state).
 It lives in this repository's container registry (`ghcr.io`) rather than in a branch, so
 writing it isn't a commit and doesn't need review.
 
 `ar2 init` builds it and pushes it there. A run writes it back, and adds whatever
 aqua-registry has gained since, so `ar2 init` is not part of ordinary operation -- it is
-for the first time, or for rebuilding one that was lost. A run that finds no state builds
-it from scratch.
+for the first time, or for rebuilding one that was lost: rebuilding loses every package's
+turns and records
+([what the state holds](https://github.com/aquaproj/ar2/blob/main/docs/when-versions-are-generated.md#the-state)).
+A run that finds no state builds it from scratch.
 
 Reading it needs no workflow, since it writes nothing:
 
