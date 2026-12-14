@@ -18,6 +18,9 @@
 # failed with "Could not resolve host: github.com" while every other job of the run passed.
 # Run 45896088705's linux/amd64 job is the rate-limited kind: downloading
 # palantir/conjure-typescript's asset got "status code 429", which a later attempt doesn't.
+# Run 49180547622's darwin job is the unroutable kind: aqua-installer verifying aqua with
+# Cosign couldn't reach Sigstore's TUF repository, "connect: no route to host" over IPv6, while
+# the run's other jobs did.
 #
 # A 403 is read as transient only where aqua-installer got it downloading aqua's own release
 # asset, which is public: run 45144881274's skills job got it six times over 31 seconds while
@@ -42,7 +45,7 @@ set -euo pipefail
 
 # What GitHub annotates a job with when it cancels it for the machine.
 readonly MACHINE='exceeded the maximum execution time|not acquired by Runner'
-readonly TRANSIENT='returned error: 5[0-9]{2}|HTTP[/ 0-9.]* 5[0-9]{2}|status code:? (5[0-9]{2}|429)|50[234] (Bad Gateway|Service Unavailable|Gateway Time-?out)|connection reset by peer|TLS handshake timeout|i/o timeout|operation timed out|the download took longer than|public good verifier is not available|Couldn.t connect to server|connectex: A connection attempt failed|connection timed out|Could not resolve host'
+readonly TRANSIENT='returned error: 5[0-9]{2}|HTTP[/ 0-9.]* 5[0-9]{2}|status code:? (5[0-9]{2}|429)|50[234] (Bad Gateway|Service Unavailable|Gateway Time-?out)|connection reset by peer|TLS handshake timeout|i/o timeout|operation timed out|the download took longer than|public good verifier is not available|Couldn.t connect to server|connectex: A connection attempt failed|connection timed out|Could not resolve host|no route to host'
 readonly AQUA_DOWNLOAD='Downloading https://github\.com/aquaproj/aqua/releases/download/'
 readonly FORBIDDEN='returned error: 403|Unexpected HTTP response: 403'
 readonly REPO_FETCH="unable to access 'https://github\.com/aquaproj/aqua-registry-g2/'"
