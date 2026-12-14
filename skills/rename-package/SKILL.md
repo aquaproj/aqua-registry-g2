@@ -6,7 +6,9 @@ description: Rename a package in aqua-registry-g2 to the name it has now, keepin
 # Rename a package to the name it has now
 
 Usually nothing. A repository that was renamed or transferred is noticed and renamed by the
-run itself ([how](https://github.com/aquaproj/ar2/blob/main/docs/when-versions-are-generated.md#a-run-step-by-step)). The job summary reports it under Renamed.
+run itself (see
+[A run, step by step](https://github.com/aquaproj/ar2/blob/main/docs/when-versions-are-generated.md#a-run-step-by-step)).
+The job summary reports it under Renamed.
 
 A rename GitHub can't see is the other case -- one repository that starts publishing several
 commands, say, where the package's name changes and the repository's doesn't. That is

@@ -11,7 +11,8 @@ run works through is built from aqua-registry's list. This is the way in.
 A request for a package aqua-registry already has needs none of this: the order reaches it.
 Why a version isn't there yet is in
 [ar2's documentation](https://github.com/aquaproj/ar2/blob/main/docs/when-versions-are-generated.md#why-a-version-isnt-there-yet),
-and `ar2 state <package>` shows which of those it is.
+and `ar2 state <package>` shows where the package is in the order: its turns, and whether
+its history was walked.
 
 ## What to run
 
@@ -36,9 +37,9 @@ installation or Actions.
 
 Two things, and neither follows from the other: the definition, as a pull request into `main`
 that puts it in the package's directory, and the package's place in the order
-([where it is placed](https://github.com/aquaproj/ar2/blob/main/docs/when-versions-are-generated.md#the-order)).
-Nothing is generated here: the runs of the ar2 workflow open the pull requests for its
-versions.
+([how it is placed](https://github.com/aquaproj/ar2/blob/main/docs/when-versions-are-generated.md#the-order)).
+Nothing is generated here: the next run of [ar2.yaml](../../.github/workflows/ar2.yaml)
+reaches the package and opens the pull requests for its versions.
 
 Either half may be there already, so it is dispatched again after a failure rather than
 unpicked. A package that has a definition keeps it, and a package that is in the order keeps
