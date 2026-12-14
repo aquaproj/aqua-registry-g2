@@ -1,0 +1,124 @@
+---
+name: cache-aqua
+# aqua's install, made on main for the checks of every pull request to restore.
+#
+# A job on a fresh runner gets aqua by downloading a bootstrap aqua, the aqua it pins, the
+# checksum file, cosign to verify that file, Sigstore's trusted root, aqua-proxy and the
+# standard registry, and then ar2 and yq the first time they run. Any one of those failing
+# for a moment fails the job, with nothing wrong with the package it checks: on 2026-12-14
+# two darwin jobs fell over at the TUF repository and at cosign's download. And every job
+# fetches the same things, which change only when aqua or aqua/ does.
+#
+# The checks used to keep ar2's install in a cache of their own, but a cache a pull request
+# writes is its own: only its own runs read it. So each pull request downloaded everything
+# on its first run, and a thousand copies of the same few megabytes filled the repository's
+# ten gigabytes. A cache made on main is read by every pull request.
+#
+# What restoring it without verifying it again rests on:
+#
+# - A pull request's run reads the caches of its own ref, of main, and of its base branch.
+#   Nothing else's.
+# - The checks of a pull request save no cache. A pull request that makes them save one
+#   reads it in its own runs and nowhere else.
+# - Any job whose ref is refs/heads/main can write main's caches, from any step, not only
+#   this workflow's: what runs on push, schedule and workflow_dispatch (ar2, regenerate,
+#   tidy, index, update-versions, hourly, ...), and what runs in main's context for
+#   workflow_run (rerun-transient-failures, keep-ar2-going) and pull_request_target
+#   (re-enable-auto-merge).
+# - None of them runs code it can't trust. The workflow_run and pull_request_target ones
+#   check out main's .github/scripts and nothing else. ar2 and regenerate download a
+#   package's assets and read a pull request's definitions, but as data that ar2 and aqua
+#   verify: what ar2 runs is git and the tools aqua installed after checking them (cosign,
+#   slsa-verifier, minisign, packslip, gh), never a package's asset.
+# - This workflow installs aqua and the packages the way every job does, verifying each,
+#   before saving them, and saves only on main.
+#
+# A workflow running a pull request's code or a package in main's context would break this.
+# Adding one means deciding again what the checks may restore.
+#
+# The key: aqua-root-<os>-<arch>-<hash of aqua/>-v<aqua's version>. The version is asked of
+# the aqua installed rather than copied from aqua_version below, so that a cache's key is
+# always what is in it. The steps restoring it are in wc_packages.yaml (plan, test, rewrite)
+# and wc_main.yaml (index).
+on:
+  # aqua/ pins the packages and the registry, and this file pins aqua: the two things the
+  # install depends on. The other workflows' aqua_version doesn't change what is cached
+  # here, and the aqua-version check keeps them all the same.
+  push:
+    branches:
+      - main
+    paths:
+      - aqua/**
+      - .github/workflows/cache-aqua.yaml
+  # Once a day, for a cache GitHub has evicted: one nobody read for seven days, or one past
+  # the repository's limit. The checks read it all day, so neither should come, and a day
+  # without it is a day of installing as before. The odd minute keeps off the top of the
+  # hour.
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch: {}
+  # A change to this file installs on every runner before it merges. Nothing is saved.
+  pull_request:
+    paths:
+      - .github/workflows/cache-aqua.yaml
+permissions: {}
+jobs:
+  cache:
+    strategy:
+      fail-fast: false
+      matrix:
+        # The runners the checks run on: the ones plan in wc_packages.yaml chooses from,
+        # and ubuntu-26.04 for plan, rewrite and index themselves.
+        runner:
+          - ubuntu-26.04
+          - ubuntu-26.04-arm
+          - macos-26-intel
+          - windows-2025
+          - windows-11-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        # The Windows runners default to PowerShell.
+        shell: bash
+    env:
+      AQUA_GLOBAL_CONFIG: ${{ github.workspace }}/aqua/aqua.yaml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            aqua
+      # Installing for real, not linking: without -l, ar2 and yq are downloaded here rather
+      # than the first time a job runs them. Nothing else is installed, so aqua's root holds
+      # aqua, aqua-proxy, the cosign aqua verified itself with, the registry, ar2 and yq.
+      - uses: aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1 # v4.2.1
+        with:
+          aqua_version: v2.67.0-lock.1
+          aqua_opts: -a
+      - id: key
+        run: echo "key=aqua-root-${RUNNER_OS}-${RUNNER_ARCH}-${HASH}-v$(aqua -v | awk '{print $3}')" >> "$GITHUB_OUTPUT"
+        env:
+          HASH: ${{ hashFiles('aqua/aqua.yaml', 'aqua/aqua-checksums.json') }}
+      # A cache can't be overwritten, and one with this key holds what this run installed.
+      # Asked first so that a day's run doesn't pack the whole root only to be turned away.
+      - id: lookup
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          # The same paths in the same order as where it is restored: the paths are part of
+          # what a cache is matched by.
+          path: |
+            ~/.local/share/aquaproj-aqua
+            ~/AppData/Local/aquaproj-aqua
+          key: ${{ steps.key.outputs.key }}
+          lookup-only: true
+      - if: github.ref == 'refs/heads/main' && steps.lookup.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.local/share/aquaproj-aqua
+            ~/AppData/Local/aquaproj-aqua
+          key: ${{ steps.key.outputs.key }}
