@@ -1,5 +1,7 @@
 name: kopia/kopia
 type: github_release
+# KopiaUI-* is the desktop app, released beside the CLI.
+all_assets_filter: not (Asset startsWith "KopiaUI")
 repo_owner: kopia
 repo_name: kopia
 repo_id: 48299818

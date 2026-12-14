@@ -19,4 +19,12 @@ files:
   - name: infracost
     src: infracost-{{.OS}}-{{.Arch}}
 version_overrides:
+  # Up to v0.8.6 the Windows archive holds infracost-windows-amd64, without .exe.
+  - version_constraint: semver("<= 0.8.6")
+    overrides:
+      - goos: windows
+        complete_windows_ext: false
+        files:
+          - name: infracost
+            src: infracost-windows-amd64
   - version_constraint: "true"
