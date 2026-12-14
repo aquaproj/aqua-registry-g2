@@ -12,10 +12,11 @@ gh workflow run ar2.yaml -f limit=<how many package versions>                 # 
 gh workflow run ar2.yaml -f limit=<how many package versions> -f chain=forever
 ```
 
-A run generates the versions the registry is missing, most starred package first and newest
-version first, and opens one pull request per version. Most of them merge themselves; what to
-do about one that doesn't is [reviewing it](../review-pull-request/SKILL.md). The job
-summary says what was generated, what wasn't, and how far the registry has got.
+A run generates the versions the registry is missing, new releases first and then each
+package's turn ([how the order works](https://github.com/aquaproj/ar2/blob/main/docs/when-versions-are-generated.md)),
+and opens one pull request per version. Most of them merge themselves; what to do about one
+that doesn't is [reviewing it](../review-pull-request/SKILL.md). The job summary says what
+was generated, what wasn't, and how far the registry has got.
 
 To stop the chain, disable the workflow, and enable it to start it again:
 
@@ -45,12 +46,12 @@ gh workflow run ar2.yaml -f packages="ko-build/ko"
 gh workflow run ar2.yaml -f packages="ko-build/ko sigstore/cosign" -f limit=20
 ```
 
-Nothing else changes: each one is taken over, generated and put to a pull request the way the
-order would have, whenever its turn came. Such a run doesn't take its packages from the order,
-so it runs beside the chain rather than after it, in a concurrency group of its own, and the
-chain's scripts pass it over. Which is what makes it worth naming one -- a package
-the order reaches in a week, because something was fixed and it is the package that was
-waiting for it, or one an issue is asking about.
+How a named package is worked on differs a little from its turn in the order: see
+[ar2's documentation](https://github.com/aquaproj/ar2/blob/main/docs/when-versions-are-generated.md#a-run-naming-packages).
+Such a run doesn't take its packages from the order, so it runs beside the chain rather
+than after it, in a concurrency group of its own, and the chain's scripts pass it over.
+Name a package when something was fixed and it is the package that was waiting for it, or
+when an issue is asking about it, rather than wait the week the order may take to reach it.
 
 A package aqua-registry doesn't have isn't in the order to be named, and the run says so
 rather than doing nothing quietly. [Adding it](../add-package/SKILL.md) is what puts it there.
