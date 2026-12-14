@@ -4,6 +4,8 @@ repo_owner: bufbuild
 repo_name: buf
 repo_id: 212465715
 description: The best way of working with Protocol Buffers
+# The protoc-gen-buf-* binaries released beside the archives are in each archive too.
+all_assets_filter: not (Asset startsWith "protoc-gen-")
 files:
   - name: buf
   - name: protoc-gen-buf-breaking
@@ -33,6 +35,12 @@ version_overrides:
         src: buf/bin/protoc-gen-buf-breaking
       - name: protoc-gen-buf-lint
         src: buf/bin/protoc-gen-buf-lint
+    # Before v1.36.0 Windows has no archive, only each command as its own .exe, and a package
+    # takes one asset: buf.
+    overrides:
+      - goos: windows
+        files:
+          - name: buf
   - version_constraint: semver("> 0.45.0")
     files:
       - name: buf
