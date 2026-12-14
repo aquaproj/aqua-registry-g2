@@ -3,6 +3,8 @@ aliases:
   - name: microsandbox/microsandbox
   - name: zerocore-ai/microsandbox
 type: github_release
+# monocore-v* tags are the releases of monocore, which this project was before.
+version_filter: not (Version startsWith "monocore-")
 repo_owner: superradcompany
 repo_name: microsandbox
 repo_id: 867192625
