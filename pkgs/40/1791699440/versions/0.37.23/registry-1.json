@@ -46,6 +46,58 @@
       ]
     },
     {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "glibc"
+      },
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "sagiegurari",
+      "repo_name": "cargo-make",
+      "repo_id": 95217595,
+      "asset": "cargo-make-v0.37.23-x86_64-unknown-linux-gnu.zip",
+      "format": "zip",
+      "checksum": "07b5af9717415546d2701455fd4ff8a45ad4f01ba63190ba58b79a21017385b6",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "cargo-make",
+          "src": "cargo-make-v0.37.23-x86_64-unknown-linux-gnu/cargo-make"
+        },
+        {
+          "name": "makers",
+          "src": "cargo-make-v0.37.23-x86_64-unknown-linux-gnu/makers"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "sagiegurari",
+      "repo_name": "cargo-make",
+      "repo_id": 95217595,
+      "asset": "cargo-make-v0.37.23-x86_64-unknown-linux-musl.zip",
+      "format": "zip",
+      "checksum": "be4f912ae94cf7141e9da71b7c0e5881281bfccd56b4663c9e53c900b0f5ab48",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "cargo-make",
+          "src": "cargo-make-v0.37.23-x86_64-unknown-linux-musl/cargo-make"
+        },
+        {
+          "name": "makers",
+          "src": "cargo-make-v0.37.23-x86_64-unknown-linux-musl/makers"
+        }
+      ]
+    },
+    {
       "os": "windows",
       "arch": "amd64",
       "type": "github_release",
@@ -70,6 +122,7 @@
     {
       "os": "windows",
       "arch": "arm64",
+      "windows_arm_emulation": true,
       "type": "github_release",
       "repo_owner": "sagiegurari",
       "repo_name": "cargo-make",
@@ -86,29 +139,6 @@
         {
           "name": "makers",
           "src": "makers.exe"
-        }
-      ]
-    },
-    {
-      "os": "linux",
-      "arch": "amd64",
-      "linked_libc": "static",
-      "type": "github_release",
-      "repo_owner": "sagiegurari",
-      "repo_name": "cargo-make",
-      "repo_id": 95217595,
-      "asset": "cargo-make-v0.37.23-x86_64-unknown-linux-musl.zip",
-      "format": "zip",
-      "checksum": "be4f912ae94cf7141e9da71b7c0e5881281bfccd56b4663c9e53c900b0f5ab48",
-      "checksum_algorithm": "sha256",
-      "files": [
-        {
-          "name": "cargo-make",
-          "src": "cargo-make-v0.37.23-x86_64-unknown-linux-musl/cargo-make"
-        },
-        {
-          "name": "makers",
-          "src": "cargo-make-v0.37.23-x86_64-unknown-linux-musl/makers"
         }
       ]
     }
