@@ -42,6 +42,28 @@
       "os": "linux",
       "arch": "amd64",
       "variants": {
+        "libc": "glibc"
+      },
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "commercialhaskell",
+      "repo_name": "stack",
+      "repo_id": 34817922,
+      "asset": "stack-1.5.0-linux-x86_64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "fd1baa0d49fdd391cd11123acd904d0fe804046854e005cdb9ccb31d98784889",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "stack",
+          "src": "stack-1.5.0-linux-x86_64/stack"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
         "libc": "musl"
       },
       "linked_libc": "static",
