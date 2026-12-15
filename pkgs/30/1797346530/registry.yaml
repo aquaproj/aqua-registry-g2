@@ -1,0 +1,19 @@
+name: GoogleCloudPlatform/khi
+type: github_release
+repo_owner: GoogleCloudPlatform
+repo_name: khi
+repo_id: 920350973
+description: A log viewer for Kubernetes troubleshooting
+version_overrides:
+  - version_constraint: semver("> 0.48.4")
+    supported_envs:
+      - darwin
+      - windows
+      - amd64
+  - version_constraint: semver("<= 0.48.4")
+    no_asset: true
+  - version_constraint: "true"
+    supported_envs:
+      - darwin
+      - windows
+      - amd64
