@@ -4,6 +4,8 @@ repo_owner: commercialhaskell
 repo_name: stack
 repo_id: 34817922
 description: The Haskell Tool Stack
+# Releases up to v1.7.1 also carry a build against the older libgmp4.
+all_assets_filter: not (Asset contains "-gmp4")
 version_overrides:
   - version_constraint: Version == "v0.0.2-beta"
     files:
