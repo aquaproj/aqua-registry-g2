@@ -6,3 +6,5 @@ repo_owner: ddev
 repo_name: ddev
 repo_id: 80669528
 description: 'DDEV: a local web development environment system for PHP'
+# Releases up to v1.19.3 also carry Homebrew bottles, which aren't the release's own archives.
+all_assets_filter: not (Asset contains ".bottle.")
