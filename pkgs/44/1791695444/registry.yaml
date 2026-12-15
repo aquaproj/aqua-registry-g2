@@ -11,6 +11,11 @@ files:
 github_artifact_attestations:
   signer_workflow: GitTools/GitVersion/.github/workflows/ci.yml
 version_overrides:
+  # 5.1.x name the executable GitVersion, where later versions name it gitversion.
+  - version_constraint: Version in ["5.1.1", "5.1.2", "5.1.3"]
+    files:
+      - name: gitversion
+        src: GitVersion
   - version_constraint: semver("> 6.0.3")
     github_artifact_attestations:
       signer_workflow: GitTools/GitVersion/.github/workflows/ci.yml

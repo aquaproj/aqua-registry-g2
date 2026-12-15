@@ -54,6 +54,35 @@
     {
       "os": "linux",
       "arch": "amd64",
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "GitTools",
+      "repo_name": "GitVersion",
+      "repo_id": 12399790,
+      "asset": "gitversion-linux-x64-6.8.1.tar.gz",
+      "format": "tar.gz",
+      "checksum": "8ce2cfe4a8d7823a31e22c478e8377f39efe77cd2efb2802ab5ff03540502230",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "gitversion",
+          "src": "gitversion"
+        }
+      ],
+      "github_artifact_attestations": {
+        "signer_workflow": "GitTools/GitVersion/.github/workflows/ci.yml",
+        "source_ref": "refs/heads/main",
+        "source_digest": "7929c98d84d35e1850d2430ea22e080f51e6bdfc",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
       "linked_libc": "musl",
       "type": "github_release",
       "repo_owner": "GitTools",
@@ -88,6 +117,35 @@
       "asset": "gitversion-linux-arm64-6.8.1.tar.gz",
       "format": "tar.gz",
       "checksum": "ad12a50d0ce98b639ee0285d00554261c8f0daa686905bd54c020eb120657de4",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "gitversion",
+          "src": "gitversion"
+        }
+      ],
+      "github_artifact_attestations": {
+        "signer_workflow": "GitTools/GitVersion/.github/workflows/ci.yml",
+        "source_ref": "refs/heads/main",
+        "source_digest": "7929c98d84d35e1850d2430ea22e080f51e6bdfc",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "musl",
+      "type": "github_release",
+      "repo_owner": "GitTools",
+      "repo_name": "GitVersion",
+      "repo_id": 12399790,
+      "asset": "gitversion-linux-musl-arm64-6.8.1.tar.gz",
+      "format": "tar.gz",
+      "checksum": "37f45c2cd91ff2fc45686ad5ee1466293ac4d5bc6ee5119c82ec87d1be70f56b",
       "checksum_algorithm": "sha256",
       "files": [
         {
