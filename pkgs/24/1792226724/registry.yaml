@@ -5,6 +5,9 @@ repo_name: trident
 repo_id: 77179634
 description: Storage orchestrator for containers
 version_overrides:
+  # v1.0 and 17.04.x ship the installer's scripts and no tridentctl.
+  - version_constraint: Version in ["v1.0", "v17.04.0", "v17.04.1"]
+    no_asset: true
   - version_constraint: "true"
     files:
       - name: tridentctl
