@@ -12,6 +12,12 @@ slsa_provenance:
   type: github_release
   asset: multiple.intoto.jsonl
 version_overrides:
+  # v0.19.2 moved from SLSA provenance to GitHub's artifact attestations.
+  - version_constraint: semver(">= 0.19.2")
+    slsa_provenance:
+      enabled: false
+    github_artifact_attestations:
+      signer_workflow: ko-build/ko/.github/workflows/release.yml
   - version_constraint: semver("> 0.12.0")
   - version_constraint: semver("<=0.12.0")
     slsa_provenance:

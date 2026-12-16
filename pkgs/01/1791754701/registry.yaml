@@ -5,5 +5,6 @@ repo_name: grcov
 repo_id: 83496508
 description: Rust tool to collect and aggregate code coverage data for multiple source files
 # grcov-x86_64-unknown-linux-gnu-tc is a build beside the ordinary glibc one, and the two
-# tied, so linux/amd64 had no glibc entry.
-all_assets_filter: not (Asset contains "-tc.")
+# tied, so linux/amd64 had no glibc entry. v0.1.14 to v0.1.28 likewise put
+# grcov-linux-standalone-x86_64 beside grcov-linux-x86_64.
+all_assets_filter: not (Asset contains "-tc.") and not (Asset contains "-standalone-")
