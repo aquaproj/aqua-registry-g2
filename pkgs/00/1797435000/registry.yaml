@@ -1,0 +1,22 @@
+name: Flurit/applygate
+type: github_release
+repo_owner: Flurit
+repo_name: applygate
+repo_id: 1436547137
+description: Allow, ask or block hook for AI coding agents, with a Terraform plan
+  check
+version_overrides:
+  - version_constraint: semver("> 0.1.4")
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: semver("<= 0.1.4")
+    files:
+      - name: seatbelt
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: "true"
+    supported_envs:
+      - linux
+      - darwin
