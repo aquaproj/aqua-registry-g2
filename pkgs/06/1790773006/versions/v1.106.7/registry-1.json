@@ -1,0 +1,65 @@
+{
+  "pending": {
+    "until": "2026-12-19T21:35:58Z",
+    "environments": [
+      {
+        "os": "linux",
+        "arch": "amd64",
+        "from": "v1.106.6",
+        "commands": [
+          "tailscale",
+          "tailscaled"
+        ]
+      },
+      {
+        "os": "linux",
+        "arch": "arm64",
+        "from": "v1.106.6",
+        "commands": [
+          "tailscale",
+          "tailscaled"
+        ]
+      }
+    ]
+  },
+  "assets": [
+    {
+      "os": "darwin",
+      "arch": "amd64",
+      "type": "http",
+      "repo_owner": "tailscale",
+      "repo_name": "tailscale",
+      "repo_id": 237523442,
+      "asset": "Tailscale-1.106.7-macos.pkg",
+      "url": "https://pkgs.tailscale.com/stable/Tailscale-1.106.7-macos.pkg",
+      "format": "pkg",
+      "checksum": "f780fb344d96867fea5ba880237c632748454b100d13ac0fe8785d7fedb6859d",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "tailscale",
+          "src": "Distribution.pkg/Payload/Tailscale.app/Contents/MacOS/Tailscale"
+        }
+      ]
+    },
+    {
+      "os": "darwin",
+      "arch": "arm64",
+      "type": "http",
+      "repo_owner": "tailscale",
+      "repo_name": "tailscale",
+      "repo_id": 237523442,
+      "asset": "Tailscale-1.106.7-macos.pkg",
+      "url": "https://pkgs.tailscale.com/stable/Tailscale-1.106.7-macos.pkg",
+      "format": "pkg",
+      "checksum": "f780fb344d96867fea5ba880237c632748454b100d13ac0fe8785d7fedb6859d",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "tailscale",
+          "src": "Distribution.pkg/Payload/Tailscale.app/Contents/MacOS/Tailscale"
+        }
+      ]
+    }
+  ]
+}
