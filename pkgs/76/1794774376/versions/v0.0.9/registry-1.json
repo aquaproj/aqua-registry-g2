@@ -15,7 +15,7 @@
       "files": [
         {
           "name": "tagpr",
-          "src": "tagpr_v0.0.9_darwin_amd64/tagpr"
+          "src": "rcpr_v0.0.9_darwin_amd64/rcpr"
         }
       ]
     },
@@ -33,13 +33,14 @@
       "files": [
         {
           "name": "tagpr",
-          "src": "tagpr_v0.0.9_darwin_arm64/tagpr"
+          "src": "rcpr_v0.0.9_darwin_arm64/rcpr"
         }
       ]
     },
     {
       "os": "linux",
       "arch": "amd64",
+      "linked_libc": "glibc",
       "type": "github_release",
       "repo_owner": "Songmu",
       "repo_name": "tagpr",
@@ -51,13 +52,14 @@
       "files": [
         {
           "name": "tagpr",
-          "src": "tagpr_v0.0.9_linux_amd64/tagpr"
+          "src": "rcpr_v0.0.9_linux_amd64/rcpr"
         }
       ]
     },
     {
       "os": "linux",
       "arch": "arm64",
+      "linked_libc": "static",
       "type": "github_release",
       "repo_owner": "Songmu",
       "repo_name": "tagpr",
@@ -69,7 +71,7 @@
       "files": [
         {
           "name": "tagpr",
-          "src": "tagpr_v0.0.9_linux_arm64/tagpr"
+          "src": "rcpr_v0.0.9_linux_arm64/rcpr"
         }
       ]
     }
