@@ -1,0 +1,13 @@
+name: neves/boci
+type: github_release
+repo_owner: neves
+repo_name: boci
+repo_id: 1466249882
+description: A fast Bun drop-in replacement for the OCI CLI
+github_artifact_attestations:
+  signer_workflow: neves/boci/.github/workflows/release.yml
+version_overrides:
+  - version_constraint: Version == "v0.0.1"
+  - version_constraint: "true"
+    github_artifact_attestations:
+      signer_workflow: neves/boci/.github/workflows/release.yml
