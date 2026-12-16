@@ -11,3 +11,10 @@ files:
 supported_envs:
   - linux
   - darwin
+version_overrides:
+  # v0.0.12 and before were released as rcpr.
+  - version_constraint: semver("<= 0.0.12")
+    files:
+      - name: tagpr
+        src: rcpr_{{.Version}}_{{.OS}}_{{.Arch}}/rcpr
+  - version_constraint: "true"
