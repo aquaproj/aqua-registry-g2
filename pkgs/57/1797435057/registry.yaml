@@ -1,0 +1,20 @@
+name: Mattbusel/throng
+type: github_release
+repo_owner: Mattbusel
+repo_name: throng
+repo_id: 1491150221
+description: Run a swarm of coding agents and keep only changes that pass your build
+  and tests
+files:
+  - name: throng
+    src: '{{.AssetWithoutExt}}/throng'
+version_overrides:
+  - version_constraint: Version == "v0.2.1"
+    supported_envs:
+      - linux
+      - windows
+  - version_constraint: "true"
+    supported_envs:
+      - linux
+      - darwin/arm64
+      - windows
