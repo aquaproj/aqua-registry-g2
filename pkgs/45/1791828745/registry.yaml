@@ -4,3 +4,5 @@ repo_owner: kayac
 repo_name: ecspresso
 repo_id: 109662309
 description: ecspresso is a deployment tool for Amazon ECS
+# v1.5.x put each executable beside a zip of it, and the zip holds it under its asset name.
+all_assets_filter: not (Asset startsWith "ecspresso-v" and Asset endsWith ".zip")
