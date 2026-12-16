@@ -1,0 +1,33 @@
+name: fission-systems/Fission
+type: github_release
+repo_owner: fission-systems
+repo_name: Fission
+repo_id: 1310010227
+description: Agent-first binary analysis and decompilation CLI
+version_filter: not (Version startsWith "assets-")
+files:
+  - name: fission_cli
+github_artifact_attestations:
+  signer_workflow: fission-systems/Fission/.github/workflows/release-tag.yml
+version_overrides:
+  - version_constraint: semver(">= 0.4.0")
+    files:
+      - name: fission_cli
+        src: '{{.AssetWithoutExt}}/bin/fission_cli'
+    github_artifact_attestations:
+      signer_workflow: fission-systems/Fission/.github/workflows/release-tag.yml
+  - version_constraint: semver("> 0.2.3")
+    files:
+      - name: fission_cli
+        src: '{{.AssetWithoutExt}}/bin/fission_cli'
+  - version_constraint: semver("<= 0.2.3")
+    supported_envs:
+      - linux/amd64
+      - darwin/arm64
+      - windows/amd64
+  - version_constraint: "true"
+    files:
+      - name: fission_cli
+        src: '{{.AssetWithoutExt}}/bin/fission_cli'
+    github_artifact_attestations:
+      signer_workflow: fission-systems/Fission/.github/workflows/release-tag.yml
