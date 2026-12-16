@@ -1,0 +1,120 @@
+{
+  "published_at": "2026-12-15T17:55:57Z",
+  "pending": {
+    "until": "2026-12-19T16:08:37Z",
+    "environments": [
+      {
+        "os": "darwin",
+        "arch": "arm64",
+        "from": "v0.5.6",
+        "commands": [
+          "throng"
+        ]
+      }
+    ]
+  },
+  "assets": [
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "glibc"
+      },
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "Mattbusel",
+      "repo_name": "throng",
+      "repo_id": 1491150221,
+      "asset": "throng-desktop-x86_64-unknown-linux-gnu.tar.gz",
+      "format": "tar.gz",
+      "checksum": "60f63d230bafbad5e326938fe52033423fd3069c6135647e58ee1d60100d664d",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "throng",
+          "src": "throng-desktop-x86_64-unknown-linux-gnu/throng"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "Mattbusel",
+      "repo_name": "throng",
+      "repo_id": 1491150221,
+      "asset": "throng-x86_64-unknown-linux-musl.tar.gz",
+      "format": "tar.gz",
+      "checksum": "b5cc14b052271a599984f43ae5a280bee5aa9c80e91923c2514965ce23e33279",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "throng",
+          "src": "throng-x86_64-unknown-linux-musl/throng"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "Mattbusel",
+      "repo_name": "throng",
+      "repo_id": 1491150221,
+      "asset": "throng-aarch64-unknown-linux-musl.tar.gz",
+      "format": "tar.gz",
+      "checksum": "9bf22f2c0d23a99624bfbbcbdf2b06e917109a265df55479263b3e423e6cd91d",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "throng",
+          "src": "throng-aarch64-unknown-linux-musl/throng"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "Mattbusel",
+      "repo_name": "throng",
+      "repo_id": 1491150221,
+      "asset": "throng-x86_64-pc-windows-msvc.zip",
+      "format": "zip",
+      "checksum": "8d07c1941cb6c47117799d00826d0c30c9423e6bac581fabda698484ca3eaa57",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "throng",
+          "src": "throng-x86_64-pc-windows-msvc/throng.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "type": "github_release",
+      "repo_owner": "Mattbusel",
+      "repo_name": "throng",
+      "repo_id": 1491150221,
+      "asset": "throng-aarch64-pc-windows-msvc.zip",
+      "format": "zip",
+      "checksum": "ae0b6942c371bc0678cd42ada3bd41c4d6b3b0dc2fae86a6e63100ec2771c6ad",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "throng",
+          "src": "throng-aarch64-pc-windows-msvc/throng.exe"
+        }
+      ]
+    }
+  ]
+}
