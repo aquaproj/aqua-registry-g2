@@ -10,3 +10,10 @@ supported_envs:
   - amd64
   # Windows on Arm runs the amd64 build under emulation.
   - windows
+version_overrides:
+  # v0.1.0 shipped the command as kubetools.
+  - version_constraint: Version == "v0.1.0"
+    files:
+      - name: kubemqctl
+        src: kubetools
+  - version_constraint: "true"
