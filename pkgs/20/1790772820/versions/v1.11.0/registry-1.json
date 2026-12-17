@@ -1,0 +1,394 @@
+{
+  "published_at": "2026-12-17T16:51:27Z",
+  "assets": [
+    {
+      "os": "darwin",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "foundry-rs",
+      "repo_name": "foundry",
+      "repo_id": 404320053,
+      "asset": "foundry_v1.11.0_darwin_amd64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "1ab00315fddbf31718f5d26b21cc538a9cdcd3f42663a752d7476f0e094c93bb",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "anvil",
+          "src": "anvil"
+        },
+        {
+          "name": "cast",
+          "src": "cast"
+        },
+        {
+          "name": "chisel",
+          "src": "chisel"
+        },
+        {
+          "name": "forge",
+          "src": "forge"
+        }
+      ],
+      "cosign": {
+        "bundle": {
+          "type": "github_release",
+          "asset": "foundry_v1.11.0_darwin_amd64.sigstore.json"
+        },
+        "certificate_identity": "https://github.com/foundry-rs/foundry/.github/workflows/release.yml@refs/tags/v1.11.0",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "certificate_github_workflow_repository": "foundry-rs/foundry",
+        "certificate_github_workflow_ref": "refs/tags/v1.11.0"
+      },
+      "github_artifact_attestations": {
+        "predicate_type": "https://spdx.dev/Document/v2.3",
+        "signer_workflow": "foundry-rs/foundry/.github/workflows/release.yml",
+        "source_ref": "refs/tags/v1.11.0",
+        "source_digest": "a85487150c92bfc121bd8e574288c60373253c0c",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    },
+    {
+      "os": "darwin",
+      "arch": "arm64",
+      "type": "github_release",
+      "repo_owner": "foundry-rs",
+      "repo_name": "foundry",
+      "repo_id": 404320053,
+      "asset": "foundry_v1.11.0_darwin_arm64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "e87056580e00d4d1ba92b86e3f1b5020046fb8c88af9e5259e0f7b2594516b1a",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "anvil",
+          "src": "anvil"
+        },
+        {
+          "name": "cast",
+          "src": "cast"
+        },
+        {
+          "name": "chisel",
+          "src": "chisel"
+        },
+        {
+          "name": "forge",
+          "src": "forge"
+        }
+      ],
+      "cosign": {
+        "bundle": {
+          "type": "github_release",
+          "asset": "foundry_v1.11.0_darwin_arm64.sigstore.json"
+        },
+        "certificate_identity": "https://github.com/foundry-rs/foundry/.github/workflows/release.yml@refs/tags/v1.11.0",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "certificate_github_workflow_repository": "foundry-rs/foundry",
+        "certificate_github_workflow_ref": "refs/tags/v1.11.0"
+      },
+      "github_artifact_attestations": {
+        "predicate_type": "https://spdx.dev/Document/v2.3",
+        "signer_workflow": "foundry-rs/foundry/.github/workflows/release.yml",
+        "source_ref": "refs/tags/v1.11.0",
+        "source_digest": "a85487150c92bfc121bd8e574288c60373253c0c",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "foundry-rs",
+      "repo_name": "foundry",
+      "repo_id": 404320053,
+      "asset": "foundry_v1.11.0_linux_amd64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "efd0d8fedb6d8d07c33a66ce3743fe146b63d5f7f673f3e5b77538a0e9088b99",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "anvil",
+          "src": "anvil"
+        },
+        {
+          "name": "cast",
+          "src": "cast"
+        },
+        {
+          "name": "chisel",
+          "src": "chisel"
+        },
+        {
+          "name": "forge",
+          "src": "forge"
+        }
+      ],
+      "cosign": {
+        "bundle": {
+          "type": "github_release",
+          "asset": "foundry_v1.11.0_linux_amd64.sigstore.json"
+        },
+        "certificate_identity": "https://github.com/foundry-rs/foundry/.github/workflows/release.yml@refs/tags/v1.11.0",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "certificate_github_workflow_repository": "foundry-rs/foundry",
+        "certificate_github_workflow_ref": "refs/tags/v1.11.0"
+      },
+      "github_artifact_attestations": {
+        "predicate_type": "https://spdx.dev/Document/v2.3",
+        "signer_workflow": "foundry-rs/foundry/.github/workflows/release.yml",
+        "source_ref": "refs/tags/v1.11.0",
+        "source_digest": "a85487150c92bfc121bd8e574288c60373253c0c",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com"
+      }
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "foundry-rs",
+      "repo_name": "foundry",
+      "repo_id": 404320053,
+      "asset": "foundry_v1.11.0_alpine_amd64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "c2e91a11cf3c2dab1c4c1249a0c972cf75907ba58cad2bcb2a4203125b2640af",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "anvil",
+          "src": "anvil"
+        },
+        {
+          "name": "cast",
+          "src": "cast"
+        },
+        {
+          "name": "chisel",
+          "src": "chisel"
+        },
+        {
+          "name": "forge",
+          "src": "forge"
+        }
+      ],
+      "cosign": {
+        "bundle": {
+          "type": "github_release",
+          "asset": "foundry_v1.11.0_alpine_amd64.sigstore.json"
+        },
+        "certificate_identity": "https://github.com/foundry-rs/foundry/.github/workflows/release.yml@refs/tags/v1.11.0",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "certificate_github_workflow_repository": "foundry-rs/foundry",
+        "certificate_github_workflow_ref": "refs/tags/v1.11.0"
+      },
+      "github_artifact_attestations": {
+        "predicate_type": "https://spdx.dev/Document/v2.3",
+        "signer_workflow": "foundry-rs/foundry/.github/workflows/release.yml",
+        "source_ref": "refs/tags/v1.11.0",
+        "source_digest": "a85487150c92bfc121bd8e574288c60373253c0c",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com"
+      }
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "foundry-rs",
+      "repo_name": "foundry",
+      "repo_id": 404320053,
+      "asset": "foundry_v1.11.0_linux_arm64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "cd35b56bfe3522b5cf2c60315ae687ae25a271abe0dcfbecd19712a3eb606c9c",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "anvil",
+          "src": "anvil"
+        },
+        {
+          "name": "cast",
+          "src": "cast"
+        },
+        {
+          "name": "chisel",
+          "src": "chisel"
+        },
+        {
+          "name": "forge",
+          "src": "forge"
+        }
+      ],
+      "cosign": {
+        "bundle": {
+          "type": "github_release",
+          "asset": "foundry_v1.11.0_linux_arm64.sigstore.json"
+        },
+        "certificate_identity": "https://github.com/foundry-rs/foundry/.github/workflows/release.yml@refs/tags/v1.11.0",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "certificate_github_workflow_repository": "foundry-rs/foundry",
+        "certificate_github_workflow_ref": "refs/tags/v1.11.0"
+      },
+      "github_artifact_attestations": {
+        "predicate_type": "https://spdx.dev/Document/v2.3",
+        "signer_workflow": "foundry-rs/foundry/.github/workflows/release.yml",
+        "source_ref": "refs/tags/v1.11.0",
+        "source_digest": "a85487150c92bfc121bd8e574288c60373253c0c",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com"
+      }
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "foundry-rs",
+      "repo_name": "foundry",
+      "repo_id": 404320053,
+      "asset": "foundry_v1.11.0_alpine_arm64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "d6f80503119aeba17694649f2d19f9ea92327731cf31f27c8bba53f32bf4e59d",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "anvil",
+          "src": "anvil"
+        },
+        {
+          "name": "cast",
+          "src": "cast"
+        },
+        {
+          "name": "chisel",
+          "src": "chisel"
+        },
+        {
+          "name": "forge",
+          "src": "forge"
+        }
+      ],
+      "cosign": {
+        "bundle": {
+          "type": "github_release",
+          "asset": "foundry_v1.11.0_alpine_arm64.sigstore.json"
+        },
+        "certificate_identity": "https://github.com/foundry-rs/foundry/.github/workflows/release.yml@refs/tags/v1.11.0",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "certificate_github_workflow_repository": "foundry-rs/foundry",
+        "certificate_github_workflow_ref": "refs/tags/v1.11.0"
+      },
+      "github_artifact_attestations": {
+        "predicate_type": "https://spdx.dev/Document/v2.3",
+        "signer_workflow": "foundry-rs/foundry/.github/workflows/release.yml",
+        "source_ref": "refs/tags/v1.11.0",
+        "source_digest": "a85487150c92bfc121bd8e574288c60373253c0c",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com"
+      }
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "foundry-rs",
+      "repo_name": "foundry",
+      "repo_id": 404320053,
+      "asset": "foundry_v1.11.0_win32_amd64.zip",
+      "format": "zip",
+      "checksum": "2683db904d12f9aa47bea4739fcd212a7b172f55bdbb46105d1ea6a8b2d40ee2",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "anvil",
+          "src": "anvil.exe"
+        },
+        {
+          "name": "cast",
+          "src": "cast.exe"
+        },
+        {
+          "name": "chisel",
+          "src": "chisel.exe"
+        },
+        {
+          "name": "forge",
+          "src": "forge.exe"
+        }
+      ],
+      "cosign": {
+        "bundle": {
+          "type": "github_release",
+          "asset": "foundry_v1.11.0_win32_amd64.sigstore.json"
+        },
+        "certificate_identity": "https://github.com/foundry-rs/foundry/.github/workflows/release.yml@refs/tags/v1.11.0",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "certificate_github_workflow_repository": "foundry-rs/foundry",
+        "certificate_github_workflow_ref": "refs/tags/v1.11.0"
+      },
+      "github_artifact_attestations": {
+        "predicate_type": "https://spdx.dev/Document/v2.3",
+        "signer_workflow": "foundry-rs/foundry/.github/workflows/release.yml",
+        "source_ref": "refs/tags/v1.11.0",
+        "source_digest": "a85487150c92bfc121bd8e574288c60373253c0c",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com"
+      }
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
+      "type": "github_release",
+      "repo_owner": "foundry-rs",
+      "repo_name": "foundry",
+      "repo_id": 404320053,
+      "asset": "foundry_v1.11.0_win32_amd64.zip",
+      "format": "zip",
+      "checksum": "2683db904d12f9aa47bea4739fcd212a7b172f55bdbb46105d1ea6a8b2d40ee2",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "anvil",
+          "src": "anvil.exe"
+        },
+        {
+          "name": "cast",
+          "src": "cast.exe"
+        },
+        {
+          "name": "chisel",
+          "src": "chisel.exe"
+        },
+        {
+          "name": "forge",
+          "src": "forge.exe"
+        }
+      ],
+      "cosign": {
+        "bundle": {
+          "type": "github_release",
+          "asset": "foundry_v1.11.0_win32_amd64.sigstore.json"
+        },
+        "certificate_identity": "https://github.com/foundry-rs/foundry/.github/workflows/release.yml@refs/tags/v1.11.0",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "certificate_github_workflow_repository": "foundry-rs/foundry",
+        "certificate_github_workflow_ref": "refs/tags/v1.11.0"
+      },
+      "github_artifact_attestations": {
+        "predicate_type": "https://spdx.dev/Document/v2.3",
+        "signer_workflow": "foundry-rs/foundry/.github/workflows/release.yml",
+        "source_ref": "refs/tags/v1.11.0",
+        "source_digest": "a85487150c92bfc121bd8e574288c60373253c0c",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com"
+      }
+    }
+  ]
+}
