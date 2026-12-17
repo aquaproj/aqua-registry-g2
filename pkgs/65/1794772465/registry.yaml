@@ -5,6 +5,8 @@ repo_name: cli
 repo_id: 559700601
 description: Command-line interface for running Temporal Server and interacting with
   Workflows, Activities, Namespaces, and other parts of Temporal
+# v0.4.0 put a doc_gen build beside each executable.
+all_assets_filter: not (Asset contains "doc_gen")
 files:
   - name: temporal
 version_overrides:
