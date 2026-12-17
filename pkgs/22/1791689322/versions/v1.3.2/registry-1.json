@@ -1,26 +1,5 @@
 {
   "published_at": "2026-12-16T21:56:19Z",
-  "pending": {
-    "until": "2026-12-19T22:59:38Z",
-    "environments": [
-      {
-        "os": "windows",
-        "arch": "amd64",
-        "from": "v1.3.1",
-        "commands": [
-          "tgrep"
-        ]
-      },
-      {
-        "os": "windows",
-        "arch": "arm64",
-        "from": "v1.3.1",
-        "commands": [
-          "tgrep"
-        ]
-      }
-    ]
-  },
   "assets": [
     {
       "os": "darwin",
@@ -99,6 +78,42 @@
         {
           "name": "tgrep",
           "src": "tgrep"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "microsoft",
+      "repo_name": "tgrep",
+      "repo_id": 1200598308,
+      "asset": "tgrep-v1.3.2-x86_64-pc-windows-msvc.zip",
+      "format": "zip",
+      "checksum": "1df9f796a971272a714cb9737aa095e73b1d3c77b216a91cc9f9ec582c026c69",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "tgrep",
+          "src": "tgrep.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "type": "github_release",
+      "repo_owner": "microsoft",
+      "repo_name": "tgrep",
+      "repo_id": 1200598308,
+      "asset": "tgrep-v1.3.2-aarch64-pc-windows-msvc.zip",
+      "format": "zip",
+      "checksum": "c9a7a6428dda4a340304e68ce620d44b30217b6fa99efd480bb13a85c01bf5bc",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "tgrep",
+          "src": "tgrep.exe"
         }
       ]
     }
