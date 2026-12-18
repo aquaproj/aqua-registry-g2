@@ -4,6 +4,8 @@ repo_owner: temporalio
 repo_name: temporal
 repo_id: 215654064
 description: Temporal Server bundle (temporal-server + database tools)
+# v1.15.0 to v1.16.3 published each Linux build again without cgo, as _no_cgo, which tied with it.
+all_assets_filter: not (Asset contains "no_cgo")
 files:
   - name: temporal-server
   - name: temporal-cassandra-tool
