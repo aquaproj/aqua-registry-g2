@@ -15,7 +15,7 @@
       "files": [
         {
           "name": "caddy",
-          "src": "init/freebsd/caddy"
+          "src": "caddy_darwin_amd64"
         }
       ]
     },
@@ -34,13 +34,14 @@
       "files": [
         {
           "name": "caddy",
-          "src": "init/freebsd/caddy"
+          "src": "caddy_darwin_amd64"
         }
       ]
     },
     {
       "os": "linux",
       "arch": "amd64",
+      "linked_libc": "static",
       "type": "github_release",
       "repo_owner": "caddyserver",
       "repo_name": "caddy",
@@ -52,13 +53,14 @@
       "files": [
         {
           "name": "caddy",
-          "src": "init/freebsd/caddy"
+          "src": "caddy_linux_amd64"
         }
       ]
     },
     {
       "os": "linux",
       "arch": "arm64",
+      "linked_libc": "static",
       "type": "github_release",
       "repo_owner": "caddyserver",
       "repo_name": "caddy",
@@ -70,7 +72,7 @@
       "files": [
         {
           "name": "caddy",
-          "src": "init/freebsd/caddy"
+          "src": "caddy_linux_arm64"
         }
       ]
     },
@@ -88,7 +90,7 @@
       "files": [
         {
           "name": "caddy",
-          "src": "init/freebsd/caddy"
+          "src": "caddy_windows_amd64.exe"
         }
       ]
     },
@@ -107,7 +109,7 @@
       "files": [
         {
           "name": "caddy",
-          "src": "init/freebsd/caddy"
+          "src": "caddy_windows_amd64.exe"
         }
       ]
     }
