@@ -5,6 +5,11 @@ repo_name: caddy
 repo_id: 29207621
 description: Fast, multi-platform web server with automatic HTTPS
 version_overrides:
+  # v0.5.x and v0.8.3 to v0.9.5 named the executable after the asset, beside init scripts called caddy.
+  - version_constraint: Version in ["v0.5.0", "v0.5.1"] or (semver(">= 0.8.3") and semver("< 0.10.0"))
+    files:
+      - name: caddy
+        src: "{{.AssetWithoutExt}}"
   - version_constraint: semver("> 2.5.2")
   - version_constraint: semver("<= 2.5.2")
   - version_constraint: "true"
