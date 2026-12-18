@@ -4,6 +4,7 @@
     {
       "os": "linux",
       "arch": "amd64",
+      "linked_libc": "static",
       "type": "github_release",
       "repo_owner": "firecracker-microvm",
       "repo_name": "firecracker",
@@ -15,21 +16,22 @@
       "files": [
         {
           "name": "firecracker",
-          "src": "release-v0.25.0-x86_64/firecracker-v0.25.0-x86_64"
+          "src": "release-v0.25.0/firecracker-v0.25.0-x86_64"
         },
         {
           "name": "jailer",
-          "src": "release-v0.25.0-x86_64/jailer-v0.25.0-x86_64"
+          "src": "release-v0.25.0/jailer-v0.25.0-x86_64"
         },
         {
           "name": "seccompiler-bin",
-          "src": "release-v0.25.0-x86_64/seccompiler-bin-v0.25.0-x86_64"
+          "src": "release-v0.25.0/seccompiler-bin-v0.25.0-x86_64"
         }
       ]
     },
     {
       "os": "linux",
       "arch": "arm64",
+      "linked_libc": "static",
       "type": "github_release",
       "repo_owner": "firecracker-microvm",
       "repo_name": "firecracker",
@@ -41,15 +43,15 @@
       "files": [
         {
           "name": "firecracker",
-          "src": "release-v0.25.0-aarch64/firecracker-v0.25.0-aarch64"
+          "src": "release-v0.25.0/firecracker-v0.25.0-aarch64"
         },
         {
           "name": "jailer",
-          "src": "release-v0.25.0-aarch64/jailer-v0.25.0-aarch64"
+          "src": "release-v0.25.0/jailer-v0.25.0-aarch64"
         },
         {
           "name": "seccompiler-bin",
-          "src": "release-v0.25.0-aarch64/seccompiler-bin-v0.25.0-aarch64"
+          "src": "release-v0.25.0/seccompiler-bin-v0.25.0-aarch64"
         }
       ]
     }

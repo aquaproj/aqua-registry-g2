@@ -4,6 +4,7 @@
     {
       "os": "linux",
       "arch": "amd64",
+      "linked_libc": "static",
       "type": "github_release",
       "repo_owner": "firecracker-microvm",
       "repo_name": "firecracker",
@@ -15,17 +16,18 @@
       "files": [
         {
           "name": "firecracker",
-          "src": "release-v0.24.3/firecracker-v0.24.3-x86_64"
+          "src": "firecracker-v0.24.3-x86_64"
         },
         {
           "name": "jailer",
-          "src": "release-v0.24.3/jailer-v0.24.3-x86_64"
+          "src": "jailer-v0.24.3-x86_64"
         }
       ]
     },
     {
       "os": "linux",
       "arch": "arm64",
+      "linked_libc": "static",
       "type": "github_release",
       "repo_owner": "firecracker-microvm",
       "repo_name": "firecracker",
@@ -37,11 +39,11 @@
       "files": [
         {
           "name": "firecracker",
-          "src": "release-v0.24.3/firecracker-v0.24.3-aarch64"
+          "src": "firecracker-v0.24.3-aarch64"
         },
         {
           "name": "jailer",
-          "src": "release-v0.24.3/jailer-v0.24.3-aarch64"
+          "src": "jailer-v0.24.3-aarch64"
         }
       ]
     }
