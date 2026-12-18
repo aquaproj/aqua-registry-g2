@@ -15,5 +15,5 @@ overrides:
     files:
       - name: kestrel
         src: '{{.AssetWithoutExt}}/bin/kestrel.cmd'
-# Kestrel-Setup-* is the setup app published beside the server, kestrel-nvr-*.
-all_assets_filter: not (Asset startsWith "Kestrel-Setup-")
+# Kestrel-Setup-* and Kestrel-<version>-*-Setup are the setup app published beside the server.
+all_assets_filter: not (Asset startsWith "Kestrel-" and Asset contains "Setup")
