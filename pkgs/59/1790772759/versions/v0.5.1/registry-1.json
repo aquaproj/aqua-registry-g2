@@ -15,7 +15,7 @@
       "files": [
         {
           "name": "caddy",
-          "src": "caddy"
+          "src": "caddy_darwin_amd64"
         }
       ]
     },
@@ -34,13 +34,14 @@
       "files": [
         {
           "name": "caddy",
-          "src": "caddy"
+          "src": "caddy_darwin_amd64"
         }
       ]
     },
     {
       "os": "linux",
       "arch": "amd64",
+      "linked_libc": "static",
       "type": "github_release",
       "repo_owner": "caddyserver",
       "repo_name": "caddy",
@@ -52,25 +53,7 @@
       "files": [
         {
           "name": "caddy",
-          "src": "caddy"
-        }
-      ]
-    },
-    {
-      "os": "linux",
-      "arch": "arm64",
-      "type": "github_release",
-      "repo_owner": "caddyserver",
-      "repo_name": "caddy",
-      "repo_id": 29207621,
-      "asset": "caddy_linux_arm.zip",
-      "format": "zip",
-      "checksum": "c49d3dea556259e670b403776c586e356cd966d12fd1caaa720ae1ba1ec2681f",
-      "checksum_algorithm": "sha256",
-      "files": [
-        {
-          "name": "caddy",
-          "src": "caddy"
+          "src": "caddy_linux_amd64"
         }
       ]
     },
@@ -88,7 +71,7 @@
       "files": [
         {
           "name": "caddy",
-          "src": "caddy.exe"
+          "src": "caddy_windows_amd64.exe"
         }
       ]
     },
@@ -107,7 +90,7 @@
       "files": [
         {
           "name": "caddy",
-          "src": "caddy.exe"
+          "src": "caddy_windows_amd64.exe"
         }
       ]
     }
