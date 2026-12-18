@@ -3,6 +3,24 @@
   "assets": [
     {
       "os": "darwin",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "ory",
+      "repo_name": "hydra",
+      "repo_id": 36071697,
+      "asset": "hydra_1.10.1_macos_64bit.tar.gz",
+      "format": "tar.gz",
+      "checksum": "4fda6c92a0e75b2649493408bdd700e6e702b22292fc6b9c196aaf6d9ba21590",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "hydra",
+          "src": "hydra"
+        }
+      ]
+    },
+    {
+      "os": "darwin",
       "arch": "arm64",
       "type": "github_release",
       "repo_owner": "ory",
@@ -22,17 +40,14 @@
     {
       "os": "linux",
       "arch": "amd64",
-      "variants": {
-        "libc": "musl"
-      },
-      "linked_libc": "musl",
+      "linked_libc": "static",
       "type": "github_release",
       "repo_owner": "ory",
       "repo_name": "hydra",
       "repo_id": 36071697,
-      "asset": "hydra_1.10.1-sqlite-libmusl_linux_64bit.tar.gz",
+      "asset": "hydra_1.10.1_linux_64bit.tar.gz",
       "format": "tar.gz",
-      "checksum": "8765f1537a442290721d6f4c3c2425cafdb16790c7d951bd15e0ddffc5e75476",
+      "checksum": "71002c6ee9b2b0ad168e3afad2b9a334a37ae13ccccf06d9d8cab6a30d86fcaf",
       "checksum_algorithm": "sha256",
       "files": [
         {
@@ -57,6 +72,43 @@
         {
           "name": "hydra",
           "src": "hydra"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "ory",
+      "repo_name": "hydra",
+      "repo_id": 36071697,
+      "asset": "hydra_1.10.1_windows_64bit.zip",
+      "format": "zip",
+      "checksum": "88b6ce193244d00d834bf2c5d17eaf7f2a06ebec6da0cf6367ddb8395d929398",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "hydra",
+          "src": "hydra.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
+      "type": "github_release",
+      "repo_owner": "ory",
+      "repo_name": "hydra",
+      "repo_id": 36071697,
+      "asset": "hydra_1.10.1_windows_64bit.zip",
+      "format": "zip",
+      "checksum": "88b6ce193244d00d834bf2c5d17eaf7f2a06ebec6da0cf6367ddb8395d929398",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "hydra",
+          "src": "hydra.exe"
         }
       ]
     }
