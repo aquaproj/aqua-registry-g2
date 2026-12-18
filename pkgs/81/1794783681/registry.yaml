@@ -4,6 +4,8 @@ repo_owner: hougesen
 repo_name: mdsf
 repo_id: 759463672
 description: Format markdown code blocks using your favorite tools
+# v0.1.2 to v0.2.2 published the Windows build twice, as -win64.zip and -windows-x86_64.zip.
+all_assets_filter: not (Asset endsWith "-win64.zip")
 version_overrides:
   - version_constraint: semver("> 0.2.2")
     files:

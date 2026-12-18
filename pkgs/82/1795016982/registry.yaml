@@ -20,7 +20,8 @@ cosign:
 version_overrides:
   - version_constraint: Version in ["0.1.23", "v0.4.13"]
     no_asset: true
-  - version_constraint: semver("> 0.4.12")
+  # 0.1.38 was released from goreleaser.yaml as well.
+  - version_constraint: semver("> 0.4.12") or Version == "0.1.38"
     cosign:
       opts:
         - --certificate-identity

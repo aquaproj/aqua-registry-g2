@@ -4,6 +4,8 @@ repo_owner: fallow-rs
 repo_name: fallow
 repo_id: 1184090452
 description: 'Codebase intelligence for TypeScript and JavaScript. Free static layer: unused code, duplication, circular deps, complexity hotspots, architecture boundaries. Optional paid runtime layer: hot-path review and cold-path deletion evidence from real production traffic. Rust-native, sub-second, zero-config framework support'
+# v3.59.0 added fallow-type-aware-* beside each build, a separate tool.
+all_assets_filter: not (Asset startsWith "fallow-type-aware")
 version_overrides:
   - version_constraint: Version in ["v1.0.0", "v2.22.2"]
     no_asset: true
