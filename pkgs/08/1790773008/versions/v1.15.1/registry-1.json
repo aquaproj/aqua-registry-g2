@@ -54,6 +54,60 @@
       ]
     },
     {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "temporalio",
+      "repo_name": "temporal",
+      "repo_id": 215654064,
+      "asset": "temporal_1.15.1_linux_amd64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "107e80b48a3b2ad2c90b02a036b7039ebc7f834154d175e15397426f65a67fac",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "temporal-server",
+          "src": "temporal-server"
+        },
+        {
+          "name": "temporal-cassandra-tool",
+          "src": "temporal-cassandra-tool"
+        },
+        {
+          "name": "temporal-sql-tool",
+          "src": "temporal-sql-tool"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "temporalio",
+      "repo_name": "temporal",
+      "repo_id": 215654064,
+      "asset": "temporal_1.15.1_linux_arm64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "307cffe41ae7f6cdea232c5804ee132d26b47be3234889a03645944369493e65",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "temporal-server",
+          "src": "temporal-server"
+        },
+        {
+          "name": "temporal-cassandra-tool",
+          "src": "temporal-cassandra-tool"
+        },
+        {
+          "name": "temporal-sql-tool",
+          "src": "temporal-sql-tool"
+        }
+      ]
+    },
+    {
       "os": "windows",
       "arch": "amd64",
       "type": "github_release",
