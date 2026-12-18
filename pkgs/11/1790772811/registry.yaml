@@ -5,5 +5,5 @@ repo_name: eza
 repo_id: 671832156
 description: A modern, maintained replacement for ls
 # Each Linux build is also published without libgit, as _no_libgit, which tied with the full
-# build.
-all_assets_filter: not (Asset contains "no_libgit")
+# build. v0.14.1 also published a musl_static build beside the musl one.
+all_assets_filter: not (Asset contains "no_libgit") and not (Asset contains "musl_static")
