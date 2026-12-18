@@ -9,6 +9,9 @@ files:
   - name: vmalert-tool
     src: vmalert-tool-prod
 version_overrides:
+  # vmalert-tool, the one command, first ships in v1.95.0.
+  - version_constraint: semver("< 1.95.0")
+    no_asset: true
   - version_constraint: Version == "v1.103.0"
   - version_constraint: "true"
     overrides:
