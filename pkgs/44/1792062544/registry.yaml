@@ -22,6 +22,22 @@ asset_rules:
     filter: Asset matches "^firecracker-.+-.+[.]tgz([.].+)?$"
 version_overrides:
   - version_constraint: semver(">= 1.1.0")
+  # v0.25.0's directory names no architecture.
+  - version_constraint: Version == "v0.25.0"
+    files:
+      - name: firecracker
+        src: release-{{.Version}}/firecracker-{{.Version}}-{{.Arch}}
+      - name: jailer
+        src: release-{{.Version}}/jailer-{{.Version}}-{{.Arch}}
+      - name: seccompiler-bin
+        src: release-{{.Version}}/seccompiler-bin-{{.Version}}-{{.Arch}}
+  # v0.24.0 to v0.24.3 put the executables at the top of the archive.
+  - version_constraint: Version in ["v0.24.0", "v0.24.1", "v0.24.2", "v0.24.3"]
+    files:
+      - name: firecracker
+        src: firecracker-{{.Version}}-{{.Arch}}
+      - name: jailer
+        src: jailer-{{.Version}}-{{.Arch}}
   # rebase-snap first ships in v1.1.0; v0.25.0 to v1.0.x hold the other three.
   - version_constraint: semver(">= 0.25.0")
     files:
