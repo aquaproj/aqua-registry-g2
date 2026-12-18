@@ -1,0 +1,18 @@
+name: dspv/caprock
+type: github_release
+repo_owner: dspv
+repo_name: caprock
+repo_id: 1338597192
+description: Dashboard for Claude Code and other coding agents - live sessions and
+  their cost
+files:
+  - name: caprock
+  - name: caprock-hook
+  - name: caprock-pty-host
+version_overrides:
+  - version_constraint: semver(">= 0.103.0")
+  - version_constraint: semver("< 0.103.0")
+    files:
+      - name: caprock
+      - name: caprock-hook
+  - version_constraint: "true"
