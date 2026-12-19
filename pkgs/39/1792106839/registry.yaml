@@ -12,11 +12,11 @@ version_overrides:
   - version_constraint: semver("<= 1.27.16+k0s.0")
     supported_envs:
       - linux
-      - windows
+      - windows/amd64
   - version_constraint: semver("<= 1.28.15+k0s.0")
     supported_envs:
       - linux
-      - windows
+      - windows/amd64
   - version_constraint: (semver("<= 1.32.3+k0s.0") && semver(">= 1.32.0+k0s.0")) || (semver("<= 1.31.7+k0s.0") && semver(">= 1.31.0+k0s.0")) || (semver("<= 1.30.11+k0s.0") && semver(">= 1.30.0+k0s.0")) || semver("<= 1.29.15+k0s.0")
     cosign:
       opts:
@@ -29,7 +29,7 @@ version_overrides:
         asset: cosign.pub
     supported_envs:
       - linux
-      - windows
+      - windows/amd64
   - version_constraint: "true"
     cosign:
       signature:
@@ -40,12 +40,15 @@ version_overrides:
         asset: cosign.pub
     supported_envs:
       - linux
-      - windows
+      - windows/amd64
 all_assets_filter: not (Asset matches "^(airgap-images-|k0s-airgap-bundle-|sonobuoy-conformance-results-)")
+# The assets name no OS. The Linux builds have no extension, and Windows is a .exe, published
+# for amd64 only.
 asset_rules:
   - envs:
       - linux/amd64
       - linux/arm64
+    filter: Asset matches "^k0s-v.+-(amd64|arm64)$"
+  - envs:
       - windows/amd64
-      - windows/arm64
-    filter: Asset matches "^k0s-.+-.+([.].+)?$"
+    filter: Asset matches "^k0s-v.+-amd64[.]exe$"
