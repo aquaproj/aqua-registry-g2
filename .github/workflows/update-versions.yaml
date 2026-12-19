@@ -4,9 +4,10 @@ name: update-versions
 #
 # ar2 opens a pull request per version, and none of them writes the package's versions.json:
 # the list records the sha of the versions directory it was made from, so two pull requests
-# open for one package would conflict on it. A merge adding a version leaves the list behind,
-# and this brings the lists up to date, in one pull request from ar2_versions that merges
-# itself.
+# open for one package would conflict on it. Neither does the pull request of `ar2 regenerate`,
+# which waits for a person while this one merges itself. A merge adding a version or generating
+# one again leaves the list behind, and this brings the lists up to date, in one pull request
+# from ar2_versions that merges itself.
 #
 # Which lists are behind is asked of main as it is, for every package, by ar2: a list whose
 # source isn't the sha of its versions directory. Nothing is remembered between runs, so a run
