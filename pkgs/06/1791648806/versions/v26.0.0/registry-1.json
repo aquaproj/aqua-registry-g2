@@ -1,0 +1,152 @@
+{
+  "assets": [
+    {
+      "os": "darwin",
+      "arch": "amd64",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-26.0.0.tgz",
+      "url": "https://download.docker.com/mac/static/stable/x86_64/docker-26.0.0.tgz",
+      "format": "tgz",
+      "checksum": "01412c39306d83366638270c6e17ad7850c3ec832ba2666bbb009287f53fcf33",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "docker",
+          "src": "docker/docker"
+        }
+      ]
+    },
+    {
+      "os": "darwin",
+      "arch": "arm64",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-26.0.0.tgz",
+      "url": "https://download.docker.com/mac/static/stable/aarch64/docker-26.0.0.tgz",
+      "format": "tgz",
+      "checksum": "d9ab2aeaa0a91eeb84d8fd18bf1e48381d774fc7c2b40e22992966efbe9b1e04",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "docker",
+          "src": "docker/docker"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-26.0.0.tgz",
+      "url": "https://download.docker.com/linux/static/stable/x86_64/docker-26.0.0.tgz",
+      "format": "tgz",
+      "checksum": "d69e8eedc72d6d219933ab53b8e7f2dbd9e64695d5db68a2df17333db433c456",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "containerd",
+          "src": "docker/containerd"
+        },
+        {
+          "name": "containerd-shim-runc-v2",
+          "src": "docker/containerd-shim-runc-v2"
+        },
+        {
+          "name": "ctr",
+          "src": "docker/ctr"
+        },
+        {
+          "name": "docker",
+          "src": "docker/docker"
+        },
+        {
+          "name": "docker-init",
+          "src": "docker/docker-init"
+        },
+        {
+          "name": "docker-proxy",
+          "src": "docker/docker-proxy"
+        },
+        {
+          "name": "dockerd",
+          "src": "docker/dockerd"
+        },
+        {
+          "name": "runc",
+          "src": "docker/runc"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-26.0.0.tgz",
+      "url": "https://download.docker.com/linux/static/stable/aarch64/docker-26.0.0.tgz",
+      "format": "tgz",
+      "checksum": "f01642695115d8ceca64772ea65336ef7210ddc36096f1e533145f443bc718b3",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "containerd",
+          "src": "docker/containerd"
+        },
+        {
+          "name": "containerd-shim-runc-v2",
+          "src": "docker/containerd-shim-runc-v2"
+        },
+        {
+          "name": "ctr",
+          "src": "docker/ctr"
+        },
+        {
+          "name": "docker",
+          "src": "docker/docker"
+        },
+        {
+          "name": "docker-init",
+          "src": "docker/docker-init"
+        },
+        {
+          "name": "docker-proxy",
+          "src": "docker/docker-proxy"
+        },
+        {
+          "name": "dockerd",
+          "src": "docker/dockerd"
+        },
+        {
+          "name": "runc",
+          "src": "docker/runc"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-26.0.0.zip",
+      "url": "https://download.docker.com/win/static/stable/x86_64/docker-26.0.0.zip",
+      "format": "zip",
+      "checksum": "1145ee20bb88e25d3fd42d5d00e07488d69b54bc380bf51692517e4e5021c1e0",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "docker",
+          "src": "docker/docker.exe"
+        }
+      ]
+    }
+  ]
+}
