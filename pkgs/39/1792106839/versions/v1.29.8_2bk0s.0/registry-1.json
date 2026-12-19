@@ -2,6 +2,69 @@
   "published_at": "2024-08-23T07:49:23Z",
   "assets": [
     {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "k0sproject",
+      "repo_name": "k0s",
+      "repo_id": 271250363,
+      "asset": "k0s-v1.29.8+k0s.0-amd64.exe",
+      "format": "raw",
+      "checksum": "4bd677fc643e2a00a9f4a0a1ecc97687b1411f3359c26eda5ff53da1399e9c46",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "k0s",
+          "src": "k0s-v1.29.8+k0s.0-amd64.exe"
+        }
+      ],
+      "cosign": {
+        "opts": [
+          "--insecure-ignore-tlog"
+        ],
+        "signature": {
+          "type": "github_release",
+          "asset": "k0s-v1.29.8+k0s.0-amd64.exe.sig"
+        },
+        "key": {
+          "type": "github_release",
+          "asset": "cosign.pub"
+        }
+      }
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
+      "type": "github_release",
+      "repo_owner": "k0sproject",
+      "repo_name": "k0s",
+      "repo_id": 271250363,
+      "asset": "k0s-v1.29.8+k0s.0-amd64.exe",
+      "format": "raw",
+      "checksum": "4bd677fc643e2a00a9f4a0a1ecc97687b1411f3359c26eda5ff53da1399e9c46",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "k0s",
+          "src": "k0s-v1.29.8+k0s.0-amd64.exe"
+        }
+      ],
+      "cosign": {
+        "opts": [
+          "--insecure-ignore-tlog"
+        ],
+        "signature": {
+          "type": "github_release",
+          "asset": "k0s-v1.29.8+k0s.0-amd64.exe.sig"
+        },
+        "key": {
+          "type": "github_release",
+          "asset": "cosign.pub"
+        }
+      }
+    },
+    {
       "os": "linux",
       "arch": "amd64",
       "linked_libc": "static",
@@ -37,68 +100,6 @@
       "os": "linux",
       "arch": "arm64",
       "linked_libc": "static",
-      "type": "github_release",
-      "repo_owner": "k0sproject",
-      "repo_name": "k0s",
-      "repo_id": 271250363,
-      "asset": "k0s-v1.29.8+k0s.0-arm64",
-      "format": "raw",
-      "checksum": "c1ab3a23306384708278bc90a4d52ba54944d2f7256ae46f7715e2ff1398d0c5",
-      "checksum_algorithm": "sha256",
-      "files": [
-        {
-          "name": "k0s",
-          "src": "k0s-v1.29.8+k0s.0-arm64"
-        }
-      ],
-      "cosign": {
-        "opts": [
-          "--insecure-ignore-tlog"
-        ],
-        "signature": {
-          "type": "github_release",
-          "asset": "k0s-v1.29.8+k0s.0-arm64.sig"
-        },
-        "key": {
-          "type": "github_release",
-          "asset": "cosign.pub"
-        }
-      }
-    },
-    {
-      "os": "windows",
-      "arch": "amd64",
-      "type": "github_release",
-      "repo_owner": "k0sproject",
-      "repo_name": "k0s",
-      "repo_id": 271250363,
-      "asset": "k0s-v1.29.8+k0s.0-amd64",
-      "format": "raw",
-      "checksum": "fae55079664b89cf7e3fecc4d33be21e94183a61ec538bfa359d2db16da22d5d",
-      "checksum_algorithm": "sha256",
-      "files": [
-        {
-          "name": "k0s",
-          "src": "k0s-v1.29.8+k0s.0-amd64"
-        }
-      ],
-      "cosign": {
-        "opts": [
-          "--insecure-ignore-tlog"
-        ],
-        "signature": {
-          "type": "github_release",
-          "asset": "k0s-v1.29.8+k0s.0-amd64.sig"
-        },
-        "key": {
-          "type": "github_release",
-          "asset": "cosign.pub"
-        }
-      }
-    },
-    {
-      "os": "windows",
-      "arch": "arm64",
       "type": "github_release",
       "repo_owner": "k0sproject",
       "repo_name": "k0s",
