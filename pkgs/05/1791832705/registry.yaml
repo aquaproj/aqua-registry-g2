@@ -7,6 +7,12 @@ repo_name: cdxgen
 repo_id: 230924711
 description: Creates CycloneDX Bill of Materials (BOM) from source code and container images
 version_overrides:
+  # v13.10.0 stopped building for darwin/amd64.
+  - version_constraint: semver(">= 13.10.0")
+    supported_envs:
+      - linux
+      - darwin/arm64
+      - windows
   - version_constraint: semver("> 12.0.0")
   - version_constraint: semver("> 11.9.0")
     supported_envs:

@@ -32,4 +32,13 @@ version_overrides:
         files:
           - name: tailscale
             src: Distribution.pkg/Payload/Tailscale.app/Contents/MacOS/Tailscale
+  # Before 1.62 the macOS app is published as a zip only.
+  - version_constraint: semver("< 1.62.0")
+    overrides:
+      - goos: darwin
+        format: zip
+        url: https://pkgs.tailscale.com/stable/Tailscale-{{trimV .Version}}-macos.{{.Format}}
+        files:
+          - name: tailscale
+            src: Tailscale.app/Contents/MacOS/Tailscale
   - version_constraint: "true"
