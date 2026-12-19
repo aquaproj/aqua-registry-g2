@@ -138,8 +138,8 @@ records the sha of the `versions` tree it was made from, so two pull requests op
 package would conflict on it. The pull request of `ar2 regenerate` doesn't write it either: it
 waits for a person, and the list's pull request would merge first and conflict with it. A merge
 adding a version or generating one again leaves the list behind, and
-[update-versions.yaml](.github/workflows/update-versions.yaml) brings it up to date for the
-packages the merge touched, with `ar2 update-versions`, in one pull request from
+[update-versions.yaml](.github/workflows/update-versions.yaml) brings it up to date, checking
+every package with `ar2 update-versions`, in one pull request from
 `ar2_versions` that merges itself. So normally there is nothing to do.
 
 The list is derived from `versions/`, so there is nothing to fix by hand either. A list that
@@ -150,9 +150,8 @@ package's id:
 gh workflow run update-versions.yaml -f packages="<id> <id>"
 ```
 
-The pull requests about a package as a whole -- `ar2 regenerate`, `ar2 tidy`, a removal --
-are still one per package, from `ar2_<id>`. A removal writes the list itself; `ar2 tidy`
-changes only the definition, and `ar2 regenerate` leaves the list to update-versions, as above.
+Of the pull requests about a package as a whole, only a removal's touches the list: it takes
+the versions out, and the list with them.
 
 ## How To Fix index.json
 
