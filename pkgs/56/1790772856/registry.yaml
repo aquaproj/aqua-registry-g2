@@ -5,7 +5,6 @@ repo_name: osv-scanner
 repo_id: 565629124
 description: Vulnerability scanner written in Go which uses the data provided by https://osv.dev
 version_overrides:
-  - version_constraint: Version == "v1.4.2"
   # v1.4.2's and v1.4.3's provenance comes from a workflow_dispatch run on main and names no
   # tag, so slsa-verifier checks it without --source-tag.
   - version_constraint: Version in ["v1.4.2", "v1.4.3"]
