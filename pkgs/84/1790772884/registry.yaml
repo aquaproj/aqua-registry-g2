@@ -7,6 +7,16 @@ description: Better `pre-commit`, re-engineered in Rust
 github_artifact_attestations:
   signer_workflow: j178/prek/.github/workflows/release.yml
 version_overrides:
+  # v0.0.3's archives name their directory pre-commit-<target>, without the -rs of the asset.
+  - version_constraint: Version == "v0.0.3"
+    files:
+      - name: prek
+        src: 'pre-commit-{{trimPrefix "pre-commit-rs-" .AssetWithoutExt}}/pre-commit'
+    overrides:
+      - goos: windows
+        files:
+          - name: prek
+            src: pre-commit
   - version_constraint: semver("> 0.3.0")
     files:
       - name: prek
