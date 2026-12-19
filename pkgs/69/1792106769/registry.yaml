@@ -2,9 +2,9 @@ name: kubevela/kubevela/kubectl-plugin
 aliases:
   - name: oam-dev/kubevela/kubectl-plugin
 type: github_release
-# v1.7.1's assets were corrupted on upload: bytes above 0x7f became U+FFFD, so no archive
-# opens and none matches sha256sums.txt.
-version_filter: Version != "v1.7.1"
+# v1.7.0's and v1.7.1's assets were corrupted on upload: bytes above 0x7f became U+FFFD, so no
+# archive opens and none matches sha256sums.txt.
+version_filter: not (Version in ["v1.7.0", "v1.7.1"])
 repo_owner: kubevela
 repo_name: kubevela
 repo_id: 276822250
