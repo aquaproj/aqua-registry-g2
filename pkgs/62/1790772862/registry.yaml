@@ -42,6 +42,38 @@ files:
   - name: teleport
   - name: tsh
 version_overrides:
+  # Before v16 the Windows archive holds tsh alone.
+  - version_constraint: semver("< 16.0.0")
+    overrides:
+      - goos: linux
+        format: tar.gz
+        url: https://cdn.teleport.dev/teleport-{{.Version}}-linux-{{.Arch}}-bin.{{.Format}}
+        files:
+          - name: tbot
+            src: teleport/tbot
+          - name: tctl
+            src: teleport/tctl
+          - name: teleport
+            src: teleport/teleport
+          - name: tsh
+            src: teleport/tsh
+      - goos: darwin
+        format: tar.gz
+        url: https://cdn.teleport.dev/teleport-{{.Version}}-darwin-{{.Arch}}-bin.{{.Format}}
+        files:
+          - name: tbot
+            src: teleport/tbot
+          - name: tctl
+            src: teleport/tctl.app/Contents/MacOS/tctl
+          - name: teleport
+            src: teleport/teleport
+          - name: tsh
+            src: teleport/tsh.app/Contents/MacOS/tsh
+      - goos: windows
+        format: zip
+        url: https://cdn.teleport.dev/teleport-{{.Version}}-windows-amd64-bin.{{.Format}}
+        files:
+          - name: tsh
   # Before v17 the Windows archive holds tctl and tsh, without tbot.
   - version_constraint: semver("< 17.0.0")
     overrides:
