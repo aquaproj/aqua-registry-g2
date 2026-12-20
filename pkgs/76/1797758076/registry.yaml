@@ -29,3 +29,8 @@ version_overrides:
       - darwin
       - linux
       - windows
+# v6.2.3 also published vestige-v6.2.3-windows-x64.zip, holding vestige and vestige-mcp alone,
+# which tied with vestige-mcp-x86_64-pc-windows-msvc.zip, the archive of every command.
+asset_filters:
+  - version_constraint: Version == "v6.2.3"
+    all_assets_filter: Asset != "vestige-v6.2.3-windows-x64.zip"
