@@ -55,6 +55,35 @@
       "os": "linux",
       "arch": "amd64",
       "variants": {
+        "libc": "glibc"
+      },
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "cargo-bins",
+      "repo_name": "cargo-binstall",
+      "repo_id": 321270638,
+      "asset": "cargo-binstall-x86_64-unknown-linux-gnu.tgz",
+      "format": "tgz",
+      "checksum": "1d847cf0f8ef1a8ef8fca22efd0a0978ef1f3d5e999e24b6b0f3b8570179c76a",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "cargo-binstall",
+          "src": "cargo-binstall"
+        }
+      ],
+      "github_artifact_attestations": {
+        "signer_workflow": "cargo-bins/cargo-binstall/.github/workflows/release-cli.yml",
+        "source_ref": "refs/heads/main",
+        "source_digest": "7798e8ee46eeeed4ee36147331e6e758adb40222",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
         "libc": "musl"
       },
       "linked_libc": "static",
@@ -65,6 +94,35 @@
       "asset": "cargo-binstall-x86_64-unknown-linux-musl.tgz",
       "format": "tgz",
       "checksum": "de50c507b1af1c336d4d2f509af572a432a635d5555168d9990648a537ad4e1a",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "cargo-binstall",
+          "src": "cargo-binstall"
+        }
+      ],
+      "github_artifact_attestations": {
+        "signer_workflow": "cargo-bins/cargo-binstall/.github/workflows/release-cli.yml",
+        "source_ref": "refs/heads/main",
+        "source_digest": "7798e8ee46eeeed4ee36147331e6e758adb40222",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "variants": {
+        "libc": "glibc"
+      },
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "cargo-bins",
+      "repo_name": "cargo-binstall",
+      "repo_id": 321270638,
+      "asset": "cargo-binstall-aarch64-unknown-linux-gnu.tgz",
+      "format": "tgz",
+      "checksum": "bfcb4a82e38fb8275dd314c26934e67f03bae51d4c92b1011af55676d943664b",
       "checksum_algorithm": "sha256",
       "files": [
         {
