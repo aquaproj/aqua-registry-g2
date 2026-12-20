@@ -7,6 +7,17 @@ description: Deterministic nervous system for AI coding agents replacing probabi
   guesswork with hard sub-millisecond code rules, signed Strata causal logs, and offline
   Ed25519 DSSE PR proofs
 version_overrides:
+  # vestige-hook first ships in v7.1.0.
+  - version_constraint: semver("< 7.1.0")
+    files:
+      - name: vestige
+      - name: vestige-mcp
+      - name: vestige-restore
+      - name: vestige-upgrade
+    supported_envs:
+      - darwin
+      - linux
+      - windows
   - version_constraint: "true"
     files:
       - name: vestige
@@ -18,3 +29,8 @@ version_overrides:
       - darwin
       - linux
       - windows
+# v6.2.3 also published vestige-v6.2.3-windows-x64.zip, holding vestige and vestige-mcp alone,
+# which tied with vestige-mcp-x86_64-pc-windows-msvc.zip, the archive of every command.
+asset_filters:
+  - version_constraint: Version == "v6.2.3"
+    all_assets_filter: Asset != "vestige-v6.2.3-windows-x64.zip"
