@@ -1,0 +1,18 @@
+name: glossia/glossia
+aliases:
+  - name: glossia/cli
+  - name: glossia.ai/cli
+type: github_release
+repo_owner: glossia
+repo_name: glossia
+repo_id: 1124240014
+description: Localize like you ship software
+version_prefix: cli-v
+files:
+  - name: glossia
+version_overrides:
+  - version_constraint: not (Version startsWith "cli-v")
+    version_prefix: ""
+    error_message: The glossia CLI is now distributed on GitHub Releases of glossia/glossia.
+      Specify cli-v0.1.0 or later with the prefix "cli-v"
+  - version_constraint: "true"
