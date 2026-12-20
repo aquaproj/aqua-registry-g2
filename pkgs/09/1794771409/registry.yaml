@@ -7,3 +7,11 @@ repo_owner: open-policy-agent
 repo_name: regal
 repo_id: 592365615
 description: Regal is a linter for Rego, with the goal of making your Rego magnificent
+version_overrides:
+  # v0.45.0 removed the macOS Intel build (open-policy-agent/regal#2133).
+  - version_constraint: semver(">= 0.45.0")
+    supported_envs:
+      - linux
+      - windows
+      - darwin/arm64
+  - version_constraint: "true"
