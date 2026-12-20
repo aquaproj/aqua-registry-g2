@@ -15,6 +15,15 @@ version_overrides:
     overrides:
       - goos: darwin
         url: https://prod.download.cli.kiro.dev/stable/{{.Version}}/kirocli-universal-darwin.zip
+    checksum:
+      type: http
+      # The manifest lists the latest version only. An older version's asset is
+      # downloaded to calculate its checksum.
+      url: https://prod.download.cli.kiro.dev/stable/latest/manifest.json
+      file_format: json
+      algorithm: sha256
+      expr: |
+        Content.version != Version ? {} : fromPairs(map(Content.packages, {[split(.download, "/")[-1], .sha256]}))
     supported_envs:
       - linux
       - darwin
@@ -43,5 +52,6 @@ template:
   reason: |
     Kiro publishes its CLI only under a URL; there is no repository or API that lists the versions.
   test_versions:
+    - 3.13.0
     - 3.7.0
     - 2.0.0
