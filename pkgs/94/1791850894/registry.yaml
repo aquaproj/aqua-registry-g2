@@ -10,3 +10,9 @@ supported_envs:
   - darwin
   - linux
   - windows/amd64
+# Before v2.4.2 the mirror has no odo-darwin-arm64, so Apple Silicon runs the amd64 build
+# through Rosetta 2.
+version_overrides:
+  - version_constraint: semver("< 2.4.2")
+    rosetta2: true
+  - version_constraint: "true"
