@@ -1,18 +1,5 @@
 {
   "published_at": "2026-12-18T15:59:23Z",
-  "pending": {
-    "until": "2026-12-21T17:05:45Z",
-    "environments": [
-      {
-        "os": "windows",
-        "arch": "arm64",
-        "from": "v1.27.2",
-        "commands": [
-          "dlv"
-        ]
-      }
-    ]
-  },
   "assets": [
     {
       "os": "darwin",
@@ -91,6 +78,25 @@
     {
       "os": "windows",
       "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "go-delve",
+      "repo_name": "delve",
+      "repo_id": 19994257,
+      "asset": "dlv_1.28.0_windows_amd64.zip",
+      "format": "zip",
+      "checksum": "d08e8555482175234a65e0f43a680045827037082cf3e5619e6e665d2120ed14",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "dlv",
+          "src": "dlv.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
       "type": "github_release",
       "repo_owner": "go-delve",
       "repo_name": "delve",
