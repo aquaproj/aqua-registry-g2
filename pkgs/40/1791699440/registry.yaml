@@ -48,8 +48,8 @@ version_overrides:
         files:
           - name: cargo-make
           - name: makers
-  # 0.32.1 to 0.35.4 ship cargo-make alone, without makers.
-  - version_constraint: semver(">= 0.32.1") and semver("<= 0.35.4")
+  # 0.16 to 0.35.4 ship cargo-make alone, without makers, which first ships in 0.35.5.
+  - version_constraint: semver("> 0.15.0") and semver("<= 0.35.4")
     files:
       - name: cargo-make
         src: '{{.AssetWithoutExt}}/{{.FileName}}'
