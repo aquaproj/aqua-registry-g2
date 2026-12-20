@@ -18,6 +18,13 @@
         "amd64": "x86_64",
         "arm64": "aarch64"
       },
+      "checksum": {
+        "type": "http",
+        "url": "https://prod.download.cli.kiro.dev/stable/latest/manifest.json",
+        "file_format": "json",
+        "expr": "Content.version != Version ? {} : fromPairs(map(Content.packages, {[split(.download, \"/\")[-1], .sha256]}))\n",
+        "algorithm": "sha256"
+      },
       "overrides": [
         {
           "goos": "darwin",
