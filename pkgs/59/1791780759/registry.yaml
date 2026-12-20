@@ -30,5 +30,6 @@ version_overrides:
   - version_constraint: "true"
     github_artifact_attestations:
       signer_workflow: cargo-bins/cargo-binstall/.github/workflows/release-cli.yml
-# A .full build with every feature tied with the ordinary one.
-all_assets_filter: not (Asset contains ".full.")
+# A .full build with every feature tied with the ordinary one, and from v1.31.0 a -glibc2.36
+# build ties with the ordinary gnu one, which needs an older glibc.
+all_assets_filter: not (Asset contains ".full.") and not (Asset contains "-glibc2.")
