@@ -52,7 +52,7 @@ jobs:
       # starts no workflow, so the required checks would never run on it, and a pull
       # request merged by auto-merge someone enabled with GITHUB_TOKEN is a push that
       # starts no workflow either.
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: pr_token
         with:
           client-id: ${{ vars.AR2_PR_CLIENT_ID }}
