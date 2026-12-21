@@ -16,3 +16,17 @@ replacements:
   arm64: aarch64
   darwin: apple-darwin
   windows: mingw64
+# aarch64-linux is published from 0.1.13, and aarch64-apple-darwin and mingw64 from 0.1.15.1.
+# Before that, Apple Silicon runs the x86_64 build through Rosetta 2.
+version_overrides:
+  - version_constraint: semver(">= 0.1.15.1")
+  - version_constraint: semver(">= 0.1.13")
+    rosetta2: true
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: "true"
+    rosetta2: true
+    supported_envs:
+      - linux/amd64
+      - darwin
