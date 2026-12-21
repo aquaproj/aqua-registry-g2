@@ -44,5 +44,7 @@ version_overrides:
     supported_envs:
       - amd64
       - darwin
-all_assets_filter: Asset matches "^mongocli_.+_.+_.+[.].+([.].+)?$" or Asset endsWith
-  ".intoto.jsonl"
+# Up to 1.14.0 a notarized mongocli_macos_signed_x86_64.zip ties with the ordinary macOS zip,
+# which holds the same mongocli.
+all_assets_filter: (Asset matches "^mongocli_.+_.+_.+[.].+([.].+)?$" or Asset endsWith ".intoto.jsonl")
+  and not (Asset contains "_signed_")
