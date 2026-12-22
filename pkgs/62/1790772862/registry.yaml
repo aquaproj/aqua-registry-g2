@@ -74,8 +74,8 @@ version_overrides:
         url: https://cdn.teleport.dev/teleport-{{.Version}}-windows-amd64-bin.{{.Format}}
         files:
           - name: tsh
-  # Before v17 the Windows archive holds tctl and tsh, without tbot.
-  - version_constraint: semver("< 17.0.0")
+  # Before v17.4.1 the Windows archive holds tctl and tsh, without tbot.
+  - version_constraint: semver("< 17.4.1")
     overrides:
       - goos: linux
         format: tar.gz
