@@ -30,12 +30,7 @@ version_overrides:
     version_prefix: oxlint_v
     files:
       - name: oxlint
-        src: oxlint-{{.OS}}-{{.Arch}}
-    overrides:
-      - goos: linux
-        files:
-          - name: oxlint
-            src: oxlint-{{.OS}}-{{.Arch}}-gnu
+        src: '{{.AssetWithoutExt}}'
   - version_constraint: semver(">= 1.17.0")
     version_prefix: oxlint_v
     error_message: |

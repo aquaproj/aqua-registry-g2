@@ -58,3 +58,8 @@ version_overrides:
       bundle:
         type: github_release
         asset: docker-compose-{{.OS}}-{{.Arch}}.sigstore.json
+# The macOS .tgz is an unpacked directory of Python and its libraries. The binary beside it is
+# the whole command, as on the other platforms.
+asset_filters:
+  - version_constraint: semver("<= 1.29.2")
+    all_assets_filter: not (Asset endsWith ".tgz")
