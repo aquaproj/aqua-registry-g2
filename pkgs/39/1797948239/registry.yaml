@@ -1,0 +1,21 @@
+name: snowops-oss/snowopslabs
+type: github_release
+repo_owner: snowops-oss
+repo_name: snowopslabs
+repo_id: 1343099962
+description: Learn platform engineering by breaking and fixing real Kubernetes clusters
+files:
+  - name: labctl
+version_overrides:
+  - version_constraint: semver("> 1.13.0")
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: semver("<= 1.13.0")
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: "true"
+    supported_envs:
+      - linux
+      - darwin
