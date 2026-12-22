@@ -4,12 +4,6 @@ repo_owner: wasmerio
 repo_name: wasmer
 repo_id: 152572186
 description: The leading WebAssembly Runtime supporting WASI and Emscripten
-overrides:
-  - goos: linux
-    goarch: arm64
-    files:
-      - name: wasmer
-        src: bin/wasmer
 files:
   - name: wasmer
     src: bin/wasmer
@@ -23,23 +17,55 @@ supported_envs:
 # the name tells apart from the usual one.
 all_assets_filter: not (Asset contains "-jsc")
 version_overrides:
-  # v6.0.0's linux/arm64 archive holds bin/wasmer-headless alone.
-  - version_constraint: Version == "v6.0.0"
+  - version_constraint: semver(">= 7.2.0-alpha.2")
+    supported_envs:
+      - darwin/arm64
+      - linux
+      - windows/amd64
+  - version_constraint: semver("> 6.0.0")
+  # The linux/arm64 archive of v6.0.0 and its prereleases holds bin/wasmer-headless alone.
+  - version_constraint: semver(">= 6.0.0-alpha.1")
     overrides:
       - goos: linux
         goarch: arm64
         files:
           - name: wasmer-headless
             src: bin/wasmer-headless
-  - version_constraint: semver(">= 7.2.0-alpha.2")
+  # No musl build holds wasmer-headless. v5.0.6 is the last release with one.
+  - version_constraint: semver(">= 5.0.0")
+    overrides:
+      - goos: linux
+        variants:
+          - key: libc
+            value: musl
+        files:
+          - name: wasmer
+            src: bin/wasmer
+  # Only wasmer, and the Windows archive holds an installer and a nested archive.
+  - version_constraint: Version == "v3.0.0-rc.1"
+    files:
+      - name: wasmer
+        src: bin/wasmer
     supported_envs:
-      - darwin/arm64
+      - darwin
       - linux
-      - windows/amd64
-  - version_constraint: semver(">= 3.0.0-beta")
-  - version_constraint: semver(">= 3.0.0-alpha")
-  # Only 2.2.x ship wapm and wax; 2.3.0 dropped them again.
-  - version_constraint: semver(">= 2.2.1, < 2.3.0")
+  # Before v5.0.0 the linux/arm64 archive doesn't hold wasmer-headless either.
+  - version_constraint: semver(">= 2.3.0")
+    overrides:
+      - goos: linux
+        goarch: arm64
+        files:
+          - name: wasmer
+            src: bin/wasmer
+      - goos: linux
+        variants:
+          - key: libc
+            value: musl
+        files:
+          - name: wasmer
+            src: bin/wasmer
+  # wapm and wax were dropped in 2.3.0. Windows never had wax. 2.2.1 alone has linux/arm64.
+  - version_constraint: semver(">= 2.0.0-rc1")
     files:
       - name: wasmer
         src: bin/wasmer
@@ -49,62 +75,116 @@ version_overrides:
         src: bin/wasmer-headless
       - name: wax
         src: bin/wax
+    supported_envs:
+      - darwin
+      - amd64
     overrides:
       - goos: linux
         goarch: arm64
         files:
           - name: wasmer
             src: bin/wasmer
+      - goos: linux
+        variants:
+          - key: libc
+            value: musl
+        files:
+          - name: wasmer
+            src: bin/wasmer
+          - name: wapm
+            src: bin/wapm
+          - name: wax
+            src: bin/wax
       - goos: windows
         files:
+          - name: wasmer
+            src: bin/wasmer
           - name: wapm
             src: bin/wapm
           - name: wasmer-headless
             src: bin/wasmer-headless
-          - name: wasmer
-            src: bin/wasmer
-  - version_constraint: semver(">= 2.0.0-rc1")
-    supported_envs:
-      - darwin
-      - amd64
-  - version_constraint: semver(">= 1.0.0-beta1")
+  # Before 2.0.0-rc1 the only Windows asset is wasmer-windows.exe, an Inno Setup installer.
+  - version_constraint: semver(">= 1.0.1")
     files:
       - name: wasmer
         src: bin/wasmer
-  - version_constraint: semver(">= 1.0.0-alpha3")
-  - version_constraint: semver(">= 0.14.0")
-    files:
       - name: wapm
         src: bin/wapm
+      - name: wasmer-headless
+        src: bin/wasmer-headless
+      - name: wax
+        src: bin/wax
+    supported_envs:
+      - darwin
+      - linux
+  - version_constraint: Version == "1.0.0-beta1"
+    files:
       - name: wasmer
         src: bin/wasmer
+      - name: wapm
+        src: bin/wapm
+      - name: wax
+        src: bin/wax
+    supported_envs:
+      - darwin
+      - linux
+    overrides:
+      - goos: darwin
+        goarch: arm64
+        files:
+          - name: wasmer
+            src: bin/wasmer
+  - version_constraint: semver(">= 0.16.1")
+    files:
+      - name: wasmer
+        src: bin/wasmer
+      - name: wapm
+        src: bin/wapm
+      - name: wax
+        src: bin/wax
+    supported_envs:
+      - darwin
+      - linux
+  - version_constraint: semver(">= 0.16.0")
+    files:
+      - name: wasmer
+        src: bin/wasmer
+      - name: wapm
+        src: bin/wapm
+    supported_envs:
+      - darwin
+      - linux
+  - version_constraint: semver(">= 0.14.0")
+    files:
+      - name: wasmer
+        src: bin/wasmer
+      - name: wapm
+        src: bin/wapm
     supported_envs:
       - darwin
       - linux/amd64
   - version_constraint: semver(">= 0.10.2")
     files:
-      - name: wapm
-        src: bin/wapm
       - name: wasmer
         src: bin/wasmer
-  - version_constraint: semver(">= 0.10.0")
-    files:
       - name: wapm
         src: bin/wapm
-      - name: wasmer
-        src: bin/wasmer
     supported_envs:
       - darwin
-      - amd64
-  - version_constraint: semver(">= 0.3.0")
+      - linux
+  - version_constraint: semver(">= 0.4.0")
     files:
       - name: wasmer
         src: bin/wasmer
-    supported_envs:
-      - linux/amd64
-      - darwin
-  - version_constraint: semver("< 0.3.0")
+      - name: wapm
+        src: bin/wapm
     supported_envs:
       - darwin
       - linux/amd64
   - version_constraint: "true"
+    files:
+      - name: wasmer
+        src: bin/wasmer
+    supported_envs:
+      - darwin
+      - linux/amd64
