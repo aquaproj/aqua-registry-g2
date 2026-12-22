@@ -8,9 +8,9 @@ version_filter: not (Version matches "-(alpha|beta|rc)")
 cosign:
   opts:
     - --signature
-    - https://dl.k8s.io/{{.Version}}/bin/linux/amd64/kube-log-runner.sig
+    - https://dl.k8s.io/{{.Version}}/bin/{{.OS}}/{{.Arch}}/kube-log-runner.sig
     - --certificate
-    - https://dl.k8s.io/{{.Version}}/bin/linux/amd64/kube-log-runner.cert
+    - https://dl.k8s.io/{{.Version}}/bin/{{.OS}}/{{.Arch}}/kube-log-runner.cert
     - --certificate-identity
     - krel-staging@k8s-releng-prod.iam.gserviceaccount.com
     - --certificate-oidc-issuer
