@@ -61,6 +61,28 @@
     },
     {
       "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "oxc-project",
+      "repo_name": "oxc",
+      "repo_id": 599431918,
+      "asset": "oxlint-linux-x64-musl.tar.gz",
+      "format": "tar.gz",
+      "checksum": "b08c0bd792efb4f9ee0462d380c6d08cc8215f22a1f158cefa8a59b3f57e60f8",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "oxlint",
+          "src": "oxlint-linux-x64-musl"
+        }
+      ]
+    },
+    {
+      "os": "linux",
       "arch": "arm64",
       "variants": {
         "libc": "glibc"
@@ -78,6 +100,28 @@
         {
           "name": "oxlint",
           "src": "oxlint-linux-arm64-gnu"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "oxc-project",
+      "repo_name": "oxc",
+      "repo_id": 599431918,
+      "asset": "oxlint-linux-arm64-musl.tar.gz",
+      "format": "tar.gz",
+      "checksum": "2a81282f5d344880f41e21a8366734a0e8167673a284ede8546f62037b6e6c9c",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "oxlint",
+          "src": "oxlint-linux-arm64-musl"
         }
       ]
     },
