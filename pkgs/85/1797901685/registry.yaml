@@ -1,0 +1,14 @@
+name: slsa-framework/verifier
+type: github_release
+repo_owner: slsa-framework
+repo_name: verifier
+repo_id: 1350050321
+description: SLSA Verifier
+files:
+  - name: slsa-verifier
+version_overrides:
+  - version_constraint: "true"
+    supported_envs:
+      - linux
+      - darwin/arm64
+      - windows/amd64
