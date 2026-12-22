@@ -14,6 +14,10 @@
       "checksum_algorithm": "sha256",
       "files": [
         {
+          "name": "wasmer",
+          "src": "bin/wasmer"
+        },
+        {
           "name": "wapm",
           "src": "bin/wapm"
         },
@@ -39,6 +43,10 @@
       "checksum": "32b953c4d141b9e9ec11afb64f9efb179aceeab8b399da5a55c78b5ff7604a98",
       "checksum_algorithm": "sha256",
       "files": [
+        {
+          "name": "wasmer",
+          "src": "bin/wasmer"
+        },
         {
           "name": "wapm",
           "src": "bin/wapm"
@@ -67,12 +75,46 @@
       "checksum_algorithm": "sha256",
       "files": [
         {
+          "name": "wasmer",
+          "src": "bin/wasmer"
+        },
+        {
           "name": "wapm",
           "src": "bin/wapm"
         },
         {
           "name": "wasmer-headless",
           "src": "bin/wasmer-headless"
+        },
+        {
+          "name": "wax",
+          "src": "bin/wax"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "wasmerio",
+      "repo_name": "wasmer",
+      "repo_id": 152572186,
+      "asset": "wasmer-linux-musl-amd64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "618af8b8278a404e77a64df7442a5437031572308362b9b9355a0524b099bba3",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "wasmer",
+          "src": "bin/wasmer"
+        },
+        {
+          "name": "wapm",
+          "src": "bin/wapm"
         },
         {
           "name": "wax",
@@ -112,16 +154,16 @@
       "checksum_algorithm": "sha256",
       "files": [
         {
+          "name": "wasmer",
+          "src": "bin/wasmer.exe"
+        },
+        {
           "name": "wapm",
           "src": "bin/wapm.exe"
         },
         {
           "name": "wasmer-headless",
           "src": "bin/wasmer-headless.exe"
-        },
-        {
-          "name": "wasmer",
-          "src": "bin/wasmer.exe"
         }
       ]
     },
@@ -139,16 +181,16 @@
       "checksum_algorithm": "sha256",
       "files": [
         {
+          "name": "wasmer",
+          "src": "bin/wasmer.exe"
+        },
+        {
           "name": "wapm",
           "src": "bin/wapm.exe"
         },
         {
           "name": "wasmer-headless",
           "src": "bin/wasmer-headless.exe"
-        },
-        {
-          "name": "wasmer",
-          "src": "bin/wasmer.exe"
         }
       ]
     }

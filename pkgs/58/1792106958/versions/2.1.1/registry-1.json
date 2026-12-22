@@ -18,8 +18,16 @@
           "src": "bin/wasmer"
         },
         {
+          "name": "wapm",
+          "src": "bin/wapm"
+        },
+        {
           "name": "wasmer-headless",
           "src": "bin/wasmer-headless"
+        },
+        {
+          "name": "wax",
+          "src": "bin/wax"
         }
       ]
     },
@@ -40,8 +48,16 @@
           "src": "bin/wasmer"
         },
         {
+          "name": "wapm",
+          "src": "bin/wapm"
+        },
+        {
           "name": "wasmer-headless",
           "src": "bin/wasmer-headless"
+        },
+        {
+          "name": "wax",
+          "src": "bin/wax"
         }
       ]
     },
@@ -63,8 +79,46 @@
           "src": "bin/wasmer"
         },
         {
+          "name": "wapm",
+          "src": "bin/wapm"
+        },
+        {
           "name": "wasmer-headless",
           "src": "bin/wasmer-headless"
+        },
+        {
+          "name": "wax",
+          "src": "bin/wax"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "wasmerio",
+      "repo_name": "wasmer",
+      "repo_id": 152572186,
+      "asset": "wasmer-linux-musl-amd64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "239fb6bf9d6989bbea8e1a758ed6bed2deaa9cc01954f7a472f32868c7eee70c",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "wasmer",
+          "src": "bin/wasmer"
+        },
+        {
+          "name": "wapm",
+          "src": "bin/wapm"
+        },
+        {
+          "name": "wax",
+          "src": "bin/wax"
         }
       ]
     },
@@ -83,6 +137,10 @@
         {
           "name": "wasmer",
           "src": "bin/wasmer.exe"
+        },
+        {
+          "name": "wapm",
+          "src": "bin/wapm.exe"
         },
         {
           "name": "wasmer-headless",
@@ -106,6 +164,10 @@
         {
           "name": "wasmer",
           "src": "bin/wasmer.exe"
+        },
+        {
+          "name": "wapm",
+          "src": "bin/wapm.exe"
         },
         {
           "name": "wasmer-headless",

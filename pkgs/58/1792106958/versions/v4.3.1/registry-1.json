@@ -70,6 +70,28 @@
     },
     {
       "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "wasmerio",
+      "repo_name": "wasmer",
+      "repo_id": 152572186,
+      "asset": "wasmer-linux-musl-amd64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "08f05fc8a476a4d5346fdcb28f288e7746610fa412e5980ebcb2c063d0e8fbea",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "wasmer",
+          "src": "bin/wasmer"
+        }
+      ]
+    },
+    {
+      "os": "linux",
       "arch": "arm64",
       "linked_libc": "glibc",
       "type": "github_release",
