@@ -4,6 +4,9 @@ repo_owner: PowerShell
 repo_name: PowerShell
 repo_id: 49609581
 description: PowerShell for every system
+# Before v6.0.0-beta.9 there is no archive holding pwsh: macOS has a .pkg only, Linux has
+# deb and rpm only, and the Windows zips hold powershell.exe.
+version_filter: not (Version matches "^v0[.]" or Version matches "^v6[.]0[.]0-(alpha[.]|beta[.][1-8]$)")
 files:
   - name: pwsh
 version_overrides:
