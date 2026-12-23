@@ -11,9 +11,26 @@ version_overrides:
     slsa_provenance:
       type: github_release
       asset: provenance.intoto.jsonl
+  - version_constraint: semver("> 0.30.2")
+    files:
+      - name: flux
+  # checksums.txt of v0.29.0 to v0.30.2 is signed with a certificate that carries no SCT, which
+  # today's cosign requires. The signer is still checked; this leaves out the SCT alone.
+  - version_constraint: semver("> 0.28.5")
+    files:
+      - name: flux
+    checksum:
+      cosign:
+        opts:
+          - --insecure-ignore-sct
+  # checksums.txt of v0.25.3 to v0.28.5 is signed with a certificate from the Sigstore of early
+  # 2022, which today's trusted root doesn't vouch for: leaf certificate verification failed.
   - version_constraint: semver("> 0.25.2")
     files:
       - name: flux
+    checksum:
+      cosign:
+        enabled: false
   - version_constraint: semver("<= 0.25.2")
     files:
       - name: flux
