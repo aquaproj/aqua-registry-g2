@@ -7,6 +7,13 @@ description: Fast disk usage analyzer with console interface written in Go
 files:
   - name: gdu
     src: gdu_{{.OS}}_{{.Arch}}
+version_overrides:
+  - version_constraint: semver(">= 3.0.0")
+  # The names were joined with hyphens before v3.0.0.
+  - version_constraint: semver("< 3.0.0")
+    files:
+      - name: gdu
+        src: gdu-{{.OS}}-{{.Arch}}
 # A _static build and an -x build tie with the ordinary one, which the files name.
 all_assets_filter: not ((Asset contains "_static") or (Asset contains "-x.tgz"))
 # v4.9.1 published every build again with its extension doubled (.tgz.tgz, .exe.zip.zip),
@@ -14,3 +21,6 @@ all_assets_filter: not ((Asset contains "_static") or (Asset contains "-x.tgz"))
 asset_filters:
   - version_constraint: Version == "v4.9.1"
     all_assets_filter: not ((Asset contains "_static") or (Asset contains "-x.tgz") or (Asset endsWith ".tgz.tgz") or (Asset endsWith ".zip.zip"))
+  # Up to v2.1.0 the only ARM build is gdu-linux-arm.tgz, which is 32-bit and was offered for linux/arm64.
+  - version_constraint: semver("< 2.2.0")
+    all_assets_filter: Asset != "gdu-linux-arm.tgz"
