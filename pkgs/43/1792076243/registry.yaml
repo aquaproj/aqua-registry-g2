@@ -83,7 +83,8 @@ version_overrides:
 # cosign-linux-pivkey-pkcs11key-<arch> is the build with PIV and PKCS#11 support, published
 # beside the plain one for each Linux architecture.
 # v1.3.1 also carries cosign-linux-pkcs11key-amd64, and cosigned is the admission controller.
-all_assets_filter: Asset matches "^cosign" and not (Asset contains "pivkey") and not (Asset contains "pkcs11key") and not (Asset startsWith "cosigned")
+# v1.7.1 also carries cosign.lua, a GoFish manifest, which was taken for the Linux build.
+all_assets_filter: Asset matches "^cosign" and not (Asset contains "pivkey") and not (Asset contains "pkcs11key") and not (Asset startsWith "cosigned") and not (Asset endsWith ".lua")
 asset_rules:
   - envs:
       - linux/amd64
