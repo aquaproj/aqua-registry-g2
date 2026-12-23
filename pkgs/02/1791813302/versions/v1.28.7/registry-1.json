@@ -1,0 +1,114 @@
+{
+  "assets": [
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "cri-o",
+      "repo_name": "cri-o",
+      "repo_id": 67828134,
+      "asset": "cri-o.amd64.v1.28.7.tar.gz",
+      "url": "https://storage.googleapis.com/cri-o/artifacts/cri-o.amd64.v1.28.7.tar.gz",
+      "checksum": "736c923ee1745412ec80c0a8c7508bc5eb93dad57d767f6e20566ee523f93c04",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "crictl",
+          "src": "cri-o/bin/crictl"
+        },
+        {
+          "name": "crio",
+          "src": "cri-o/bin/crio"
+        },
+        {
+          "name": "crio-conmon",
+          "src": "cri-o/bin/crio-conmon"
+        },
+        {
+          "name": "crio-conmonrs",
+          "src": "cri-o/bin/crio-conmonrs"
+        },
+        {
+          "name": "crio-crun",
+          "src": "cri-o/bin/crio-crun"
+        },
+        {
+          "name": "crio-runc",
+          "src": "cri-o/bin/crio-runc"
+        },
+        {
+          "name": "pinns",
+          "src": "cri-o/bin/pinns"
+        }
+      ],
+      "cosign": {
+        "signature": {
+          "type": "http",
+          "url": "https://storage.googleapis.com/cri-o/artifacts/cri-o.amd64.v1.28.7.tar.gz.sig"
+        },
+        "certificate": {
+          "type": "http",
+          "url": "https://storage.googleapis.com/cri-o/artifacts/cri-o.amd64.v1.28.7.tar.gz.cert"
+        },
+        "certificate_identity": "https://github.com/cri-o/packaging/.github/workflows/obs.yml@refs/heads/main",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com"
+      }
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "cri-o",
+      "repo_name": "cri-o",
+      "repo_id": 67828134,
+      "asset": "cri-o.arm64.v1.28.7.tar.gz",
+      "url": "https://storage.googleapis.com/cri-o/artifacts/cri-o.arm64.v1.28.7.tar.gz",
+      "checksum": "a242643c5de6f32f8dff3790eb98d07789556c3cd177d9a2be60d4362478f4f3",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "crictl",
+          "src": "cri-o/bin/crictl"
+        },
+        {
+          "name": "crio",
+          "src": "cri-o/bin/crio"
+        },
+        {
+          "name": "crio-conmon",
+          "src": "cri-o/bin/crio-conmon"
+        },
+        {
+          "name": "crio-conmonrs",
+          "src": "cri-o/bin/crio-conmonrs"
+        },
+        {
+          "name": "crio-crun",
+          "src": "cri-o/bin/crio-crun"
+        },
+        {
+          "name": "crio-runc",
+          "src": "cri-o/bin/crio-runc"
+        },
+        {
+          "name": "pinns",
+          "src": "cri-o/bin/pinns"
+        }
+      ],
+      "cosign": {
+        "signature": {
+          "type": "http",
+          "url": "https://storage.googleapis.com/cri-o/artifacts/cri-o.arm64.v1.28.7.tar.gz.sig"
+        },
+        "certificate": {
+          "type": "http",
+          "url": "https://storage.googleapis.com/cri-o/artifacts/cri-o.arm64.v1.28.7.tar.gz.cert"
+        },
+        "certificate_identity": "https://github.com/cri-o/packaging/.github/workflows/obs.yml@refs/heads/main",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com"
+      }
+    }
+  ]
+}
