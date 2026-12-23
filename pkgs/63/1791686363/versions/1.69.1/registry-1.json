@@ -1,18 +1,5 @@
 {
   "published_at": "2026-12-23T16:37:09Z",
-  "pending": {
-    "until": "2026-12-26T18:41:41Z",
-    "environments": [
-      {
-        "os": "darwin",
-        "arch": "arm64",
-        "from": "1.69.0",
-        "commands": [
-          "mago"
-        ]
-      }
-    ]
-  },
   "assets": [
     {
       "os": "darwin",
@@ -29,6 +16,31 @@
         {
           "name": "mago",
           "src": "mago-1.69.1-x86_64-apple-darwin/mago"
+        }
+      ],
+      "github_artifact_attestations": {
+        "signer_workflow": "carthage-software/mago/.github/workflows/cd.yml",
+        "source_ref": "refs/tags/1.69.1",
+        "source_digest": "282b3110f819ce2a1db657a2c3a9975fe6dc658d",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    },
+    {
+      "os": "darwin",
+      "arch": "arm64",
+      "type": "github_release",
+      "repo_owner": "carthage-software",
+      "repo_name": "mago",
+      "repo_id": 878733839,
+      "asset": "mago-1.69.1-aarch64-apple-darwin.tar.gz",
+      "format": "tar.gz",
+      "checksum": "095808d676264ab9a4709d3d4720fda831ef6a8f50360d3628523c671f808c18",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "mago",
+          "src": "mago-1.69.1-aarch64-apple-darwin/mago"
         }
       ],
       "github_artifact_attestations": {
