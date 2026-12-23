@@ -8,6 +8,13 @@ github_artifact_attestations:
   signer_workflow: goreleaser/goreleaser/.github/workflows/release.yml
 version_overrides:
   - version_constraint: semver("< 0.182.0")
+  # checksums.txt of v1.0.0 and v1.1.0 is signed with the project's key without being recorded in
+  # the transparency log. The key is still checked; this leaves out the log alone.
+  - version_constraint: Version in ["v1.0.0", "v1.1.0"]
+    checksum:
+      cosign:
+        opts:
+          - --insecure-ignore-tlog
   - version_constraint: semver("<= 1.2.1")
   # checksums.txt of v1.2.2 to v1.7.0 is signed with a certificate from the Sigstore of early
   # 2022, which today's trusted root doesn't vouch for: leaf certificate verification failed.
