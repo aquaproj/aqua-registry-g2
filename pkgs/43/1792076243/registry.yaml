@@ -18,6 +18,42 @@ version_overrides:
   - version_constraint: Version == "v0.1.0"
     supported_envs:
       - linux/amd64
+  # v1.5.0 to v1.7.2 are signed keyless with certificates issued before 2022-04-13, from which
+  # date today's trusted root accepts the CA that issued them: leaf certificate verification
+  # failed. Each build is signed with the project's own key as well, as <asset>.sig, so that is
+  # what is checked. The key is read from the repository, since v1.7.1 doesn't publish it.
+  # v1.7.1 has no signature for its Windows build, which is left with its checksum alone.
+  - version_constraint: semver(">= 1.5.0") and semver("< 1.8.0")
+    cosign:
+      opts:
+        - --key
+        - https://raw.githubusercontent.com/sigstore/cosign/refs/tags/{{.Version}}/release/release-cosign.pub
+      signature:
+        type: github_release
+        asset: '{{.Asset}}.sig'
+    checksum:
+      cosign:
+        enabled: false
+  # v1.8.0 is signed keyless with certificates that carry no SCT, which today's cosign
+  # requires. The signer is still checked; this leaves out the SCT alone.
+  - version_constraint: Version == "v1.8.0"
+    cosign:
+      opts:
+        - --certificate-identity
+        - keyless@projectsigstore.iam.gserviceaccount.com
+        - --certificate-oidc-issuer
+        - https://accounts.google.com
+        - --insecure-ignore-sct
+      signature:
+        type: github_release
+        asset: '{{.Asset}}-keyless.sig'
+      certificate:
+        type: github_release
+        asset: '{{.Asset}}-keyless.pem'
+    checksum:
+      cosign:
+        opts:
+          - --insecure-ignore-sct
   # Before v3.0.0 there is no .sigstore.json: each build is signed keyless as
   # <asset>-keyless.sig with its certificate <asset>-keyless.pem.
   - version_constraint: semver(">= 1.6.0") and semver("< 3.0.0")
