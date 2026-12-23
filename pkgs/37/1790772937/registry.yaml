@@ -101,7 +101,7 @@ version_overrides:
             src: bin/{{.FileName}}
           - name: buildkitd
             src: bin/{{.FileName}}
-  - version_constraint: semver("> 0.8.3")
+  - version_constraint: semver(">= 0.13.0")
     overrides:
       - goos: linux
         goarch: amd64
@@ -167,7 +167,7 @@ version_overrides:
             src: bin/{{.FileName}}
           - name: buildkitd
             src: bin/{{.FileName}}
-  - version_constraint: semver("<= 0.8.3")
+  - version_constraint: semver(">= 0.8.2")
     overrides:
       - goos: linux
         goarch: amd64
@@ -206,6 +206,56 @@ version_overrides:
           - name: buildkit-qemu-s390x
             src: bin/{{.FileName}}
           - name: buildkit-qemu-x86_64
+            src: bin/{{.FileName}}
+          - name: buildkit-runc
+            src: bin/{{.FileName}}
+          - name: buildkitd
+            src: bin/{{.FileName}}
+  - version_constraint: semver(">= 0.8.0")
+    overrides:
+      - goos: linux
+        goarch: amd64
+        files:
+          - name: buildctl
+            src: bin/{{.FileName}}
+          - name: buildkit-qemu-aarch64
+            src: bin/{{.FileName}}
+          - name: buildkit-qemu-arm
+            src: bin/{{.FileName}}
+          - name: buildkit-qemu-ppc64le
+            src: bin/{{.FileName}}
+          - name: buildkit-qemu-riscv64
+            src: bin/{{.FileName}}
+          - name: buildkit-qemu-s390x
+            src: bin/{{.FileName}}
+          - name: buildkit-runc
+            src: bin/{{.FileName}}
+          - name: buildkitd
+            src: bin/{{.FileName}}
+      - goos: linux
+        goarch: arm64
+        files:
+          - name: buildctl
+            src: bin/{{.FileName}}
+          - name: buildkit-qemu-arm
+            src: bin/{{.FileName}}
+          - name: buildkit-qemu-ppc64le
+            src: bin/{{.FileName}}
+          - name: buildkit-qemu-riscv64
+            src: bin/{{.FileName}}
+          - name: buildkit-qemu-s390x
+            src: bin/{{.FileName}}
+          - name: buildkit-qemu-x86_64
+            src: bin/{{.FileName}}
+          - name: buildkit-runc
+            src: bin/{{.FileName}}
+          - name: buildkitd
+            src: bin/{{.FileName}}
+  - version_constraint: semver("< 0.8.0")
+    overrides:
+      - goos: linux
+        files:
+          - name: buildctl
             src: bin/{{.FileName}}
           - name: buildkit-runc
             src: bin/{{.FileName}}
