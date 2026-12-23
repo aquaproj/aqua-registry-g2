@@ -31,3 +31,5 @@ version_overrides:
       - darwin/arm64
       - windows/amd64
   - version_constraint: "true"
+# lez_aarch64-apple-ios.tar.gz is for iOS, and its name reads as macOS otherwise.
+all_assets_filter: not (Asset contains "-apple-ios")
