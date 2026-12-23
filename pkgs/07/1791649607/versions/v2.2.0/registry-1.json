@@ -15,7 +15,7 @@
       "files": [
         {
           "name": "gdu",
-          "src": "gdu_darwin_amd64"
+          "src": "gdu-darwin-amd64"
         }
       ]
     },
@@ -34,13 +34,14 @@
       "files": [
         {
           "name": "gdu",
-          "src": "gdu_darwin_amd64"
+          "src": "gdu-darwin-amd64"
         }
       ]
     },
     {
       "os": "linux",
       "arch": "amd64",
+      "linked_libc": "static",
       "type": "github_release",
       "repo_owner": "dundee",
       "repo_name": "gdu",
@@ -52,13 +53,14 @@
       "files": [
         {
           "name": "gdu",
-          "src": "gdu_linux_amd64"
+          "src": "gdu-linux-amd64"
         }
       ]
     },
     {
       "os": "linux",
       "arch": "arm64",
+      "linked_libc": "static",
       "type": "github_release",
       "repo_owner": "dundee",
       "repo_name": "gdu",
@@ -70,7 +72,7 @@
       "files": [
         {
           "name": "gdu",
-          "src": "gdu_linux_arm64"
+          "src": "gdu-linux-arm64"
         }
       ]
     },
@@ -88,7 +90,7 @@
       "files": [
         {
           "name": "gdu",
-          "src": "gdu_windows_amd64.exe"
+          "src": "gdu-windows-amd64.exe"
         }
       ]
     },
@@ -107,7 +109,7 @@
       "files": [
         {
           "name": "gdu",
-          "src": "gdu_windows_amd64.exe"
+          "src": "gdu-windows-amd64.exe"
         }
       ]
     }
