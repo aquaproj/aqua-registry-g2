@@ -9,8 +9,12 @@ version_overrides:
     supported_envs:
       - darwin
       - amd64
+      # Windows on Arm runs the amd64 build under emulation.
+      - windows
+# The Linux builds name no OS: actuated-cli is amd64, and actuated-cli-arm64 exists since v0.1.9.
+# The Windows build is actuated-cli.exe, which its name places.
 asset_rules:
   - envs:
       - linux/amd64
-      - windows/amd64
-    filter: Asset matches "^actuated-cli([.].+)?$"
+      - linux/arm64
+    filter: Asset matches "^actuated-cli(-arm64)?$"
