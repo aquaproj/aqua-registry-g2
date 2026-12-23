@@ -39,8 +39,25 @@
     },
     {
       "os": "windows",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "self-actuated",
+      "repo_name": "actuated-cli",
+      "repo_id": 611362295,
+      "asset": "actuated-cli.exe",
+      "format": "raw",
+      "checksum": "4ea0c3a656456f8b4b6932180a21fbdec922130a73ecd896ad677dffefda149e",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "actuated-cli",
+          "src": "actuated-cli.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
       "arch": "arm64",
-      "windows_arm_emulation": true,
       "type": "github_release",
       "repo_owner": "self-actuated",
       "repo_name": "actuated-cli",
@@ -76,20 +93,21 @@
       ]
     },
     {
-      "os": "windows",
-      "arch": "amd64",
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "static",
       "type": "github_release",
       "repo_owner": "self-actuated",
       "repo_name": "actuated-cli",
       "repo_id": 611362295,
-      "asset": "actuated-cli",
+      "asset": "actuated-cli-arm64",
       "format": "raw",
-      "checksum": "83e5eb768b03cfd15ab7b1252ab980b8fb387777a45de361d40a1184bcafee82",
+      "checksum": "49e73780799b70b788c38b4b391c0be32b3c1a6263f1db930fd4865a5c65bdc9",
       "checksum_algorithm": "sha256",
       "files": [
         {
           "name": "actuated-cli",
-          "src": "actuated-cli"
+          "src": "actuated-cli-arm64"
         }
       ]
     }
