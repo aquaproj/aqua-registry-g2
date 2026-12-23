@@ -9,6 +9,19 @@ github_artifact_attestations:
 version_overrides:
   - version_constraint: semver("< 0.182.0")
   - version_constraint: semver("<= 1.2.1")
+  # checksums.txt of v1.2.2 to v1.7.0 is signed with a certificate from the Sigstore of early
+  # 2022, which today's trusted root doesn't vouch for: leaf certificate verification failed.
+  - version_constraint: semver("<= 1.7.0")
+    checksum:
+      cosign:
+        enabled: false
+  # checksums.txt of v1.8.0 to v1.9.2 is signed with a certificate that carries no SCT, which
+  # today's cosign requires. The signer is still checked; this leaves out the SCT alone.
+  - version_constraint: semver("< 1.10.0")
+    checksum:
+      cosign:
+        opts:
+          - --insecure-ignore-sct
   - version_constraint: semver("< 2.7.0")
   - version_constraint: semver("<= 2.12.7")
     github_artifact_attestations:
