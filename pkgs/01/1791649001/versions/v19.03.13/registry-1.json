@@ -25,6 +25,28 @@
           "src": "docker-rootless-extras/vpnkit"
         }
       ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-rootless-extras-19.03.13.tgz",
+      "url": "https://download.docker.com/linux/static/stable/aarch64/docker-rootless-extras-19.03.13.tgz",
+      "checksum": "267b8ca6cfd76719d8706cdf95d549638bd2c2ff648357a87d6774dd47e98b8e",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "rootlesskit",
+          "src": "docker-rootless-extras/rootlesskit"
+        },
+        {
+          "name": "rootlesskit-docker-proxy",
+          "src": "docker-rootless-extras/rootlesskit-docker-proxy"
+        }
+      ]
     }
   ]
 }
