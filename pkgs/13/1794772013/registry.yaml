@@ -30,6 +30,14 @@ version_overrides:
     supported_envs:
       - linux/amd64
       - darwin
+  # v0.0.5 alone holds its binary in a directory.
+  - version_constraint: Version == "v0.0.5"
+    files:
+      - name: itamae
+        src: itamae-build/itamae-{{.Arch}}-{{.OS}}
+    supported_envs:
+      - linux/amd64
+      - darwin
   - version_constraint: semver("> 0.0.4")
     files:
       - name: itamae
