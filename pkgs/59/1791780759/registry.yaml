@@ -31,5 +31,6 @@ version_overrides:
     github_artifact_attestations:
       signer_workflow: cargo-bins/cargo-binstall/.github/workflows/release-cli.yml
 # A .full build with every feature tied with the ordinary one, and from v1.31.0 a -glibc2.36
-# build ties with the ordinary gnu one, which needs an older glibc.
-all_assets_filter: not (Asset contains ".full.") and not (Asset contains "-glibc2.")
+# build ties with the ordinary gnu one, which needs an older glibc. v1.2.0 to v1.15.1 have an
+# x86_64h build for macOS, which needs Haswell or later and ties with the ordinary x86_64 one.
+all_assets_filter: not (Asset contains ".full.") and not (Asset contains "-glibc2.") and not (Asset contains "-x86_64h-")
