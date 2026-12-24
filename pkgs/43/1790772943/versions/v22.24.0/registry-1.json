@@ -96,6 +96,41 @@
     },
     {
       "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "musl",
+      "type": "http",
+      "repo_owner": "nodejs",
+      "repo_name": "node",
+      "repo_id": 27193779,
+      "asset": "node-v22.24.0-linux-x64-musl.tar.gz",
+      "url": "https://unofficial-builds.nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-x64-musl.tar.gz",
+      "format": "tar.gz",
+      "checksum": "4dc8f91eccdc680afdffcd17c3bd4e4cbc87c3790e2d92973f4dbbe0de06c069",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "corepack",
+          "src": "node-v22.24.0-linux-x64-musl/bin/corepack"
+        },
+        {
+          "name": "node",
+          "src": "node-v22.24.0-linux-x64-musl/bin/node"
+        },
+        {
+          "name": "npm",
+          "src": "node-v22.24.0-linux-x64-musl/bin/npm"
+        },
+        {
+          "name": "npx",
+          "src": "node-v22.24.0-linux-x64-musl/bin/npx"
+        }
+      ]
+    },
+    {
+      "os": "linux",
       "arch": "arm64",
       "linked_libc": "glibc",
       "type": "http",
@@ -123,6 +158,41 @@
         {
           "name": "npx",
           "src": "node-v22.24.0-linux-arm64/bin/npx"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "musl",
+      "type": "http",
+      "repo_owner": "nodejs",
+      "repo_name": "node",
+      "repo_id": 27193779,
+      "asset": "node-v22.24.0-linux-arm64-musl.tar.gz",
+      "url": "https://unofficial-builds.nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-arm64-musl.tar.gz",
+      "format": "tar.gz",
+      "checksum": "60bb95ef0d6f6af7335841377060ff4a2f100450620fc06dd61b2578de506903",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "corepack",
+          "src": "node-v22.24.0-linux-arm64-musl/bin/corepack"
+        },
+        {
+          "name": "node",
+          "src": "node-v22.24.0-linux-arm64-musl/bin/node"
+        },
+        {
+          "name": "npm",
+          "src": "node-v22.24.0-linux-arm64-musl/bin/npm"
+        },
+        {
+          "name": "npx",
+          "src": "node-v22.24.0-linux-arm64-musl/bin/npx"
         }
       ]
     },
