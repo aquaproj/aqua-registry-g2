@@ -1,18 +1,5 @@
 {
   "published_at": "2026-12-22T16:05:52Z",
-  "pending": {
-    "until": "2026-12-25T17:07:43Z",
-    "environments": [
-      {
-        "os": "windows",
-        "arch": "arm64",
-        "from": "v0.10.0",
-        "commands": [
-          "scooter"
-        ]
-      }
-    ]
-  },
   "assets": [
     {
       "os": "darwin",
@@ -97,6 +84,25 @@
     {
       "os": "windows",
       "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "thomasschafer",
+      "repo_name": "scooter",
+      "repo_id": 832342301,
+      "asset": "scooter-v0.11.0-x86_64-pc-windows-msvc.zip",
+      "format": "zip",
+      "checksum": "5a7b72c334cf25eed820dc74a03908a63b66b2622d17d7b8557125b17fa463db",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "scooter",
+          "src": "scooter.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
       "type": "github_release",
       "repo_owner": "thomasschafer",
       "repo_name": "scooter",
