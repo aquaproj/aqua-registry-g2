@@ -6,3 +6,10 @@ repo_id: 708766421
 description: The KCL Command Line Interface (CLI)
 files:
   - name: kcl
+version_overrides:
+  # v0.6.0-alpha.1 alone names its binary cli.
+  - version_constraint: Version == "v0.6.0-alpha.1"
+    files:
+      - name: kcl
+        src: cli
+  - version_constraint: "true"
