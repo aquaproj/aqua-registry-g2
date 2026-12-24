@@ -1,0 +1,103 @@
+{
+  "published_at": "2026-12-24T04:05:55Z",
+  "assets": [
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "glibc"
+      },
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "takumin",
+      "repo_name": "passt-bin",
+      "repo_id": 1413210378,
+      "asset": "passt-x86_64-linux-gnu.tar.gz",
+      "format": "tar.gz",
+      "checksum": "a90ba4a4f31535bf8d9a93ce3b98b91bc6167c72b8d5170c050191741d574b8b",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "passt",
+          "src": "bin/passt"
+        },
+        {
+          "name": "pasta",
+          "src": "bin/pasta"
+        },
+        {
+          "name": "passt-repair",
+          "src": "bin/passt-repair"
+        },
+        {
+          "name": "pesto",
+          "src": "bin/pesto"
+        }
+      ],
+      "cosign": {
+        "bundle": {
+          "type": "github_release",
+          "asset": "passt-x86_64-linux-gnu.tar.gz.sigstore.json"
+        },
+        "certificate_identity": "https://github.com/takumin/passt-bin/.github/workflows/wc-sign.yml@refs/heads/main",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com"
+      },
+      "github_artifact_attestations": {
+        "signer_workflow": "takumin/passt-bin/.github/workflows/wc-sign.yml",
+        "source_ref": "refs/heads/main",
+        "source_digest": "753f6c2989cea86268249e6713774fbb1bc428b8",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "variants": {
+        "libc": "glibc"
+      },
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "takumin",
+      "repo_name": "passt-bin",
+      "repo_id": 1413210378,
+      "asset": "passt-aarch64-linux-gnu.tar.gz",
+      "format": "tar.gz",
+      "checksum": "46401063f20d7eba74f89c68446c8632873f53ff0b832f77a2c198bfd6608df6",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "passt",
+          "src": "bin/passt"
+        },
+        {
+          "name": "pasta",
+          "src": "bin/pasta"
+        },
+        {
+          "name": "passt-repair",
+          "src": "bin/passt-repair"
+        },
+        {
+          "name": "pesto",
+          "src": "bin/pesto"
+        }
+      ],
+      "cosign": {
+        "bundle": {
+          "type": "github_release",
+          "asset": "passt-aarch64-linux-gnu.tar.gz.sigstore.json"
+        },
+        "certificate_identity": "https://github.com/takumin/passt-bin/.github/workflows/wc-sign.yml@refs/heads/main",
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com"
+      },
+      "github_artifact_attestations": {
+        "signer_workflow": "takumin/passt-bin/.github/workflows/wc-sign.yml",
+        "source_ref": "refs/heads/main",
+        "source_digest": "753f6c2989cea86268249e6713774fbb1bc428b8",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    }
+  ]
+}
