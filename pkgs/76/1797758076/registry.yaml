@@ -7,8 +7,19 @@ description: Deterministic nervous system for AI coding agents replacing probabi
   guesswork with hard sub-millisecond code rules, signed Strata causal logs, and offline
   Ed25519 DSSE PR proofs
 version_overrides:
+  - version_constraint: semver(">= 7.1.0")
+    files:
+      - name: vestige
+      - name: vestige-mcp
+      - name: vestige-hook
+      - name: vestige-restore
+      - name: vestige-upgrade
+    supported_envs:
+      - darwin
+      - linux
+      - windows
   # vestige-hook first ships in v7.1.0.
-  - version_constraint: semver("< 7.1.0")
+  - version_constraint: semver(">= 4.0.0")
     files:
       - name: vestige
       - name: vestige-mcp
@@ -18,13 +29,21 @@ version_overrides:
       - darwin
       - linux
       - windows
+  # vestige-upgrade first ships in v4.0.0.
+  - version_constraint: semver(">= 1.1.1")
+    files:
+      - name: vestige
+      - name: vestige-mcp
+      - name: vestige-restore
+    supported_envs:
+      - darwin
+      - linux
+      - windows
+  # vestige-restore first ships in v1.1.1.
   - version_constraint: "true"
     files:
       - name: vestige
       - name: vestige-mcp
-      - name: vestige-hook
-      - name: vestige-restore
-      - name: vestige-upgrade
     supported_envs:
       - darwin
       - linux
