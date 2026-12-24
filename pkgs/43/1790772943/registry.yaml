@@ -84,8 +84,13 @@ version_overrides:
               src: '{{.AssetWithoutExt}}/npx.cmd'
     # From v27 nodejs.org publishes linux-x64-musl itself, and unofficial-builds doesn't
     # carry the release. win-arm64 is a native build. semver() never matches a prerelease
-    # against a constraint without one, so the v27 prereleases are named.
+    # against a constraint without one, so the v27 prereleases are named. The tarball for
+    # Intel Macs is no longer published.
     - version_constraint: semver(">= 27.0.0") or Version startsWith "v27."
+      supported_envs:
+        - darwin/arm64
+        - linux
+        - windows
       url: https://nodejs.org/dist/{{.Version}}/node-{{.Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
       format: tar.gz
       files:
