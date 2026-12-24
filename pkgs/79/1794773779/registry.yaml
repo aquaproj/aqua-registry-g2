@@ -17,6 +17,9 @@ version_overrides:
         slsa_provenance:
           type: github_release
           asset: slsa-verifier-{{.OS}}-{{.Arch}}.intoto.jsonl
+  # v1.0.0 to v1.0.2, v1.1.0, v1.1.1, v1.2.0 and v1.3.0 are left unpublished. Their
+  # provenance is signed with a certificate that carries no SCT, which today's slsa-verifier
+  # requires, and it has no option to leave the SCT alone out.
   - version_constraint: semver("<= 1.3.2")
     overrides:
       - goos: linux
