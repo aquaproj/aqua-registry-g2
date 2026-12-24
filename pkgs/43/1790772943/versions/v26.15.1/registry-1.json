@@ -84,6 +84,37 @@
     },
     {
       "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "musl",
+      "type": "http",
+      "repo_owner": "nodejs",
+      "repo_name": "node",
+      "repo_id": 27193779,
+      "asset": "node-v26.15.1-linux-x64-musl.tar.gz",
+      "url": "https://unofficial-builds.nodejs.org/download/release/v26.15.1/node-v26.15.1-linux-x64-musl.tar.gz",
+      "format": "tar.gz",
+      "checksum": "efee4f064dca7445b102877948808658147747db940a8fa0b786c64c543e37a4",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "node",
+          "src": "node-v26.15.1-linux-x64-musl/bin/node"
+        },
+        {
+          "name": "npm",
+          "src": "node-v26.15.1-linux-x64-musl/bin/npm"
+        },
+        {
+          "name": "npx",
+          "src": "node-v26.15.1-linux-x64-musl/bin/npx"
+        }
+      ]
+    },
+    {
+      "os": "linux",
       "arch": "arm64",
       "linked_libc": "glibc",
       "type": "http",
@@ -107,6 +138,37 @@
         {
           "name": "npx",
           "src": "node-v26.15.1-linux-arm64/bin/npx"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "musl",
+      "type": "http",
+      "repo_owner": "nodejs",
+      "repo_name": "node",
+      "repo_id": 27193779,
+      "asset": "node-v26.15.1-linux-arm64-musl.tar.gz",
+      "url": "https://unofficial-builds.nodejs.org/download/release/v26.15.1/node-v26.15.1-linux-arm64-musl.tar.gz",
+      "format": "tar.gz",
+      "checksum": "27d40f7d5b93efedd7af56fc00ee1e4646ff0a33f6593d627c1c3b1ea6bfd28f",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "node",
+          "src": "node-v26.15.1-linux-arm64-musl/bin/node"
+        },
+        {
+          "name": "npm",
+          "src": "node-v26.15.1-linux-arm64-musl/bin/npm"
+        },
+        {
+          "name": "npx",
+          "src": "node-v26.15.1-linux-arm64-musl/bin/npx"
         }
       ]
     },
