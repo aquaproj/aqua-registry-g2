@@ -60,8 +60,9 @@ called from there:
   ([check-packages.sh](.github/scripts/check-packages.sh)).
 - Each package's definition is validated, and every `registry-*.json` added or changed is
   checked with `ar2 test` on a machine of each environment it describes -- of its OS and
-  architecture, except darwin, whose two architectures share an arm64 Mac, since nothing
-  checked is run.
+  architecture, except darwin, whose entries are checked on Linux, since nothing checked is
+  run and GitHub is short of macOS machines. A pull request with a dmg or a pkg, which only
+  macOS can open, or with a template has its darwin entries checked on a Mac.
 
 Everything checks out only what it reads. `pkgs/` is most of the repository and none of
 what the other checks look at.

@@ -116,18 +116,21 @@ jobs:
       # An environment with no runner to answer for it fails here rather than being
       # passed over quietly.
       #
-      # Except darwin, whose two environments share one macOS machine. ar2 test runs no
-      # binary it checks -- it downloads, hashes, opens and verifies signatures -- so an
-      # amd64 entry tells an arm64 Mac nothing it wouldn't tell an Intel one, and macOS is
-      # the runner every pull request queues for: a darwin job ran for half a minute and
-      # waited five to twenty for a machine. Environments sharing a runner are one job,
-      # which checks each of them in turn.
+      # Except darwin, whose two environments are checked on the Linux machine that checks
+      # linux/amd64. ar2 test runs no binary it checks -- it downloads, hashes, opens and
+      # verifies signatures -- so a Mac establishes nothing about a darwin entry that Linux
+      # wouldn't, and macOS is the runner GitHub is short of. The arm64 ones were first, with
+      # jobs cancelled as "not acquired by Runner of type hosted even after multiple attempts".
+      # The Intel ones used instead went the same way: on 2026-12-23 470 of 3326 runs took ten
+      # minutes or more, where 13 of 3365 had three days before, with darwin jobs waiting for a
+      # machine or getting one that ran no step until timeout-minutes.
       #
-      # An Intel Mac rather than an arm64 one. GitHub is short of macOS arm64 machines:
-      # jobs on macos-15 waited over an hour and were cancelled as "not acquired by Runner
-      # of type hosted even after multiple attempts", with the annotation "Due to capacity
-      # constraints, jobs targeting macOS arm64 runners may experience longer queue times".
-      # Since nothing checked is run, either kind of Mac answers for both environments.
+      # A dmg and a pkg still need a Mac, since hdiutil and pkgutil open them. ar2 test passes
+      # over a format its machine can't open without failing, so a pull request with one goes
+      # to macOS here, or its entry would merge unchecked. So does a template's darwin, which
+      # is installed rather than read from a file that says its format.
+      #
+      # Environments sharing a runner are one job, which checks each of them in turn.
       #
       # A template's environments are what its test_versions expand to, worked out the
       # same way.
@@ -156,15 +159,22 @@ jobs:
             fi
             cat template_envs.txt >> envs.txt
           done
+          # The darwin entries only a Mac can open. In a file for the same reason.
+          : > mac_only.txt
+          if [ -n "${FILES// /}" ]; then
+            echo "$FILES" | xargs jq -r '.assets[] | select(.os == "darwin" and (.format == "dmg" or .format == "pkg")) | input_filename' >> mac_only.txt
+          fi
+          darwin_runner=ubuntu-26.04
+          if [ -s mac_only.txt ] || [ -n "${TEMPLATE_DEFS// /}" ]; then
+            darwin_runner=macos-26-intel
+          fi
           : > matrix.jsonl
           while read -r env; do
-            os=${env%%/*}
-            arch=${env##*/}
             case "$env" in
               linux/amd64) runner=ubuntu-26.04 ;;
               linux/arm64) runner=ubuntu-26.04-arm ;;
-              darwin/amd64) runner=macos-26-intel ;;
-              darwin/arm64) runner=macos-26-intel ;;
+              darwin/amd64) runner=$darwin_runner ;;
+              darwin/arm64) runner=$darwin_runner ;;
               windows/amd64) runner=windows-2025 ;;
               windows/arm64) runner=windows-11-arm ;;
               *)
@@ -172,15 +182,14 @@ jobs:
                 exit 1
                 ;;
             esac
-            jq -n -c --arg env "$env" --arg os "$os" --arg arch "$arch" --arg runner "$runner" \
-              '{env: $env, os: $os, arch: $arch, runner: $runner}' >> matrix.jsonl
+            jq -n -c --arg env "$env" --arg runner "$runner" '{env: $env, runner: $runner}' >> matrix.jsonl
           done < envs.txt
           if [ ! -s matrix.jsonl ]; then
             # Only templates, each with skip_test: none of their versions is installed here.
             echo "No environment to install anything on: every template says why CI installs none of its versions." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          matrix=$(jq -s -c 'unique | group_by(.runner) | map({env: (map(.env) | join(" ")), os: .[0].os, arch: (map(.arch) | join(" ")), runner: .[0].runner})' matrix.jsonl)
+          matrix=$(jq -s -c 'unique | group_by(.runner) | map({env: (map(.env) | join(" ")), runner: .[0].runner})' matrix.jsonl)
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "$matrix"
         env:
@@ -257,10 +266,10 @@ jobs:
           skip_install_aqua: same_version
           packages: ar2
           aqua_opts: -l -a
-      # The entries of this environment, on a machine of this environment, a package at a
-      # time: the package's name is read from its definition, and it is what an
-      # attestation is verified against. A job for more than one architecture -- darwin's --
-      # checks each in turn.
+      # The entries of this job's environments, a package at a time: the package's name is
+      # read from its definition, and it is what an attestation is verified against. A job
+      # for more than one environment -- linux/amd64's, which has darwin's too -- checks each
+      # in turn.
       - run: |
           for dir in $PACKAGES; do
             files=()
@@ -272,21 +281,20 @@ jobs:
             if [ "${#files[@]}" -eq 0 ]; then
               continue
             fi
-            for arch in $ARCHS; do
-              ar2 test --definition "$dir/registry.yaml" --os "$OS" --arch "$arch" "${files[@]}"
+            for env in $ENVS; do
+              ar2 test --definition "$dir/registry.yaml" --os "${env%%/*}" --arch "${env##*/}" "${files[@]}"
             done
           done
           # A package served as a template has no generated file: its test_versions are
           # expanded the way aqua expands them and installed, as a pkg.yaml is in
           # aqua-registry.
           for def in $TEMPLATE_DEFS; do
-            for arch in $ARCHS; do
-              ar2 test --template --os "$OS" --arch "$arch" "$def"
+            for env in $ENVS; do
+              ar2 test --template --os "${env%%/*}" --arch "${env##*/}" "$def"
             done
           done
         env:
-          OS: ${{ matrix.os }}
-          ARCHS: ${{ matrix.arch }}
+          ENVS: ${{ matrix.env }}
           PACKAGES: ${{ needs.plan.outputs.packages }}
           FILES: ${{ needs.plan.outputs.files }}
           TEMPLATE_DEFS: ${{ needs.plan.outputs.template_defs }}

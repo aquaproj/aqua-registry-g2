@@ -25,8 +25,9 @@ CI has already established, for every entry in the pull request:
 - the archive opens, and `files[].src` names something inside it
 - every signature the entry claims has been verified with the tool the entry names
 - an entry for `linux/amd64` was checked on a Linux amd64 machine, and so on for the
-  six environments, except that both darwin entries are checked on one Intel Mac: nothing
-  checked is run, and macOS machines are the scarce ones, the arm64 ones most of all
+  six environments, except that darwin entries are checked on the Linux amd64 machine too:
+  nothing checked is run, and macOS machines are the scarce ones. Only a pull request with a
+  dmg or a pkg, which Linux can't open, or with a template has them checked on a Mac
 
 None of that needs reading again. The generated files are indented, so a diff says which
 field moved, but what CI established about them isn't learned again by reading them.
