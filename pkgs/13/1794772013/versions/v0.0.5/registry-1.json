@@ -15,7 +15,7 @@
       "files": [
         {
           "name": "itamae",
-          "src": "itamae-x86_64-darwin"
+          "src": "itamae-build/itamae-x86_64-darwin"
         }
       ]
     },
@@ -34,13 +34,14 @@
       "files": [
         {
           "name": "itamae",
-          "src": "itamae-x86_64-darwin"
+          "src": "itamae-build/itamae-x86_64-darwin"
         }
       ]
     },
     {
       "os": "linux",
       "arch": "amd64",
+      "linked_libc": "glibc",
       "type": "github_release",
       "repo_owner": "itamae-kitchen",
       "repo_name": "mitamae",
@@ -52,7 +53,7 @@
       "files": [
         {
           "name": "itamae",
-          "src": "itamae-x86_64-linux"
+          "src": "itamae-build/itamae-x86_64-linux"
         }
       ]
     }
