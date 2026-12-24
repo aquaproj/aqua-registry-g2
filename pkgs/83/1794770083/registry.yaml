@@ -11,6 +11,12 @@ version_overrides:
   - version_constraint: semver(">= 1.0.39747-pre")
     files:
       - name: circleci
+  # From v0.1.47860 the v0 line names its binary circleci-v0, to be installed beside v1. The
+  # command stays circleci, as in every other version.
+  - version_constraint: semver(">= 0.1.47860")
+    files:
+      - name: circleci
+        src: circleci-v0
   - version_constraint: semver("> 0.1.17522")
   - version_constraint: semver("<= 0.1.17522")
     supported_envs:
