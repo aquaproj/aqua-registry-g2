@@ -5,6 +5,18 @@ repo_name: yarn
 repo_id: 49970642
 description: The 1.x line is frozen - features and bugfixes now happen on https://github.com/yarnpkg/berry
 version_overrides:
+  - version_constraint: semver(">= 0.15.0")
+    files:
+      - name: yarn
+        src: '{{.AssetWithoutExt}}/bin/yarn'
+  # The launcher bin/yarn came with v0.15.0. package.json names yarn.js as the command before it.
+  - version_constraint: semver(">= 0.14.0")
+    files:
+      - name: yarn
+        src: dist/bin/yarn.js
+  # Yarn was called kpm until v0.13.6, and the archives hold no yarn.
+  - version_constraint: semver("< 0.14.0")
+    no_asset: true
   - version_constraint: "true"
     files:
       - name: yarn
