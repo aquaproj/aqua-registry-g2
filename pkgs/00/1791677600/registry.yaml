@@ -13,9 +13,27 @@ version_overrides:
   - version_constraint: semver("> 1.0.2")
     files:
       - name: dbtpl
+    # The static build, for musl, names its binary dbtpl_static.
+    overrides:
+      - goos: linux
+        variants:
+          - key: libc
+            value: musl
+        files:
+          - name: dbtpl
+            src: dbtpl_static
   - version_constraint: semver("<= 1.0.2")
     files:
       - name: xo
   - version_constraint: "true"
     files:
       - name: dbtpl
+    # The static build, for musl, names its binary dbtpl_static.
+    overrides:
+      - goos: linux
+        variants:
+          - key: libc
+            value: musl
+        files:
+          - name: dbtpl
+            src: dbtpl_static
