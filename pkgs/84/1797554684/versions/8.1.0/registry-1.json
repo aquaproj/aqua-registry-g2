@@ -1,0 +1,82 @@
+{
+  "assets": [
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "glibc",
+      "type": "http",
+      "repo_owner": "valkey-io",
+      "repo_name": "valkey",
+      "repo_id": 775743011,
+      "asset": "valkey-8.1.0-jammy-x86_64.tar.gz",
+      "url": "https://download.valkey.io/releases/valkey-8.1.0-jammy-x86_64.tar.gz",
+      "checksum": "818b6fae05090fec8477cd1ad5c096b88fa713a96a4e1d8263b4e0e49952712b",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "valkey-server",
+          "src": "valkey-8.1.0-jammy-x86_64/bin/valkey-server"
+        },
+        {
+          "name": "valkey-cli",
+          "src": "valkey-8.1.0-jammy-x86_64/bin/valkey-cli"
+        },
+        {
+          "name": "valkey-benchmark",
+          "src": "valkey-8.1.0-jammy-x86_64/bin/valkey-benchmark"
+        },
+        {
+          "name": "valkey-check-aof",
+          "src": "valkey-8.1.0-jammy-x86_64/bin/valkey-check-aof"
+        },
+        {
+          "name": "valkey-check-rdb",
+          "src": "valkey-8.1.0-jammy-x86_64/bin/valkey-check-rdb"
+        },
+        {
+          "name": "valkey-sentinel",
+          "src": "valkey-8.1.0-jammy-x86_64/bin/valkey-sentinel"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "glibc",
+      "type": "http",
+      "repo_owner": "valkey-io",
+      "repo_name": "valkey",
+      "repo_id": 775743011,
+      "asset": "valkey-8.1.0-jammy-arm64.tar.gz",
+      "url": "https://download.valkey.io/releases/valkey-8.1.0-jammy-arm64.tar.gz",
+      "checksum": "6b02ce2693cd8ec0454d5db295c2f2866cbe6b4b6b04b6b57f53a19eb1180e4f",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "valkey-server",
+          "src": "valkey-8.1.0-jammy-arm64/bin/valkey-server"
+        },
+        {
+          "name": "valkey-cli",
+          "src": "valkey-8.1.0-jammy-arm64/bin/valkey-cli"
+        },
+        {
+          "name": "valkey-benchmark",
+          "src": "valkey-8.1.0-jammy-arm64/bin/valkey-benchmark"
+        },
+        {
+          "name": "valkey-check-aof",
+          "src": "valkey-8.1.0-jammy-arm64/bin/valkey-check-aof"
+        },
+        {
+          "name": "valkey-check-rdb",
+          "src": "valkey-8.1.0-jammy-arm64/bin/valkey-check-rdb"
+        },
+        {
+          "name": "valkey-sentinel",
+          "src": "valkey-8.1.0-jammy-arm64/bin/valkey-sentinel"
+        }
+      ]
+    }
+  ]
+}
