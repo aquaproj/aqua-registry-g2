@@ -4,3 +4,12 @@ repo_owner: projectdiscovery
 repo_name: nuclei
 repo_id: 252813491
 description: Fast and customizable vulnerability scanner based on simple YAML based DSL
+version_overrides:
+  - version_constraint: semver(">= 1.1.6")
+  # Before v1.1.6 the binary has the archive's name, such as nuclei-linux-amd64. v.1.0.0 is the
+  # tag of the first release, which isn't a semver.
+  - version_constraint: Version == "v.1.0.0" or semver("< 1.1.6")
+    files:
+      - name: nuclei
+        src: '{{.AssetWithoutExt}}'
+  - version_constraint: "true"
