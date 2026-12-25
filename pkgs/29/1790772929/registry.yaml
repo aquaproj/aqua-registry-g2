@@ -5,7 +5,7 @@ repo_name: worktrunk
 repo_id: 1078528927
 description: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 version_overrides:
-  - version_constraint: semver("> 0.1.12")
+  - version_constraint: semver("> 0.1.21")
     files:
       - name: wt
         src: '{{.AssetWithoutExt}}/wt'
@@ -16,7 +16,7 @@ version_overrides:
         files:
           - name: wt
           - name: git-wt
-  - version_constraint: semver("<= 0.1.12")
+  - version_constraint: semver("<= 0.1.21")
     files:
       - name: wt
         src: '{{.AssetWithoutExt}}/wt'
