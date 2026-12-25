@@ -61,6 +61,28 @@
     },
     {
       "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "xo",
+      "repo_name": "dbtpl",
+      "repo_id": 51139948,
+      "asset": "dbtpl_static-1.4.3-linux-amd64.tar.bz2",
+      "format": "tar.bz2",
+      "checksum": "29a504a5a6f1df78ac247f20ff7c55f995c3df4bc18e40d725df5f796ddc1aae",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "dbtpl",
+          "src": "dbtpl_static"
+        }
+      ]
+    },
+    {
+      "os": "linux",
       "arch": "arm64",
       "variants": {
         "libc": "glibc"
@@ -78,6 +100,28 @@
         {
           "name": "dbtpl",
           "src": "dbtpl"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "xo",
+      "repo_name": "dbtpl",
+      "repo_id": 51139948,
+      "asset": "dbtpl_static-1.4.3-linux-arm64.tar.bz2",
+      "format": "tar.bz2",
+      "checksum": "d847bee6df5aaab39bf32f92b0df5c6eac83900b240bff934e93ae51385d5c0c",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "dbtpl",
+          "src": "dbtpl_static"
         }
       ]
     },
