@@ -31,6 +31,14 @@ version_overrides:
         - https://accounts.google.com
     supported_envs:
       - linux
+  - version_constraint: semver("> 1.15.3, < 1.22.17") or semver(">= 1.23.0, < 1.23.15") or semver(">= 1.24.0, < 1.24.9") or semver(">= 1.25.0, < 1.25.5")
+    url: https://dl.k8s.io/{{.Version}}/bin/{{.OS}}/{{.Arch}}/kube-apiserver
+    format: raw
+    # Kubernetes signs its binaries only from v1.22.17, v1.23.15, v1.24.9 and v1.25.5.
+    cosign:
+      enabled: false
+    supported_envs:
+      - linux
   - version_constraint: semver("> 1.15.3")
     url: https://dl.k8s.io/{{.Version}}/bin/{{.OS}}/{{.Arch}}/kube-apiserver
     format: raw
@@ -39,11 +47,17 @@ version_overrides:
   - version_constraint: semver("> 1.2.7")
     url: https://dl.k8s.io/{{.Version}}/bin/{{.OS}}/{{.Arch}}/kube-apiserver
     format: raw
+    # Kubernetes signs its binaries only from v1.22.17, v1.23.15, v1.24.9 and v1.25.5.
+    cosign:
+      enabled: false
     supported_envs:
       - linux
   - version_constraint: semver("<= 1.2.7")
     url: https://dl.k8s.io/{{.Version}}/bin/{{.OS}}/{{.Arch}}/kube-apiserver
     format: raw
+    # Kubernetes signs its binaries only from v1.22.17, v1.23.15, v1.24.9 and v1.25.5.
+    cosign:
+      enabled: false
     supported_envs:
       - linux/amd64
   - version_constraint: "true"
