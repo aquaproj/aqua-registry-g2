@@ -1,18 +1,5 @@
 {
   "published_at": "2026-12-23T21:11:46Z",
-  "pending": {
-    "until": "2026-12-26T22:14:16Z",
-    "environments": [
-      {
-        "os": "windows",
-        "arch": "arm64",
-        "from": "v2.0.2",
-        "commands": [
-          "killport"
-        ]
-      }
-    ]
-  },
   "assets": [
     {
       "os": "darwin",
@@ -97,6 +84,25 @@
     {
       "os": "windows",
       "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "jkfran",
+      "repo_name": "killport",
+      "repo_id": 615362447,
+      "asset": "killport-x86_64-pc-windows-gnu.tar.gz",
+      "format": "tar.gz",
+      "checksum": "8974f3ffe640e12d18b357e807785f029b202c09cec007711a2d4954af68b388",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "killport",
+          "src": "killport-x86_64-pc-windows-gnu/killport.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
       "type": "github_release",
       "repo_owner": "jkfran",
       "repo_name": "killport",
