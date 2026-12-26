@@ -1,18 +1,5 @@
 {
   "published_at": "2026-12-26T00:56:11Z",
-  "pending": {
-    "until": "2026-12-29T01:27:24Z",
-    "environments": [
-      {
-        "os": "windows",
-        "arch": "arm64",
-        "from": "v0.21.6",
-        "commands": [
-          "usql"
-        ]
-      }
-    ]
-  },
   "assets": [
     {
       "os": "darwin",
@@ -74,6 +61,28 @@
     },
     {
       "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "xo",
+      "repo_name": "usql",
+      "repo_id": 83678416,
+      "asset": "usql_static-0.22.1-linux-amd64.tar.bz2",
+      "format": "tar.bz2",
+      "checksum": "248b6e7f4cc5b10944f455bb31de2b2497cded354358ad297e53eb5de61fb3c1",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "usql",
+          "src": "usql_static"
+        }
+      ]
+    },
+    {
+      "os": "linux",
       "arch": "arm64",
       "variants": {
         "libc": "glibc"
@@ -95,8 +104,49 @@
       ]
     },
     {
+      "os": "linux",
+      "arch": "arm64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "xo",
+      "repo_name": "usql",
+      "repo_id": 83678416,
+      "asset": "usql_static-0.22.1-linux-arm64.tar.bz2",
+      "format": "tar.bz2",
+      "checksum": "7a16ab8b42e327d89dfca5a179a20794a4f17ebcfe4f89dc914b39abde869b1e",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "usql",
+          "src": "usql_static"
+        }
+      ]
+    },
+    {
       "os": "windows",
       "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "xo",
+      "repo_name": "usql",
+      "repo_id": 83678416,
+      "asset": "usql-0.22.1-windows-amd64.zip",
+      "format": "zip",
+      "checksum": "4d314c4d4795ddfa4e8d309a14a1bfa72a58236a3b97ac94dac33fee35c0329a",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "usql",
+          "src": "usql.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
       "type": "github_release",
       "repo_owner": "xo",
       "repo_name": "usql",
