@@ -5,6 +5,14 @@ repo_name: qpdf
 repo_id: 4539167
 description: Content-preserving PDF document transformer
 version_filter: Version startsWith "release-qpdf-" or Version matches "^v[0-9]"
+# The maintainer signs the checksum file as themselves, from v12.3.0.
+checksum:
+  cosign:
+    opts:
+      - --certificate-identity
+      - ejb@ql.org
+      - --certificate-oidc-issuer
+      - https://github.com/login/oauth
 version_overrides:
   - version_constraint: Version == "vcpkg-cache-v1"
     no_asset: true

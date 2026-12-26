@@ -10,9 +10,8 @@ description: Kubernetes PreUpGrade (Checker)
 # darwin_amd64's signature for every asset, which verifies no other one.
 cosign:
   opts:
-    # Up to v1.6.x the releases were signed while the repository was rikatz/kubepug.
-    - --certificate-identity-regexp
-    - ^https://github[.]com/(rikatz|kubepug)/kubepug/[.]github/workflows/release[.]yaml@refs/tags/{{.Version}}$
+    - --certificate-identity
+    - https://github.com/kubepug/kubepug/.github/workflows/release.yaml@refs/tags/{{.Version}}
     - --certificate-oidc-issuer
     - https://token.actions.githubusercontent.com
   signature:
@@ -24,4 +23,25 @@ cosign:
 version_overrides:
   - version_constraint: Version == "v1.2.1"
     no_asset: true
+  # Signed while the repository was rikatz/kubepug.
+  - version_constraint: semver("<= 1.6.1")
+    cosign:
+      opts:
+        - --certificate-identity
+        - https://github.com/rikatz/kubepug/.github/workflows/release.yaml@refs/tags/{{.Version}}
+        - --certificate-oidc-issuer
+        - https://token.actions.githubusercontent.com
+        - --certificate-github-workflow-repository
+        - rikatz/kubepug
+      signature:
+        type: github_release
+        asset: '{{.Asset}}.sig'
+      certificate:
+        type: github_release
+        asset: '{{.Asset}}.pem'
+    checksum:
+      cosign:
+        opts:
+          - --certificate-github-workflow-repository
+          - rikatz/kubepug
   - version_constraint: "true"

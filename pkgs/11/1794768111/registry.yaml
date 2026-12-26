@@ -28,6 +28,8 @@ version_overrides:
         - https://github.com/testifysec/witness/.github/workflows/release.yml@refs/tags/{{.Version}}
         - --certificate-oidc-issuer
         - https://token.actions.githubusercontent.com
+        - --certificate-github-workflow-repository
+        - testifysec/witness
         - --insecure-ignore-sct
       signature:
         type: github_release
@@ -38,5 +40,7 @@ version_overrides:
     checksum:
       cosign:
         opts:
+          - --certificate-github-workflow-repository
+          - testifysec/witness
           - --insecure-ignore-sct
   - version_constraint: "true"

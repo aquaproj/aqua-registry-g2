@@ -6,6 +6,14 @@ repo_id: 161563145
 description: Knative developer experience, docs, reference Knative CLI implementation
 files:
   - name: kn
+# checksums.txt is signed by Knative's release service account.
+checksum:
+  cosign:
+    opts:
+      - --certificate-identity
+      - signer@knative-releases.iam.gserviceaccount.com
+      - --certificate-oidc-issuer
+      - https://accounts.google.com
 supported_envs:
   - darwin
   - linux
