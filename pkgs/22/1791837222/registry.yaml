@@ -7,10 +7,20 @@ repo_name: pup
 repo_id: 1149169439
 description: Give your AI agent a Pup — a CLI companion with 200+ commands across 33+ Datadog products
 version_overrides:
+  - version_constraint: semver("> 0.58.0")
+    supported_envs:
+      - linux
+      - darwin
+  # Signed while the repository was datadog-labs/pup.
   - version_constraint: semver("> 0.21.0")
     supported_envs:
       - linux
       - darwin
+    checksum:
+      cosign:
+        opts:
+          - --certificate-github-workflow-repository
+          - datadog-labs/pup
   - version_constraint: semver("<= 0.21.0")
   - version_constraint: "true"
     supported_envs:

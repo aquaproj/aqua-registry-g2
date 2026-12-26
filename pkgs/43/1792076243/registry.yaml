@@ -14,6 +14,14 @@ cosign:
   bundle:
     type: github_release
     asset: '{{.Asset}}.sigstore.json'
+# The checksum file is signed by the service account too, from v1.5.0.
+checksum:
+  cosign:
+    opts:
+      - --certificate-identity
+      - keyless@projectsigstore.iam.gserviceaccount.com
+      - --certificate-oidc-issuer
+      - https://accounts.google.com
 version_overrides:
   - version_constraint: Version == "v0.1.0"
     supported_envs:
@@ -53,6 +61,10 @@ version_overrides:
     checksum:
       cosign:
         opts:
+          - --certificate-identity
+          - keyless@projectsigstore.iam.gserviceaccount.com
+          - --certificate-oidc-issuer
+          - https://accounts.google.com
           - --insecure-ignore-sct
   # Before v3.0.0 there is no .sigstore.json: each build is signed keyless as
   # <asset>-keyless.sig with its certificate <asset>-keyless.pem.

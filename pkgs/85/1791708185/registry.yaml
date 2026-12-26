@@ -5,6 +5,15 @@ repo_name: nfpm
 repo_id: 116259506
 description: nFPM is Not FPM - a simple deb, rpm, apk, ipk, and arch linux packager written in Go
 version_overrides:
+  # The maintainer signed checksums.txt of these as themselves rather than from a workflow.
+  - version_constraint: Version in ["v2.19.0", "v2.25.1", "v2.27.0"]
+    checksum:
+      cosign:
+        opts:
+          - --certificate-identity
+          - carlos@becker.software
+          - --certificate-oidc-issuer
+          - https://github.com/login/oauth
   - version_constraint: semver("> 2.15.1")
   # checksums.txt of v2.11.0 to v2.15.1 is signed with a certificate from the Sigstore of late 2021
   # and early 2022, which today's trusted root doesn't vouch for: leaf certificate verification

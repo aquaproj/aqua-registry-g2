@@ -22,11 +22,12 @@ cosign:
     type: github_release
     asset: '{{.Asset}}.sigstore.json'
 version_overrides:
+  # v0.27 is signed by the workflow of docker/github-builder-experimental.
   - version_constraint: semver(">= 0.27.0")
     cosign:
       opts:
         - --certificate-identity-regexp
-        - ^https://github\.com/docker/github-builder/\.github/workflows/bake\.yml@
+        - ^https://github\.com/docker/github-builder(-experimental)?/\.github/workflows/bake\.yml@
         - --certificate-oidc-issuer
         - https://token.actions.githubusercontent.com
         - --certificate-github-workflow-repository

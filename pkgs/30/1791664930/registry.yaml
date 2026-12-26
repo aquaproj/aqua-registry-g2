@@ -28,11 +28,30 @@ version_overrides:
       - goos: windows
         cosign:
           enabled: false
-  - version_constraint: semver(">= 0.31.0")
+  - version_constraint: semver(">= 0.32.0-rc1")
     cosign:
       opts:
         - --certificate-identity-regexp
         - ^https://github\.com/docker/github-builder/\.github/workflows/bake\.yml@.+$
+        - --certificate-oidc-issuer
+        - https://token.actions.githubusercontent.com
+        - --certificate-github-workflow-repository
+        - docker/buildx
+        - --certificate-github-workflow-ref
+        - refs/tags/{{.Version}}
+      bundle:
+        type: github_release
+        asset: buildx-{{.Version}}.{{.OS}}-{{.Arch}}.sigstore.json
+    overrides:
+      - goos: darwin
+        cosign:
+          enabled: false
+  # v0.31 is signed by the workflow of docker/github-builder-experimental.
+  - version_constraint: semver(">= 0.31.0")
+    cosign:
+      opts:
+        - --certificate-identity-regexp
+        - ^https://github\.com/docker/github-builder-experimental/\.github/workflows/bake\.yml@.+$
         - --certificate-oidc-issuer
         - https://token.actions.githubusercontent.com
         - --certificate-github-workflow-repository

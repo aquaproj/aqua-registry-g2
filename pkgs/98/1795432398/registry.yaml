@@ -4,6 +4,14 @@ repo_owner: knative
 repo_name: func
 repo_id: 242137258
 description: Knative Functions client API and CLI
+# checksums.txt is signed by Knative's release service account.
+checksum:
+  cosign:
+    opts:
+      - --certificate-identity
+      - signer@knative-releases.iam.gserviceaccount.com
+      - --certificate-oidc-issuer
+      - https://accounts.google.com
 version_overrides:
   - version_constraint: semverWithVersion(">= 1.8.0", trimPrefix(Version, "knative-"))
     supported_envs:
