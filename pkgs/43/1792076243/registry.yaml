@@ -14,7 +14,7 @@ cosign:
   bundle:
     type: github_release
     asset: '{{.Asset}}.sigstore.json'
-# The checksum file is signed by the service account too, in every version.
+# The checksum file is signed by the service account too, from v1.5.0.
 checksum:
   cosign:
     opts:
