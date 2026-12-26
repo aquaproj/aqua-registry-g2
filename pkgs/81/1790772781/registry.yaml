@@ -4,5 +4,8 @@ repo_owner: concourse
 repo_name: concourse
 repo_id: 18950460
 description: Concourse is a container-based continuous thing-doer written in Go
+# fly has been a release asset since v2.2.0. The releases before it hold the server, concourse, and
+# BOSH releases, which would be taken for fly.
+version_filter: semver(">= 2.2.0")
 files:
   - name: fly
