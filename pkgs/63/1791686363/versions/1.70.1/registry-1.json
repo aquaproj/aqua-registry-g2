@@ -1,27 +1,56 @@
 {
   "published_at": "2026-12-26T10:45:03Z",
-  "pending": {
-    "until": "2026-12-29T12:35:42Z",
-    "environments": [
-      {
-        "os": "darwin",
-        "arch": "amd64",
-        "from": "1.70.0",
-        "commands": [
-          "mago"
-        ]
-      },
-      {
-        "os": "darwin",
-        "arch": "arm64",
-        "from": "1.70.0",
-        "commands": [
-          "mago"
-        ]
-      }
-    ]
-  },
   "assets": [
+    {
+      "os": "darwin",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "carthage-software",
+      "repo_name": "mago",
+      "repo_id": 878733839,
+      "asset": "mago-1.70.1-x86_64-apple-darwin.tar.gz",
+      "format": "tar.gz",
+      "checksum": "fb7ac2c8e624a74ff432e773be91c2e003dbd4f52a72ba9893bdaecd3f031d2d",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "mago",
+          "src": "mago-1.70.1-x86_64-apple-darwin/mago"
+        }
+      ],
+      "github_artifact_attestations": {
+        "signer_workflow": "carthage-software/mago/.github/workflows/cd.yml",
+        "source_ref": "refs/tags/1.70.1",
+        "source_digest": "bfeaeac66c9808fb3dddd7e169ec9a47033d3ac5",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    },
+    {
+      "os": "darwin",
+      "arch": "arm64",
+      "type": "github_release",
+      "repo_owner": "carthage-software",
+      "repo_name": "mago",
+      "repo_id": 878733839,
+      "asset": "mago-1.70.1-aarch64-apple-darwin.tar.gz",
+      "format": "tar.gz",
+      "checksum": "3a79637b6512737dd6bdc0637e64e0018db526919bc9a3b10bf97dbfa2c09f79",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "mago",
+          "src": "mago-1.70.1-aarch64-apple-darwin/mago"
+        }
+      ],
+      "github_artifact_attestations": {
+        "signer_workflow": "carthage-software/mago/.github/workflows/cd.yml",
+        "source_ref": "refs/tags/1.70.1",
+        "source_digest": "bfeaeac66c9808fb3dddd7e169ec9a47033d3ac5",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      }
+    },
     {
       "os": "linux",
       "arch": "amd64",
