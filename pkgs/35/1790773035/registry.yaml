@@ -4,3 +4,14 @@ repo_owner: xo
 repo_name: usql
 repo_id: 83678416
 description: Universal command-line interface for SQL databases
+files:
+  - name: usql
+# The static build, for musl, names its binary usql_static.
+overrides:
+  - goos: linux
+    variants:
+      - key: libc
+        value: musl
+    files:
+      - name: usql
+        src: usql_static
