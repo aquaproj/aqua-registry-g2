@@ -3,6 +3,7 @@
     {
       "os": "linux",
       "arch": "amd64",
+      "linked_libc": "static",
       "type": "http",
       "repo_owner": "cri-o",
       "repo_name": "cri-o",
@@ -47,12 +48,14 @@
           "url": "https://storage.googleapis.com/cri-o/artifacts/cri-o.amd64.v1.36.7.tar.gz.bundle"
         },
         "certificate_identity": "https://github.com/cri-o/packaging/.github/workflows/obs.yml@refs/heads/main",
-        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com"
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "certificate_github_workflow_repository": "cri-o/packaging"
       }
     },
     {
       "os": "linux",
       "arch": "arm64",
+      "linked_libc": "static",
       "type": "http",
       "repo_owner": "cri-o",
       "repo_name": "cri-o",
@@ -97,7 +100,8 @@
           "url": "https://storage.googleapis.com/cri-o/artifacts/cri-o.arm64.v1.36.7.tar.gz.bundle"
         },
         "certificate_identity": "https://github.com/cri-o/packaging/.github/workflows/obs.yml@refs/heads/main",
-        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com"
+        "certificate_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "certificate_github_workflow_repository": "cri-o/packaging"
       }
     }
   ]
