@@ -1,0 +1,52 @@
+{
+  "assets": [
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-rootless-extras-19.03.7.tgz",
+      "url": "https://download.docker.com/linux/static/stable/x86_64/docker-rootless-extras-19.03.7.tgz",
+      "checksum": "ab6e02d5355db24b89e1a4cb13fbcd275ac50bcebd9c4206ed8b8075285efc87",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "rootlesskit",
+          "src": "docker-rootless-extras/rootlesskit"
+        },
+        {
+          "name": "rootlesskit-docker-proxy",
+          "src": "docker-rootless-extras/rootlesskit-docker-proxy"
+        },
+        {
+          "name": "vpnkit",
+          "src": "docker-rootless-extras/vpnkit"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-rootless-extras-19.03.7.tgz",
+      "url": "https://download.docker.com/linux/static/stable/aarch64/docker-rootless-extras-19.03.7.tgz",
+      "checksum": "d7c124beef335cf6a0086c6c301f51284b77c59ba00efa5e931a21a12e4c39db",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "rootlesskit",
+          "src": "docker-rootless-extras/rootlesskit"
+        },
+        {
+          "name": "rootlesskit-docker-proxy",
+          "src": "docker-rootless-extras/rootlesskit-docker-proxy"
+        }
+      ]
+    }
+  ]
+}
