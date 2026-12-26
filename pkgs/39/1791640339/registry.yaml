@@ -4,6 +4,8 @@ repo_owner: aws
 repo_name: aws-sam-cli
 repo_id: 92205085
 description: CLI tool to build, test, debug, and deploy Serverless applications using AWS SAM
+# The releases before v1.18.0 hold Homebrew bottles alone.
+version_filter: semver(">= 1.18.0")
 files:
   - name: sam
 version_overrides:
@@ -38,3 +40,6 @@ version_overrides:
         files:
           - name: sam
             src: aws-sam-cli.pkg/Payload/aws-sam-cli/sam
+# Homebrew bottles, which aws-sam-cli-linux-x86_64.zip can't be told apart from. Up to v1.60.0 one of
+# them is for Linux.
+all_assets_filter: not (Asset contains ".bottle.")
