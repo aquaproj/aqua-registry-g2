@@ -22,6 +22,14 @@ version_overrides:
       - darwin
       - windows
       - amd64
+  # The binary was called pl up to v0.9.0.
+  - version_constraint: semver("<= 0.9.0")
+    files:
+      - name: protolint
+        src: pl
+    supported_envs:
+      - linux/amd64
+      - darwin
   - version_constraint: semver("<= 0.9.3")
     files:
       - name: protolint
