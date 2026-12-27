@@ -4,3 +4,11 @@ repo_owner: bojand
 repo_name: ghz
 repo_id: 125127188
 description: Simple gRPC benchmarking and load testing tool
+version_overrides:
+  - version_constraint: semver("> 0.5.0")
+  # ghz was called grpcannon up to v0.5.0.
+  - version_constraint: semver("<= 0.5.0")
+    files:
+      - name: ghz
+        src: grpcannon
+  - version_constraint: "true"
