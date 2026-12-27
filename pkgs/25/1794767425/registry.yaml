@@ -18,6 +18,12 @@ version_overrides:
       - darwin
       - windows
       - amd64
+  # The archives for arm64 are named -beta here too, and the binary in them isn't. It is from
+  # 0.9.0-beta.3.
+  - version_constraint: Version == "azure-dev-cli_0.9.0-beta.2"
+    files:
+      - name: azd
+        src: azd-{{.OS}}-{{.Arch}}
   - version_constraint: semver("> 0.8.0-beta.2")
   - version_constraint: semver("<= 0.8.0-beta.2")
     supported_envs:
