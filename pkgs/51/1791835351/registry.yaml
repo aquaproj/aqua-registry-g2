@@ -12,4 +12,16 @@ supported_envs:
   - linux
   - amd64
 version_overrides:
+  - version_constraint: semver("> 0.30.2")
+  # Up to v0.30.2 the archive for amd64 is named x86_64, and the binary in it amd64.
+  - version_constraint: semver("<= 0.30.2")
+    overrides:
+      - goos: windows
+        files:
+          - name: pint
+            src: pint-windows-amd64
+      - goarch: amd64
+        files:
+          - name: pint
+            src: pint-{{.GOOS}}-amd64
   - version_constraint: "true"
