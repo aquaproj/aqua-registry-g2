@@ -1,0 +1,93 @@
+{
+  "published_at": "2020-08-04T04:40:03Z",
+  "assets": [
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "containerd",
+      "repo_name": "containerd",
+      "repo_id": 46089560,
+      "asset": "containerd-1.3.7-linux-amd64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "5bfa0524492ec7f3ba96ea91d3b36dfa6b1fa9e38b9d61658df93cd9458b3144",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "containerd",
+          "src": "bin/containerd"
+        },
+        {
+          "name": "containerd-shim",
+          "src": "bin/containerd-shim"
+        },
+        {
+          "name": "containerd-shim-runc-v1",
+          "src": "bin/containerd-shim-runc-v1"
+        },
+        {
+          "name": "containerd-shim-runc-v2",
+          "src": "bin/containerd-shim-runc-v2"
+        },
+        {
+          "name": "ctr",
+          "src": "bin/ctr"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "containerd",
+      "repo_name": "containerd",
+      "repo_id": 46089560,
+      "asset": "containerd-1.3.7-windows-amd64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "34e933654673201800b32b3e598376681e0504aed2e89b700756baf69b982f5d",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "containerd",
+          "src": "bin/containerd.exe"
+        },
+        {
+          "name": "containerd-shim-runhcs-v1",
+          "src": "bin/containerd-shim-runhcs-v1.exe"
+        },
+        {
+          "name": "ctr",
+          "src": "bin/ctr.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
+      "type": "github_release",
+      "repo_owner": "containerd",
+      "repo_name": "containerd",
+      "repo_id": 46089560,
+      "asset": "containerd-1.3.7-windows-amd64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "34e933654673201800b32b3e598376681e0504aed2e89b700756baf69b982f5d",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "containerd",
+          "src": "bin/containerd.exe"
+        },
+        {
+          "name": "containerd-shim-runhcs-v1",
+          "src": "bin/containerd-shim-runhcs-v1.exe"
+        },
+        {
+          "name": "ctr",
+          "src": "bin/ctr.exe"
+        }
+      ]
+    }
+  ]
+}
