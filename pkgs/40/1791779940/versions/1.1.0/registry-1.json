@@ -1,18 +1,5 @@
 {
   "published_at": "2026-12-25T01:46:54Z",
-  "pending": {
-    "until": "2026-12-28T02:02:21Z",
-    "environments": [
-      {
-        "os": "windows",
-        "arch": "arm64",
-        "from": "1.0.6",
-        "commands": [
-          "mvnd"
-        ]
-      }
-    ]
-  },
   "assets": [
     {
       "os": "darwin",
@@ -91,6 +78,25 @@
     {
       "os": "windows",
       "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "apache",
+      "repo_name": "maven-mvnd",
+      "repo_id": 210029529,
+      "asset": "maven-mvnd-1.1.0-windows-amd64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "8a15a098d2a75ac2311fc6aa0704b785b3b5a35c005f392b36e4f740e3b50b02",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "mvnd",
+          "src": "maven-mvnd-1.1.0-windows-amd64/bin/mvnd.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
       "type": "github_release",
       "repo_owner": "apache",
       "repo_name": "maven-mvnd",
