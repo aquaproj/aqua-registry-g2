@@ -1,0 +1,138 @@
+{
+  "published_at": "2026-12-28T00:16:18Z",
+  "pending": {
+    "until": "2026-12-31T01:35:32Z",
+    "environments": [
+      {
+        "os": "darwin",
+        "arch": "arm64",
+        "from": "lychee-v0.24.2",
+        "commands": [
+          "lychee"
+        ]
+      },
+      {
+        "os": "linux",
+        "arch": "amd64",
+        "variants": {
+          "libc": "musl"
+        },
+        "from": "lychee-v0.24.2",
+        "commands": [
+          "lychee"
+        ]
+      },
+      {
+        "os": "linux",
+        "arch": "arm64",
+        "variants": {
+          "libc": "musl"
+        },
+        "from": "lychee-v0.24.2",
+        "commands": [
+          "lychee"
+        ]
+      }
+    ]
+  },
+  "assets": [
+    {
+      "os": "darwin",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "lycheeverse",
+      "repo_name": "lychee",
+      "repo_id": 285115432,
+      "asset": "lychee-x86_64-apple-darwin.tar.gz",
+      "format": "tar.gz",
+      "checksum": "195e7568f79b0c1c69ce871fabe97d7f88a830ac4e00e428734a86c664bb9ff8",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "lychee",
+          "src": "lychee-x86_64-apple-darwin/lychee"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "glibc"
+      },
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "lycheeverse",
+      "repo_name": "lychee",
+      "repo_id": 285115432,
+      "asset": "lychee-x86_64-unknown-linux-gnu.tar.gz",
+      "format": "tar.gz",
+      "checksum": "740b9737c542a8fb3f78e1c56542b72963b510c7183c2af15730d6f050d6481f",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "lychee",
+          "src": "lychee-x86_64-unknown-linux-gnu/lychee"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "variants": {
+        "libc": "glibc"
+      },
+      "linked_libc": "glibc",
+      "type": "github_release",
+      "repo_owner": "lycheeverse",
+      "repo_name": "lychee",
+      "repo_id": 285115432,
+      "asset": "lychee-aarch64-unknown-linux-gnu.tar.gz",
+      "format": "tar.gz",
+      "checksum": "1efac07014185d7e4b14e7f06348648694ecad6b52dcd0fe2478201773d70d8b",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "lychee",
+          "src": "lychee-aarch64-unknown-linux-gnu/lychee"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "lycheeverse",
+      "repo_name": "lychee",
+      "repo_id": 285115432,
+      "asset": "lychee-x86_64-pc-windows-msvc.zip",
+      "format": "zip",
+      "checksum": "2fb4987acfcd1c29a94bc094ef778614fc794707a839ceb519a842388e548b6e",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "lychee",
+          "src": "lychee-x86_64-pc-windows-msvc/lychee.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "type": "github_release",
+      "repo_owner": "lycheeverse",
+      "repo_name": "lychee",
+      "repo_id": 285115432,
+      "asset": "lychee-aarch64-pc-windows-msvc.zip",
+      "format": "zip",
+      "checksum": "a6c3ae7a21ed52e96b95635e6fafeb9cdb9cc5c7f10c9d7d111e109e7206dd9e",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "lychee",
+          "src": "lychee-aarch64-pc-windows-msvc/lychee.exe"
+        }
+      ]
+    }
+  ]
+}
