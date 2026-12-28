@@ -1,0 +1,97 @@
+{
+  "published_at": "2026-12-28T14:04:47Z",
+  "pending": {
+    "until": "2026-12-31T16:04:01Z",
+    "environments": [
+      {
+        "os": "darwin",
+        "arch": "amd64",
+        "from": "0.37.24",
+        "commands": [
+          "cargo-make",
+          "makers"
+        ]
+      },
+      {
+        "os": "darwin",
+        "arch": "arm64",
+        "from": "0.37.24",
+        "commands": [
+          "cargo-make",
+          "makers"
+        ]
+      },
+      {
+        "os": "linux",
+        "arch": "amd64",
+        "variants": {
+          "libc": "glibc"
+        },
+        "from": "0.37.24",
+        "commands": [
+          "cargo-make",
+          "makers"
+        ]
+      },
+      {
+        "os": "linux",
+        "arch": "amd64",
+        "variants": {
+          "libc": "musl"
+        },
+        "from": "0.37.24",
+        "commands": [
+          "cargo-make",
+          "makers"
+        ]
+      }
+    ]
+  },
+  "assets": [
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "sagiegurari",
+      "repo_name": "cargo-make",
+      "repo_id": 95217595,
+      "asset": "cargo-make-v0.37.25-x86_64-pc-windows-msvc.zip",
+      "format": "zip",
+      "checksum": "4af7c91a2b3609946ec677d52834da445f0ba9421507dac2653d119ae8cd4efd",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "cargo-make",
+          "src": "cargo-make.exe"
+        },
+        {
+          "name": "makers",
+          "src": "makers.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
+      "type": "github_release",
+      "repo_owner": "sagiegurari",
+      "repo_name": "cargo-make",
+      "repo_id": 95217595,
+      "asset": "cargo-make-v0.37.25-x86_64-pc-windows-msvc.zip",
+      "format": "zip",
+      "checksum": "4af7c91a2b3609946ec677d52834da445f0ba9421507dac2653d119ae8cd4efd",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "cargo-make",
+          "src": "cargo-make.exe"
+        },
+        {
+          "name": "makers",
+          "src": "makers.exe"
+        }
+      ]
+    }
+  ]
+}
