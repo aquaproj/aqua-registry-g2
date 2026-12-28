@@ -5,15 +5,6 @@
     "environments": [
       {
         "os": "darwin",
-        "arch": "amd64",
-        "from": "0.37.25",
-        "commands": [
-          "cargo-make",
-          "makers"
-        ]
-      },
-      {
-        "os": "darwin",
         "arch": "arm64",
         "from": "0.37.24",
         "commands": [
@@ -36,6 +27,28 @@
     ]
   },
   "assets": [
+    {
+      "os": "darwin",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "sagiegurari",
+      "repo_name": "cargo-make",
+      "repo_id": 95217595,
+      "asset": "cargo-make-v0.37.26-x86_64-apple-darwin.zip",
+      "format": "zip",
+      "checksum": "8d0ffd9f9aa777d40d3a5880a137f0daf4b331cca249937e344efd8056fe0e48",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "cargo-make",
+          "src": "cargo-make-v0.37.26-x86_64-apple-darwin/cargo-make"
+        },
+        {
+          "name": "makers",
+          "src": "cargo-make-v0.37.26-x86_64-apple-darwin/makers"
+        }
+      ]
+    },
     {
       "os": "linux",
       "arch": "amd64",
