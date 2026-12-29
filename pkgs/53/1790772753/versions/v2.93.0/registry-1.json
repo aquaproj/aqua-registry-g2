@@ -1,0 +1,82 @@
+{
+  "assets": [
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "glibc",
+      "type": "http",
+      "repo_owner": "blender",
+      "repo_name": "blender",
+      "repo_id": 213916896,
+      "asset": "blender-2.93.0-linux-x64.tar.xz",
+      "url": "https://download.blender.org/release/Blender2.93/blender-2.93.0-linux-x64.tar.xz",
+      "format": "tar.xz",
+      "checksum": "46b4b2ac3e0ef1768be4f63332d15d8a48bcf5bff18920d3b21e3b8aaaac85e3",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "blender",
+          "src": "blender-2.93.0-stable+blender-v293-release.84da05a8b806-linux.x86_64-release/blender"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "http",
+      "repo_owner": "blender",
+      "repo_name": "blender",
+      "repo_id": 213916896,
+      "asset": "blender-2.93.0-windows-x64.zip",
+      "url": "https://download.blender.org/release/Blender2.93/blender-2.93.0-windows-x64.zip",
+      "format": "zip",
+      "checksum": "39a7cab57289e4f814b23f512a66b9c980a4ce1991fc710908be1d632690795a",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "blender",
+          "src": "blender-windows64/blender.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
+      "type": "http",
+      "repo_owner": "blender",
+      "repo_name": "blender",
+      "repo_id": 213916896,
+      "asset": "blender-2.93.0-windows-x64.zip",
+      "url": "https://download.blender.org/release/Blender2.93/blender-2.93.0-windows-x64.zip",
+      "format": "zip",
+      "checksum": "39a7cab57289e4f814b23f512a66b9c980a4ce1991fc710908be1d632690795a",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "blender",
+          "src": "blender-windows64/blender.exe"
+        }
+      ]
+    },
+    {
+      "os": "darwin",
+      "arch": "arm64",
+      "type": "http",
+      "repo_owner": "blender",
+      "repo_name": "blender",
+      "repo_id": 213916896,
+      "asset": "blender-2.93.0-macos-arm64.dmg",
+      "url": "https://download.blender.org/release/Blender2.93/blender-2.93.0-macos-arm64.dmg",
+      "format": "dmg",
+      "checksum": "7a433d3254d212b6c809885dc22fe94727cf03839f50c2605946e52d8b06a336",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "blender",
+          "src": "Blender.app/Contents/MacOS/Blender"
+        }
+      ]
+    }
+  ]
+}
