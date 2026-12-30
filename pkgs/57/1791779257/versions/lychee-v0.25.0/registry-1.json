@@ -4,14 +4,6 @@
     "until": "2026-12-31T01:35:32Z",
     "environments": [
       {
-        "os": "darwin",
-        "arch": "arm64",
-        "from": "lychee-v0.24.2",
-        "commands": [
-          "lychee"
-        ]
-      },
-      {
         "os": "linux",
         "arch": "amd64",
         "variants": {
@@ -39,6 +31,25 @@
     {
       "os": "darwin",
       "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "lycheeverse",
+      "repo_name": "lychee",
+      "repo_id": 285115432,
+      "asset": "lychee-x86_64-apple-darwin.tar.gz",
+      "format": "tar.gz",
+      "checksum": "195e7568f79b0c1c69ce871fabe97d7f88a830ac4e00e428734a86c664bb9ff8",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "lychee",
+          "src": "lychee-x86_64-apple-darwin/lychee"
+        }
+      ]
+    },
+    {
+      "os": "darwin",
+      "arch": "arm64",
+      "rosetta2": true,
       "type": "github_release",
       "repo_owner": "lycheeverse",
       "repo_name": "lychee",
