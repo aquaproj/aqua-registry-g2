@@ -1,0 +1,177 @@
+{
+  "published_at": "2026-12-30T16:14:14Z",
+  "pending": {
+    "until": "2027-01-02T17:23:05Z",
+    "environments": [
+      {
+        "os": "darwin",
+        "arch": "amd64",
+        "from": "v0.37.1",
+        "commands": [
+          "toolr"
+        ]
+      }
+    ]
+  },
+  "assets": [
+    {
+      "os": "darwin",
+      "arch": "arm64",
+      "type": "github_release",
+      "repo_owner": "s0undt3ch",
+      "repo_name": "ToolR",
+      "repo_id": 726585744,
+      "asset": "toolr-0.38.0-aarch64-apple-darwin.tar.gz",
+      "format": "tar.gz",
+      "checksum": "cb1dd1cb3e1fb6889533b5e82e956c9dbd9a01f0ce88a539f525dce6bfeaa299",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "toolr",
+          "src": "toolr-0.38.0-aarch64-apple-darwin/toolr"
+        }
+      ],
+      "github_artifact_attestations": {
+        "enabled": true,
+        "signer_workflow": "s0undt3ch/ToolR/.github/workflows/_build-binary-archive.yml",
+        "source_ref": "refs/heads/main",
+        "source_digest": "d73403ceac747a2277d64c3f67a386738d03364d",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      },
+      "packslip": {
+        "identity": "https://github.com/s0undt3ch/ToolR/.github/workflows/release.yml@refs/heads/main",
+        "issuer": "https://token.actions.githubusercontent.com"
+      }
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "s0undt3ch",
+      "repo_name": "ToolR",
+      "repo_id": 726585744,
+      "asset": "toolr-0.38.0-x86_64-unknown-linux-musl.tar.gz",
+      "format": "tar.gz",
+      "checksum": "1f400faf0e08c2186968aa1481d4b063ba58f8caf71d94884dd2dfd6bac19a8b",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "toolr",
+          "src": "toolr-0.38.0-x86_64-unknown-linux-musl/toolr"
+        }
+      ],
+      "github_artifact_attestations": {
+        "enabled": true,
+        "signer_workflow": "s0undt3ch/ToolR/.github/workflows/_build-binary-archive.yml",
+        "source_ref": "refs/heads/main",
+        "source_digest": "d73403ceac747a2277d64c3f67a386738d03364d",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      },
+      "packslip": {
+        "identity": "https://github.com/s0undt3ch/ToolR/.github/workflows/release.yml@refs/heads/main",
+        "issuer": "https://token.actions.githubusercontent.com"
+      }
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "s0undt3ch",
+      "repo_name": "ToolR",
+      "repo_id": 726585744,
+      "asset": "toolr-0.38.0-aarch64-unknown-linux-musl.tar.gz",
+      "format": "tar.gz",
+      "checksum": "d84edab74d5a5329f0b277770f645706ad9ae98e1b7a1c76615522bfaf9896ea",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "toolr",
+          "src": "toolr-0.38.0-aarch64-unknown-linux-musl/toolr"
+        }
+      ],
+      "github_artifact_attestations": {
+        "enabled": true,
+        "signer_workflow": "s0undt3ch/ToolR/.github/workflows/_build-binary-archive.yml",
+        "source_ref": "refs/heads/main",
+        "source_digest": "d73403ceac747a2277d64c3f67a386738d03364d",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      },
+      "packslip": {
+        "identity": "https://github.com/s0undt3ch/ToolR/.github/workflows/release.yml@refs/heads/main",
+        "issuer": "https://token.actions.githubusercontent.com"
+      }
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "s0undt3ch",
+      "repo_name": "ToolR",
+      "repo_id": 726585744,
+      "asset": "toolr-0.38.0-x86_64-pc-windows-msvc.zip",
+      "format": "zip",
+      "checksum": "6d9ee5574597f663f5cf47aebd9e87d90b059b33ea91a876edd7d718a61cd7d1",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "toolr",
+          "src": "toolr-0.38.0-x86_64-pc-windows-msvc/toolr.exe"
+        }
+      ],
+      "github_artifact_attestations": {
+        "enabled": true,
+        "signer_workflow": "s0undt3ch/ToolR/.github/workflows/_build-binary-archive.yml",
+        "source_ref": "refs/heads/main",
+        "source_digest": "d73403ceac747a2277d64c3f67a386738d03364d",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      },
+      "packslip": {
+        "identity": "https://github.com/s0undt3ch/ToolR/.github/workflows/release.yml@refs/heads/main",
+        "issuer": "https://token.actions.githubusercontent.com"
+      }
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
+      "type": "github_release",
+      "repo_owner": "s0undt3ch",
+      "repo_name": "ToolR",
+      "repo_id": 726585744,
+      "asset": "toolr-0.38.0-x86_64-pc-windows-msvc.zip",
+      "format": "zip",
+      "checksum": "6d9ee5574597f663f5cf47aebd9e87d90b059b33ea91a876edd7d718a61cd7d1",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "toolr",
+          "src": "toolr-0.38.0-x86_64-pc-windows-msvc/toolr.exe"
+        }
+      ],
+      "github_artifact_attestations": {
+        "enabled": true,
+        "signer_workflow": "s0undt3ch/ToolR/.github/workflows/_build-binary-archive.yml",
+        "source_ref": "refs/heads/main",
+        "source_digest": "d73403ceac747a2277d64c3f67a386738d03364d",
+        "cert_oidc_issuer": "https://token.actions.githubusercontent.com",
+        "deny_self_hosted_runners": true
+      },
+      "packslip": {
+        "identity": "https://github.com/s0undt3ch/ToolR/.github/workflows/release.yml@refs/heads/main",
+        "issuer": "https://token.actions.githubusercontent.com"
+      }
+    }
+  ]
+}
