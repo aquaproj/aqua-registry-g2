@@ -1,0 +1,41 @@
+{
+  "prerelease": true,
+  "assets": [
+    {
+      "os": "darwin",
+      "arch": "amd64",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-17.06.2-ce.tgz",
+      "url": "https://download.docker.com/mac/static/stable/x86_64/docker-17.06.2-ce.tgz",
+      "format": "tgz",
+      "checksum": "aa9d9141805890e538aa3a8f91221498df1f3571be96f801f0ba82abc718d2e3",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "docker",
+          "src": "docker/docker"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-17.06.2-ce.zip",
+      "url": "https://download.docker.com/win/static/stable/x86_64/docker-17.06.2-ce.zip",
+      "format": "zip",
+      "checksum": "790a36884077b70d4c9404ed3baa4a38df1e8f9f3898acd4b376c391a5a1e754",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "docker",
+          "src": "docker/docker.exe"
+        }
+      ]
+    }
+  ]
+}
