@@ -1,0 +1,83 @@
+{
+  "assets": [
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "kubernetes",
+      "repo_name": "kubernetes",
+      "repo_id": 20580498,
+      "asset": "kubeadm",
+      "url": "https://dl.k8s.io/v1.25.0/bin/linux/amd64/kubeadm",
+      "format": "raw",
+      "checksum": "10b30b87af2cdc865983d742891eba467d038f94f3926bf5d0174f1abf6628f8",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "kubeadm",
+          "src": "kubeadm"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "kubernetes",
+      "repo_name": "kubernetes",
+      "repo_id": 20580498,
+      "asset": "kubeadm",
+      "url": "https://dl.k8s.io/v1.25.0/bin/linux/arm64/kubeadm",
+      "format": "raw",
+      "checksum": "07d9c6ffd3676502acd323c0ca92f44328a1f0e89a7d42a664099fd3016cf16b",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "kubeadm",
+          "src": "kubeadm"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "http",
+      "repo_owner": "kubernetes",
+      "repo_name": "kubernetes",
+      "repo_id": 20580498,
+      "asset": "kubeadm.exe",
+      "url": "https://dl.k8s.io/v1.25.0/bin/windows/amd64/kubeadm.exe",
+      "format": "raw",
+      "checksum": "341b531dda5b8de9ac70e45d6fbf1da5e90fbd27592980e58323f6059aa40428",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "kubeadm",
+          "src": "kubeadm.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
+      "type": "http",
+      "repo_owner": "kubernetes",
+      "repo_name": "kubernetes",
+      "repo_id": 20580498,
+      "asset": "kubeadm.exe",
+      "url": "https://dl.k8s.io/v1.25.0/bin/windows/amd64/kubeadm.exe",
+      "format": "raw",
+      "checksum": "341b531dda5b8de9ac70e45d6fbf1da5e90fbd27592980e58323f6059aa40428",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "kubeadm",
+          "src": "kubeadm.exe"
+        }
+      ]
+    }
+  ]
+}
