@@ -1,18 +1,5 @@
 {
   "published_at": "2026-12-29T22:00:55Z",
-  "pending": {
-    "until": "2027-01-01T23:19:35Z",
-    "environments": [
-      {
-        "os": "windows",
-        "arch": "arm64",
-        "from": "v0.8.1",
-        "commands": [
-          "s"
-        ]
-      }
-    ]
-  },
   "assets": [
     {
       "os": "darwin",
@@ -72,6 +59,25 @@
     {
       "os": "windows",
       "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "zquestz",
+      "repo_name": "s",
+      "repo_id": 50270924,
+      "asset": "s-windows_amd64.zip",
+      "format": "zip",
+      "checksum": "23f67636052c1c605a1719c0b0afba6328e61da08992978ba4f1c89e62980d28",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "s",
+          "src": "s-windows_amd64/s.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
       "type": "github_release",
       "repo_owner": "zquestz",
       "repo_name": "s",
