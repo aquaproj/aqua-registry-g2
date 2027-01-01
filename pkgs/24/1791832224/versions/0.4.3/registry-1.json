@@ -1,18 +1,5 @@
 {
   "published_at": "2026-12-30T15:27:37Z",
-  "pending": {
-    "until": "2027-01-02T17:12:50Z",
-    "environments": [
-      {
-        "os": "windows",
-        "arch": "arm64",
-        "from": "0.4.2",
-        "commands": [
-          "hwatch"
-        ]
-      }
-    ]
-  },
   "assets": [
     {
       "os": "darwin",
@@ -119,6 +106,25 @@
     {
       "os": "windows",
       "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "blacknon",
+      "repo_name": "hwatch",
+      "repo_id": 120421295,
+      "asset": "hwatch-0.4.3.x86_64-pc-windows-msvc.zip",
+      "format": "zip",
+      "checksum": "9dc636b7e49517e6bc4ad17228ea62df844bc107508fe840907090bf5ba7dbf4",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "hwatch",
+          "src": "target/x86_64-pc-windows-msvc/release/hwatch.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
       "type": "github_release",
       "repo_owner": "blacknon",
       "repo_name": "hwatch",
