@@ -1,0 +1,83 @@
+{
+  "assets": [
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "kubernetes",
+      "repo_name": "kubernetes",
+      "repo_id": 20580498,
+      "asset": "kube-proxy",
+      "url": "https://dl.k8s.io/v1.23.2/bin/linux/amd64/kube-proxy",
+      "format": "raw",
+      "checksum": "377594955a9e401a0d873d6198afd4fac3e119e6df678603ad2a66acec704acf",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "kube-proxy",
+          "src": "kube-proxy"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "kubernetes",
+      "repo_name": "kubernetes",
+      "repo_id": 20580498,
+      "asset": "kube-proxy",
+      "url": "https://dl.k8s.io/v1.23.2/bin/linux/arm64/kube-proxy",
+      "format": "raw",
+      "checksum": "0d81b0b73085026289fe2ac95c264577e1d13e487bd7c5c632edebed3d329484",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "kube-proxy",
+          "src": "kube-proxy"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "http",
+      "repo_owner": "kubernetes",
+      "repo_name": "kubernetes",
+      "repo_id": 20580498,
+      "asset": "kube-proxy.exe",
+      "url": "https://dl.k8s.io/v1.23.2/bin/windows/amd64/kube-proxy.exe",
+      "format": "raw",
+      "checksum": "77dcd4df0ad23e4856edb8b510b7d6d7bc72f9bd10bd9e33be8dd7de3e0e7c2c",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "kube-proxy",
+          "src": "kube-proxy.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
+      "type": "http",
+      "repo_owner": "kubernetes",
+      "repo_name": "kubernetes",
+      "repo_id": 20580498,
+      "asset": "kube-proxy.exe",
+      "url": "https://dl.k8s.io/v1.23.2/bin/windows/amd64/kube-proxy.exe",
+      "format": "raw",
+      "checksum": "77dcd4df0ad23e4856edb8b510b7d6d7bc72f9bd10bd9e33be8dd7de3e0e7c2c",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "kube-proxy",
+          "src": "kube-proxy.exe"
+        }
+      ]
+    }
+  ]
+}
