@@ -32,6 +32,19 @@ github_artifact_attestations:
 version_overrides:
   - version_constraint: Version == "v1.2.11"
     no_asset: true
+  # containerd-shim-runc-v2 is from v1.3.0.
+  - version_constraint: Version == "v1.2.14"
+    files:
+      - name: containerd
+        src: bin/{{.FileName}}
+      - name: containerd-shim
+        src: bin/{{.FileName}}
+      - name: containerd-shim-runc-v1
+        src: bin/{{.FileName}}
+      - name: containerd-stress
+        src: bin/{{.FileName}}
+      - name: ctr
+        src: bin/{{.FileName}}
   - version_constraint: semver("> 2.0.0")
     github_artifact_attestations:
       signer_workflow: containerd/containerd/.github/workflows/release.yml
@@ -71,13 +84,22 @@ version_overrides:
         src: bin/{{.FileName}}
       - name: ctr
         src: bin/{{.FileName}}
-  - version_constraint: semver("> 0.2.9")
+  - version_constraint: semver(">= 1.2.0")
     files:
       - name: containerd
         src: bin/{{.FileName}}
       - name: containerd-shim
         src: bin/{{.FileName}}
       - name: containerd-shim-runc-v1
+        src: bin/{{.FileName}}
+      - name: ctr
+        src: bin/{{.FileName}}
+  # containerd-shim-runc-v1 is from v1.2.0.
+  - version_constraint: semver("> 0.2.9")
+    files:
+      - name: containerd
+        src: bin/{{.FileName}}
+      - name: containerd-shim
         src: bin/{{.FileName}}
       - name: ctr
         src: bin/{{.FileName}}
