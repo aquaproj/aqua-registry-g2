@@ -82,6 +82,11 @@ version_overrides:
     files:
       - name: fastfetch
         src: fastfetch-{{.OS}}-{{.Arch}}/usr/bin/fastfetch
+  # Up to 1.5.6 the archive holds bin rather than usr/bin.
+  - version_constraint: semver("<= 1.5.6")
+    files:
+      - name: fastfetch
+        src: '{{.AssetWithoutExt}}/bin/fastfetch'
   - version_constraint: semver("<= 1.7.0")
     files:
       - name: fastfetch
