@@ -1,18 +1,5 @@
 {
   "published_at": "2026-12-31T08:17:22Z",
-  "pending": {
-    "until": "2027-01-03T09:40:13Z",
-    "environments": [
-      {
-        "os": "windows",
-        "arch": "arm64",
-        "from": "v0.5.2",
-        "commands": [
-          "silicon"
-        ]
-      }
-    ]
-  },
   "assets": [
     {
       "os": "darwin",
@@ -141,6 +128,25 @@
     {
       "os": "windows",
       "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "Aloxaf",
+      "repo_name": "silicon",
+      "repo_id": 195663378,
+      "asset": "silicon-v0.6.0-x86_64-pc-windows-msvc.tar.gz",
+      "format": "tar.gz",
+      "checksum": "ddba04b5ad80a74c80b9dcadb813dc2799749dbb53712f3863097cba2b8de8e3",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "silicon",
+          "src": "silicon.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
       "type": "github_release",
       "repo_owner": "Aloxaf",
       "repo_name": "silicon",
