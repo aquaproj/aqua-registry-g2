@@ -16,3 +16,5 @@ version_overrides:
     supported_envs:
       - darwin
       - linux/amd64
+# An _experimental build tied with the ordinary one.
+all_assets_filter: not (Asset contains "_experimental")
