@@ -47,6 +47,156 @@ version_overrides:
               src: '{{.AssetWithoutExt}}/npm.cmd'
             - name: npx
               src: '{{.AssetWithoutExt}}/npx.cmd'
+    # unofficial-builds has no musl build of v19.8.0.
+    - version_constraint: Version == "v19.8.0"
+      url: https://nodejs.org/dist/{{.Version}}/node-{{.Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+      format: tar.gz
+      windows_arm_emulation: true
+      files:
+        - name: corepack
+          src: '{{.AssetWithoutExt}}/bin/corepack'
+        - name: node
+          src: '{{.AssetWithoutExt}}/bin/node'
+        - name: npm
+          src: '{{.AssetWithoutExt}}/bin/npm'
+        - name: npx
+          src: '{{.AssetWithoutExt}}/bin/npx'
+      overrides:
+        - goos: windows
+          format: zip
+          files:
+            - name: corepack
+              src: '{{.AssetWithoutExt}}/corepack.cmd'
+            - name: node
+              src: '{{.AssetWithoutExt}}/node'
+            - name: npm
+              src: '{{.AssetWithoutExt}}/npm.cmd'
+            - name: npx
+              src: '{{.AssetWithoutExt}}/npx.cmd'
+    # Nor of these. They have no darwin/arm64 build and no corepack either.
+    - version_constraint: Version in ["v12.11.0", "v13.9.0", "v13.10.0"]
+      url: https://nodejs.org/dist/{{.Version}}/node-{{.Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+      format: tar.gz
+      windows_arm_emulation: true
+      rosetta2: true
+      files:
+        - name: node
+          src: '{{.AssetWithoutExt}}/bin/node'
+        - name: npm
+          src: '{{.AssetWithoutExt}}/bin/npm'
+        - name: npx
+          src: '{{.AssetWithoutExt}}/bin/npx'
+      overrides:
+        - goos: windows
+          format: zip
+          files:
+            - name: node
+              src: '{{.AssetWithoutExt}}/node'
+            - name: npm
+              src: '{{.AssetWithoutExt}}/npm.cmd'
+            - name: npx
+              src: '{{.AssetWithoutExt}}/npx.cmd'
+    # There is no darwin/arm64 build before v16.0.0.
+    - version_constraint: semver(">= 14.19.0, < 15.0.0")
+      url: https://nodejs.org/dist/{{.Version}}/node-{{.Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+      format: tar.gz
+      windows_arm_emulation: true
+      rosetta2: true
+      files:
+        - name: corepack
+          src: '{{.AssetWithoutExt}}/bin/corepack'
+        - name: node
+          src: '{{.AssetWithoutExt}}/bin/node'
+        - name: npm
+          src: '{{.AssetWithoutExt}}/bin/npm'
+        - name: npx
+          src: '{{.AssetWithoutExt}}/bin/npx'
+      overrides:
+        - goos: linux
+          variants:
+            - key: libc
+              value: glibc
+        - goos: linux
+          goarch: amd64
+          url: https://unofficial-builds.nodejs.org/download/release/{{.Version}}/node-{{.Version}}-linux-{{.Arch}}-musl.tar.gz
+          variants:
+            - key: libc
+              value: musl
+        - goos: windows
+          format: zip
+          files:
+            - name: corepack
+              src: '{{.AssetWithoutExt}}/corepack.cmd'
+            - name: node
+              src: '{{.AssetWithoutExt}}/node'
+            - name: npm
+              src: '{{.AssetWithoutExt}}/npm.cmd'
+            - name: npx
+              src: '{{.AssetWithoutExt}}/npx.cmd'
+    # corepack is from v14.19.0 and v16.9.0.
+    - version_constraint: semver("< 16.0.0")
+      url: https://nodejs.org/dist/{{.Version}}/node-{{.Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+      format: tar.gz
+      windows_arm_emulation: true
+      rosetta2: true
+      files:
+        - name: node
+          src: '{{.AssetWithoutExt}}/bin/node'
+        - name: npm
+          src: '{{.AssetWithoutExt}}/bin/npm'
+        - name: npx
+          src: '{{.AssetWithoutExt}}/bin/npx'
+      overrides:
+        - goos: linux
+          variants:
+            - key: libc
+              value: glibc
+        - goos: linux
+          goarch: amd64
+          url: https://unofficial-builds.nodejs.org/download/release/{{.Version}}/node-{{.Version}}-linux-{{.Arch}}-musl.tar.gz
+          variants:
+            - key: libc
+              value: musl
+        - goos: windows
+          format: zip
+          files:
+            - name: node
+              src: '{{.AssetWithoutExt}}/node'
+            - name: npm
+              src: '{{.AssetWithoutExt}}/npm.cmd'
+            - name: npx
+              src: '{{.AssetWithoutExt}}/npx.cmd'
+    - version_constraint: semver(">= 16.0.0, < 16.9.0")
+      url: https://nodejs.org/dist/{{.Version}}/node-{{.Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
+      format: tar.gz
+      windows_arm_emulation: true
+      files:
+        - name: node
+          src: '{{.AssetWithoutExt}}/bin/node'
+        - name: npm
+          src: '{{.AssetWithoutExt}}/bin/npm'
+        - name: npx
+          src: '{{.AssetWithoutExt}}/bin/npx'
+      overrides:
+        - goos: linux
+          variants:
+            - key: libc
+              value: glibc
+        - goos: linux
+          goarch: amd64
+          url: https://unofficial-builds.nodejs.org/download/release/{{.Version}}/node-{{.Version}}-linux-{{.Arch}}-musl.tar.gz
+          variants:
+            - key: libc
+              value: musl
+        - goos: windows
+          format: zip
+          files:
+            - name: node
+              src: '{{.AssetWithoutExt}}/node'
+            - name: npm
+              src: '{{.AssetWithoutExt}}/npm.cmd'
+            - name: npx
+              src: '{{.AssetWithoutExt}}/npx.cmd'
     - version_constraint: semver("<= 24.10.0")
       url: https://nodejs.org/dist/{{.Version}}/node-{{.Version}}-{{.OS}}-{{.Arch}}.{{.Format}}
       format: tar.gz
