@@ -69,7 +69,7 @@ every ten minutes is triggered every few hours -- and the registry spends no tim
 
 A failure does not end it, because a rate limit or a repository that didn't answer would
 otherwise stop the registry until somebody noticed; a run where `ar2 run` didn't finish in its
-25 minutes is one of those. Five runs in a row that failed or were cancelled do end it, so a
+35 minutes is one of those. Five runs in a row that failed or were cancelled do end it, so a
 breakage that doesn't go away can't keep a failing run going every few minutes. That is said
 once on the monitoring issue, by chain.sh, which runs after a cancelled run as well; the hourly
 retries that fail the same way aren't said again. A run cancelled before it started a job -- the pending run a dispatch replaced --
