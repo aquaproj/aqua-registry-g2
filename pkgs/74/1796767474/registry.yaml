@@ -21,3 +21,5 @@ version_overrides:
       - linux
       - darwin/arm64
       - windows/amd64
+# gridpin_ext and gridpin_sqlite are extensions of DuckDB and SQLite, not the CLI.
+all_assets_filter: not (Asset matches "^gridpin_(ext|sqlite)-")
