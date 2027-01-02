@@ -30,4 +30,5 @@ asset_filters:
     # A -bazel build tied with the ordinary one.
     all_assets_filter: Asset matches "^codex-package-" and not (Asset contains "-bazel")
   - version_constraint: "true"
-    all_assets_filter: Asset matches "^codex-(x86_64|aarch64)-"
+    # A -bundle archive tied with the ordinary one.
+    all_assets_filter: Asset matches "^codex-(x86_64|aarch64)-" and not (Asset contains "-bundle")
