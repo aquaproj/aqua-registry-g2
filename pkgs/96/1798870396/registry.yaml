@@ -1,0 +1,27 @@
+name: zozo123/boat-factory
+type: github_release
+repo_owner: zozo123
+repo_name: boat-factory
+repo_id: 1510609230
+description: Run AI coding agents in boat.dev sandboxes and check their patches in
+  separate sandboxes
+files:
+  - name: boatfactory
+github_artifact_attestations:
+  signer_workflow: zozo123/boat-factory/.github/workflows/release.yml
+version_overrides:
+  - version_constraint: Version == "v0.1.0"
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: semver("> 12.5.0")
+    github_artifact_attestations:
+      signer_workflow: zozo123/boat-factory/.github/workflows/release.yml
+  - version_constraint: semver("> 2.5.2")
+  - version_constraint: semver("<= 2.5.2")
+    supported_envs:
+      - linux
+      - darwin/arm64
+  - version_constraint: "true"
+    github_artifact_attestations:
+      signer_workflow: zozo123/boat-factory/.github/workflows/release.yml
