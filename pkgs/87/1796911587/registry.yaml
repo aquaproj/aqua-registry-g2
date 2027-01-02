@@ -12,4 +12,4 @@ version_overrides:
   - version_constraint: semver("<= 0.5.1")
     no_asset: true
   - version_constraint: "true"
-all_assets_filter: Asset startsWith "netbird_" and not (Asset matches "_signed|\\.pkg$|\\.wasm$")
+all_assets_filter: Asset startsWith "netbird_" and not (Asset matches "_signed|-upx-compressed|\\.pkg$|\\.wasm$")
