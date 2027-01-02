@@ -15,7 +15,7 @@
       "files": [
         {
           "name": "checkip",
-          "src": "checkip"
+          "src": "cmd/checkip-darwin-amd64"
         }
       ]
     },
@@ -34,13 +34,14 @@
       "files": [
         {
           "name": "checkip",
-          "src": "checkip"
+          "src": "cmd/checkip-darwin-amd64"
         }
       ]
     },
     {
       "os": "linux",
       "arch": "amd64",
+      "linked_libc": "static",
       "type": "github_release",
       "repo_owner": "jreisinger",
       "repo_name": "checkip",
@@ -52,25 +53,7 @@
       "files": [
         {
           "name": "checkip",
-          "src": "checkip"
-        }
-      ]
-    },
-    {
-      "os": "linux",
-      "arch": "arm64",
-      "type": "github_release",
-      "repo_owner": "jreisinger",
-      "repo_name": "checkip",
-      "repo_id": 257377038,
-      "asset": "checkip-linux-arm.tar.gz",
-      "format": "tar.gz",
-      "checksum": "de36ca983730f2c73784fe78419a7c132fa82340ff2044f0e6ba6e91c92132a3",
-      "checksum_algorithm": "sha256",
-      "files": [
-        {
-          "name": "checkip",
-          "src": "checkip"
+          "src": "cmd/checkip-linux-amd64"
         }
       ]
     },
@@ -88,7 +71,7 @@
       "files": [
         {
           "name": "checkip",
-          "src": "checkip.exe"
+          "src": "cmd/checkip-windows-amd64"
         }
       ]
     },
@@ -107,7 +90,7 @@
       "files": [
         {
           "name": "checkip",
-          "src": "checkip.exe"
+          "src": "cmd/checkip-windows-amd64"
         }
       ]
     }
