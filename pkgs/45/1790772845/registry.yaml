@@ -28,7 +28,14 @@ version_overrides:
         files:
           - name: hugo
             src: Payload/hugo
-# The releases publish the extended and withdeploy editions beside the standard one, and
-# each Linux build under two names, linux-amd64 and Linux-64bit. The standard edition named
-# for its architecture is the one installed.
-all_assets_filter: not (Asset contains "extended" or Asset contains "withdeploy" or Asset contains "64bit")
+# The releases publish the extended and withdeploy editions beside the standard one. The
+# standard edition is the one installed.
+asset_filters:
+  # Each Linux build is there under two names, linux-amd64 and Linux-64bit. The one named for
+  # its architecture is the one installed.
+  - version_constraint: semver(">= 0.103.0")
+    all_assets_filter: not (Asset contains "extended" or Asset contains "withdeploy" or Asset contains "64bit")
+  # Up to v0.102.3 64bit is the only name of the amd64 builds. ARM is a 32-bit build, which
+  # would be taken for arm64 where there is no ARM64 one.
+  - version_constraint: "true"
+    all_assets_filter: not (Asset contains "extended" or Asset contains "withdeploy" or Asset matches "(?i)[-_]arm([.]|$)")
