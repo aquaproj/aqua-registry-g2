@@ -1,0 +1,15 @@
+name: automatio-co/cli
+type: github_release
+repo_owner: automatio-co
+repo_name: cli
+repo_id: 1517564183
+description: 'Command line tool for Automatio: give tasks to an AI agent, search the
+  web, read pages, take screenshots'
+files:
+  - name: automatio
+github_artifact_attestations:
+  signer_workflow: automatio-co/cli/.github/workflows/release.yml
+version_overrides:
+  - version_constraint: "true"
+    github_artifact_attestations:
+      signer_workflow: automatio-co/cli/.github/workflows/release.yml
