@@ -1,0 +1,22 @@
+name: EmbedHarbor/ehbom
+type: github_release
+repo_owner: EmbedHarbor
+repo_name: ehbom
+repo_id: 1513605987
+description: Validate and repair CycloneDX and SPDX SBOMs offline
+files:
+  - name: ehbom
+    src: ehbom/ehbom
+version_overrides:
+  - version_constraint: Version == "v0.1.0-dev.1"
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: "true"
+    checksum:
+      cosign:
+        opts:
+          - --certificate-identity
+          - https://github.com/EmbedHarbor/ehbom/.github/workflows/packages.yml@refs/heads/main
+          - --certificate-oidc-issuer
+          - https://token.actions.githubusercontent.com
