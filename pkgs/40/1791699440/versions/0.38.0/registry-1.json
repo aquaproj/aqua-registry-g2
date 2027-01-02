@@ -1,41 +1,50 @@
 {
   "published_at": "2026-12-28T18:52:45Z",
-  "pending": {
-    "until": "2026-12-31T19:59:30Z",
-    "environments": [
-      {
-        "os": "darwin",
-        "arch": "amd64",
-        "from": "0.37.26",
-        "commands": [
-          "cargo-make",
-          "makers"
-        ]
-      },
-      {
-        "os": "darwin",
-        "arch": "arm64",
-        "from": "0.37.24",
-        "commands": [
-          "cargo-make",
-          "makers"
-        ]
-      },
-      {
-        "os": "linux",
-        "arch": "amd64",
-        "variants": {
-          "libc": "musl"
-        },
-        "from": "0.37.24",
-        "commands": [
-          "cargo-make",
-          "makers"
-        ]
-      }
-    ]
-  },
   "assets": [
+    {
+      "os": "darwin",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "sagiegurari",
+      "repo_name": "cargo-make",
+      "repo_id": 95217595,
+      "asset": "cargo-make-v0.38.0-x86_64-apple-darwin.zip",
+      "format": "zip",
+      "checksum": "059c047900af3a3ce97f81e725a221fa442ccfa753aaf2af2e54a780befc7131",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "cargo-make",
+          "src": "cargo-make-v0.38.0-x86_64-apple-darwin/cargo-make"
+        },
+        {
+          "name": "makers",
+          "src": "cargo-make-v0.38.0-x86_64-apple-darwin/makers"
+        }
+      ]
+    },
+    {
+      "os": "darwin",
+      "arch": "arm64",
+      "type": "github_release",
+      "repo_owner": "sagiegurari",
+      "repo_name": "cargo-make",
+      "repo_id": 95217595,
+      "asset": "cargo-make-v0.38.0-aarch64-apple-darwin.zip",
+      "format": "zip",
+      "checksum": "2a216f619ab8b7b7ca33b5b548ddff16c85f7dad2736aa672c7997088d919e77",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "cargo-make",
+          "src": "cargo-make-v0.38.0-aarch64-apple-darwin/cargo-make"
+        },
+        {
+          "name": "makers",
+          "src": "cargo-make-v0.38.0-aarch64-apple-darwin/makers"
+        }
+      ]
+    },
     {
       "os": "linux",
       "arch": "amd64",
@@ -49,7 +58,7 @@
       "repo_id": 95217595,
       "asset": "cargo-make-v0.38.0-x86_64-unknown-linux-gnu.zip",
       "format": "zip",
-      "checksum": "0a4855ff1a6af58e20e6fed2a32e2cff7630da1dea1ded287c1013a86ee0946c",
+      "checksum": "f170954c31200bac9ad0efb06f999372688d22d5acb54814b404b5b9f14bc832",
       "checksum_algorithm": "sha256",
       "files": [
         {
@@ -59,6 +68,32 @@
         {
           "name": "makers",
           "src": "cargo-make-v0.38.0-x86_64-unknown-linux-gnu/makers"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "sagiegurari",
+      "repo_name": "cargo-make",
+      "repo_id": 95217595,
+      "asset": "cargo-make-v0.38.0-x86_64-unknown-linux-musl.zip",
+      "format": "zip",
+      "checksum": "f936e42b3aaa6b5a60a003f2dd64a9d2b8f55d6c6767fba9839dd60dde05aa26",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "cargo-make",
+          "src": "cargo-make-v0.38.0-x86_64-unknown-linux-musl/cargo-make"
+        },
+        {
+          "name": "makers",
+          "src": "cargo-make-v0.38.0-x86_64-unknown-linux-musl/makers"
         }
       ]
     },
@@ -75,7 +110,7 @@
       "repo_id": 95217595,
       "asset": "cargo-make-v0.38.0-aarch64-unknown-linux-gnu.zip",
       "format": "zip",
-      "checksum": "bef2ed19449e0eb14c495ef85116ec8ee00c3b504027f24a9c1894c16b8c03fb",
+      "checksum": "663fff2b9a39eaff14b903fa43e05df5aaf82c8a39d517d1b1cbd08cb1cfb880",
       "checksum_algorithm": "sha256",
       "files": [
         {
@@ -97,7 +132,7 @@
       "repo_id": 95217595,
       "asset": "cargo-make-v0.38.0-x86_64-pc-windows-msvc.zip",
       "format": "zip",
-      "checksum": "11fe3ff3d9e1fe08f28d9998e8ef115dfca0b8eb94ee238ba25ccb339e0b74db",
+      "checksum": "f8824fe20009353aada23ccaf7b0fc4bd1658edcff19f5a08ce71a3cc578034c",
       "checksum_algorithm": "sha256",
       "files": [
         {
@@ -120,7 +155,7 @@
       "repo_id": 95217595,
       "asset": "cargo-make-v0.38.0-x86_64-pc-windows-msvc.zip",
       "format": "zip",
-      "checksum": "11fe3ff3d9e1fe08f28d9998e8ef115dfca0b8eb94ee238ba25ccb339e0b74db",
+      "checksum": "f8824fe20009353aada23ccaf7b0fc4bd1658edcff19f5a08ce71a3cc578034c",
       "checksum_algorithm": "sha256",
       "files": [
         {
