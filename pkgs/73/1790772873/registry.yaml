@@ -6,3 +6,5 @@ repo_id: 137724480
 description: Hasura GraphQL Engine CLI
 files:
   - name: hasura
+# cli-ext-hasura is an extension the CLI runs, not the CLI.
+all_assets_filter: not (Asset matches "^cli-ext-")
