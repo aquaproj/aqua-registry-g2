@@ -13,4 +13,4 @@ version_overrides:
   - version_constraint: semver("<= 0.3.1")
     no_asset: true
   - version_constraint: "true"
-all_assets_filter: not (Asset matches "installer") and not (Asset matches "deb")
+all_assets_filter: not (Asset matches "installer") and not (Asset matches "deb") and not (Asset matches "without-jdk")
