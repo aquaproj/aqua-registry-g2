@@ -16,6 +16,17 @@ version_overrides:
   - version_constraint: semver(">= 3.6.0")
   - version_constraint: semver(">= 3.1.0")
     rosetta2: true
+  # There is no Windows build from v2.0.0-beta.1 to v2.0.0, nor a linux/arm64 build before v2.2.0.
+  - version_constraint: Version in ["v2.0.0-beta.1", "v2.0.0-beta.2", "v2.0.0-rc.1", "v2.0.0-rc.2", "v2.0.0"]
+    rosetta2: true
+    supported_envs:
+      - darwin
+      - linux/amd64
+  - version_constraint: Version == "v2.0.0-alpha.5" or semver("< 2.2.0")
+    rosetta2: true
+    supported_envs:
+      - darwin
+      - amd64
   - version_constraint: semver("< 3.1.0")
     rosetta2: true
   - version_constraint: "true"
