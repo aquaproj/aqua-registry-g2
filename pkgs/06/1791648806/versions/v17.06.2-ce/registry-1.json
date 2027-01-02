@@ -20,6 +20,72 @@
       ]
     },
     {
+      "os": "darwin",
+      "arch": "arm64",
+      "rosetta2": true,
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-17.06.2-ce.tgz",
+      "url": "https://download.docker.com/mac/static/stable/x86_64/docker-17.06.2-ce.tgz",
+      "format": "tgz",
+      "checksum": "aa9d9141805890e538aa3a8f91221498df1f3571be96f801f0ba82abc718d2e3",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "docker",
+          "src": "docker/docker"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-17.06.2-ce.tgz",
+      "url": "https://download.docker.com/linux/static/stable/x86_64/docker-17.06.2-ce.tgz",
+      "format": "tgz",
+      "checksum": "a15f62533e773c40029a61784a5a1c5bc7dd21e0beb5402fda109f80e1f2994d",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "docker",
+          "src": "docker/docker"
+        },
+        {
+          "name": "docker-containerd",
+          "src": "docker/docker-containerd"
+        },
+        {
+          "name": "docker-containerd-ctr",
+          "src": "docker/docker-containerd-ctr"
+        },
+        {
+          "name": "docker-containerd-shim",
+          "src": "docker/docker-containerd-shim"
+        },
+        {
+          "name": "docker-init",
+          "src": "docker/docker-init"
+        },
+        {
+          "name": "docker-proxy",
+          "src": "docker/docker-proxy"
+        },
+        {
+          "name": "docker-runc",
+          "src": "docker/docker-runc"
+        },
+        {
+          "name": "dockerd",
+          "src": "docker/dockerd"
+        }
+      ]
+    },
+    {
       "os": "windows",
       "arch": "amd64",
       "type": "http",
