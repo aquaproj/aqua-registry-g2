@@ -24,6 +24,30 @@
       ]
     },
     {
+      "os": "darwin",
+      "arch": "arm64",
+      "rosetta2": true,
+      "type": "http",
+      "repo_owner": "golang",
+      "repo_name": "go",
+      "repo_id": 23096959,
+      "asset": "go1.15.6.darwin-amd64.tar.gz",
+      "url": "https://golang.org/dl/go1.15.6.darwin-amd64.tar.gz",
+      "format": "tar.gz",
+      "checksum": "940a73b45993a3bae5792cf324140dded34af97c548af4864d22fd6d49f3bd9f",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "go",
+          "src": "go/bin/go"
+        },
+        {
+          "name": "gofmt",
+          "src": "go/bin/gofmt"
+        }
+      ]
+    },
+    {
       "os": "linux",
       "arch": "amd64",
       "linked_libc": "glibc",
@@ -74,6 +98,30 @@
     {
       "os": "windows",
       "arch": "amd64",
+      "type": "http",
+      "repo_owner": "golang",
+      "repo_name": "go",
+      "repo_id": 23096959,
+      "asset": "go1.15.6.windows-amd64.zip",
+      "url": "https://golang.org/dl/go1.15.6.windows-amd64.zip",
+      "format": "zip",
+      "checksum": "b7b3808bb072c2bab73175009187fd5a7f20ffe0a31739937003a14c5c4d9006",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "go",
+          "src": "go/bin/go.exe"
+        },
+        {
+          "name": "gofmt",
+          "src": "go/bin/gofmt.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
       "type": "http",
       "repo_owner": "golang",
       "repo_name": "go",
