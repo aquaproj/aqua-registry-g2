@@ -5,29 +5,26 @@ repo_name: zenroom
 repo_id: 112839586
 description: Embedded no-code VM executing human-like language to manipulate data
   and process cryptographic operations
-files:
-  - name: zenroom
-  - name: zencode-exec
 version_overrides:
   - version_constraint: semver("> 5.25.3")
     files:
       - name: zenroom
-        src: zenroom-{{.Arch}}-{{.OS}}/zenroom
+        src: zenroom-x86_64-linux/zenroom
       - name: zencode-exec
-        src: zenroom-{{.Arch}}-{{.OS}}/zencode-exec
+        src: zenroom-x86_64-linux/zencode-exec
     overrides:
       - goos: windows
         files:
           - name: zenroom
-            src: zenroom-{{.OS}}/zenroom
+            src: zenroom-win64/zenroom
           - name: zencode-exec
-            src: zenroom-{{.OS}}/zencode-exec
+            src: zenroom-win64/zencode-exec
       - goos: darwin
         files:
           - name: zenroom
-            src: zenroom-{{.OS}}/zenroom
+            src: zenroom-osx/zenroom
           - name: zencode-exec
-            src: zenroom-{{.OS}}/zencode-exec
+            src: zenroom-osx/zencode-exec
     supported_envs:
       - darwin/arm64
       - linux/amd64
@@ -35,22 +32,22 @@ version_overrides:
   - version_constraint: semver("> 5.25.0")
     files:
       - name: zenroom
-        src: zenroom-{{.Arch}}-{{.OS}}/zenroom
+        src: zenroom-x86_64-linux/zenroom
       - name: zencode-exec
-        src: zenroom-{{.Arch}}-{{.OS}}/zencode-exec
+        src: zenroom-x86_64-linux/zencode-exec
     overrides:
       - goos: windows
         files:
           - name: zenroom
-            src: zenroom-{{.OS}}/zenroom
+            src: zenroom-win64/zenroom
           - name: zencode-exec
-            src: zenroom-{{.OS}}/zencode-exec
+            src: zenroom-win64/zencode-exec
       - goos: darwin
         files:
           - name: zenroom
-            src: zenroom-{{.OS}}/zenroom.command
+            src: zenroom-osx/zenroom.command
           - name: zencode-exec
-            src: zenroom-{{.OS}}/zencode-exec.command
+            src: zenroom-osx/zencode-exec.command
     supported_envs:
       - darwin/arm64
       - linux/amd64
@@ -58,20 +55,27 @@ version_overrides:
   - version_constraint: semver("> 5.10.4")
     files:
       - name: zenroom
-        src: zenroom-{{.OS}}/zenroom
+        src: zenroom-linux/zenroom
       - name: zencode-exec
-        src: zenroom-{{.OS}}/zencode-exec
+        src: zenroom-linux/zencode-exec
     overrides:
+      - goos: windows
+        files:
+          - name: zenroom
+            src: zenroom-win64/zenroom
+          - name: zencode-exec
+            src: zenroom-win64/zencode-exec
       - goos: darwin
         files:
           - name: zenroom
-            src: zenroom-{{.OS}}/zenroom.command
+            src: zenroom-osx/zenroom.command
           - name: zencode-exec
-            src: zenroom-{{.OS}}/zencode-exec.command
+            src: zenroom-osx/zencode-exec.command
     supported_envs:
       - darwin/arm64
       - linux/amd64
       - windows
+  # Up to v5.10.4 the executables are assets of their own.
   - version_constraint: semver("> 4.27.1")
     files:
       - name: zenroom
@@ -92,31 +96,41 @@ version_overrides:
   - version_constraint: "true"
     files:
       - name: zenroom
-        src: zenroom-{{.Arch}}-{{.OS}}/zenroom
+        src: zenroom-x86_64-linux/zenroom
       - name: zencode-exec
-        src: zenroom-{{.Arch}}-{{.OS}}/zencode-exec
+        src: zenroom-x86_64-linux/zencode-exec
     overrides:
       - goos: windows
         files:
           - name: zenroom
-            src: zenroom-{{.OS}}/zenroom
+            src: zenroom-win64/zenroom
           - name: zencode-exec
-            src: zenroom-{{.OS}}/zencode-exec
+            src: zenroom-win64/zencode-exec
       - goos: darwin
         files:
           - name: zenroom
-            src: zenroom-{{.OS}}/zenroom
+            src: zenroom-osx/zenroom
           - name: zencode-exec
-            src: zenroom-{{.OS}}/zencode-exec
+            src: zenroom-osx/zencode-exec
     supported_envs:
       - darwin/arm64
       - linux/amd64
       - windows
+asset_filters:
+  - version_constraint: semver("> 5.10.4")
+    all_assets_filter: Asset in ["zenroom-linux.zip", "zenroom-osx.zip", "zenroom-win64.zip"]
+  - version_constraint: "true"
+    all_assets_filter: Asset in ["zenroom", "zenroom.command", "zenroom.exe"]
+# zenroom is the Linux build, and says no OS in its name.
 asset_rules:
   - envs:
       - linux/amd64
+    filter: Asset in ["zenroom", "zenroom-linux.zip"]
+  - envs:
       - darwin/amd64
       - darwin/arm64
+    filter: Asset in ["zenroom.command", "zenroom-osx.zip"]
+  - envs:
       - windows/amd64
       - windows/arm64
-    filter: Asset matches "^zenroom[.]command([.].+)?$" or Asset matches "^zenroom([.].+)?$"
+    filter: Asset in ["zenroom.exe", "zenroom-win64.zip"]
