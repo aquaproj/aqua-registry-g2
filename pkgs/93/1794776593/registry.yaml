@@ -9,3 +9,15 @@ description: Get (security) info about IP addresses
 supported_envs:
   - darwin
   - amd64
+version_overrides:
+  # The archives of v0.6.0 to v0.6.7 name the executable after the asset.
+  - version_constraint: semver(">= 0.6.0, <= 0.6.7")
+    files:
+      - name: checkip
+        src: cmd/{{.AssetWithoutExt}}
+  - version_constraint: "true"
+asset_filters:
+  # The linux-arm build is 32 bit.
+  - version_constraint: semver(">= 0.6.0, <= 0.6.7")
+    all_assets_filter: not (Asset contains "linux-arm")
+  - version_constraint: "true"
