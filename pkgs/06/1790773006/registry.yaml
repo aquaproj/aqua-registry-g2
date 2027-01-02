@@ -32,6 +32,10 @@ version_overrides:
         files:
           - name: tailscale
             src: Distribution.pkg/Payload/Tailscale.app/Contents/MacOS/Tailscale
+  # Before 1.26 there is no macOS app to download.
+  - version_constraint: semver("< 1.26.0")
+    supported_envs:
+      - linux
   # Before 1.62 the macOS app is published as a zip only.
   - version_constraint: semver("< 1.62.0")
     overrides:
