@@ -11,3 +11,10 @@ overrides:
 files:
   - name: fortio
     src: usr/bin/fortio
+version_overrides:
+  # 0.3.7 is the executable itself, compressed with gzip.
+  - version_constraint: Version == "0.3.7"
+    files:
+      - name: fortio
+        src: '{{.AssetWithoutExt}}'
+  - version_constraint: "true"
