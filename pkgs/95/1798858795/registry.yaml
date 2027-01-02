@@ -1,0 +1,11 @@
+name: awslabs/diagram-as-code
+type: github_release
+repo_owner: awslabs
+repo_name: diagram-as-code
+repo_id: 760955460
+description: Diagram-as-code for AWS architecture
+version_overrides:
+  - version_constraint: "true"
+    files:
+      - name: awsdac
+        src: dist/awsdac-{{.Version}}_{{.OS}}-{{.Arch}}/awsdac
