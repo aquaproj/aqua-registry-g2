@@ -23,4 +23,22 @@ version_overrides:
     checksum:
       cosign:
         enabled: false
+  # The signatures of v2 aren't in the transparency log. They are made with the project's key,
+  # which is still checked; --insecure-ignore-tlog leaves out the log alone.
+  - version_constraint: semver("< 3.0.0-alpha")
+    cosign:
+      opts:
+        - --key
+        - https://raw.githubusercontent.com/ekristen/aws-nuke/refs/tags/{{.Version}}/cosign.pub
+        - --signature
+        - https://github.com/ekristen/aws-nuke/releases/download/{{.Version}}/{{.Asset}}.sig
+        - --insecure-ignore-tlog
+    checksum:
+      cosign:
+        opts:
+          - --key
+          - https://raw.githubusercontent.com/ekristen/aws-nuke/refs/tags/{{.Version}}/cosign.pub
+          - --signature
+          - https://github.com/ekristen/aws-nuke/releases/download/{{.Version}}/checksums.txt.sig
+          - --insecure-ignore-tlog
   - version_constraint: "true"
