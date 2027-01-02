@@ -4,3 +4,6 @@ repo_owner: sqldef
 repo_name: sqldef
 repo_id: 146057993
 description: Idempotent schema management for PostgreSQL
+# The release also holds mssqldef, mysqldef and sqlite3def, and v0.13.23 to
+# v0.17.19 have no psqldef for Windows.
+all_assets_filter: Asset matches "^psqldef_.+_.+[.].+([.].+)?$" or Asset endsWith ".intoto.jsonl"
