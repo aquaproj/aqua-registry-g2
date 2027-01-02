@@ -20,11 +20,18 @@ version_overrides:
       - name: luau-compile
     replacements:
       linux: ubuntu
-  - version_constraint: semver("<= 0.622")
+  - version_constraint: semver("> 0.580")
     files:
       - name: luau
       - name: luau-analyze
       - name: luau-compile
+    replacements:
+      linux: ubuntu
+  # luau-compile is in the archives from 0.581.
+  - version_constraint: semver("<= 0.580")
+    files:
+      - name: luau
+      - name: luau-analyze
     replacements:
       linux: ubuntu
   - version_constraint: "true"
