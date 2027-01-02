@@ -14,6 +14,9 @@ cosign:
     type: github_release
     asset: '{{.Asset}}.sigstore.json'
 version_overrides:
+  # Released without a signature or the key to check one with.
+  - version_constraint: Version in ["v2.17.0-ek.1", "v2.17.0-ek.2", "v2.17.0-ek.3", "v2.17.0-ek.4"]
+    no_asset: true
   - version_constraint: Version in ["v3.0.0-beta.25", "v3.0.0-beta.44", "v3.0.0-beta.56", "v3.46.0", "v3.53.0", "v3.62.1", "v3.63.0", "v3.64.3"]
     no_asset: true
   # Released with goreleaser v2.15.x, which appended the hashes of the checksum file's own
