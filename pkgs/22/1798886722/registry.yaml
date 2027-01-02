@@ -1,0 +1,16 @@
+name: leanprover/lean4
+type: github_release
+repo_owner: leanprover
+repo_name: lean4
+repo_id: 129571436
+description: Lean 4 programming language and theorem prover
+files:
+  - name: lean
+    src: '{{.AssetWithoutExt}}/bin/lean'
+  - name: lake
+    src: '{{.AssetWithoutExt}}/bin/lake'
+version_overrides:
+  - version_constraint: semver("> 4.0.0-rc2")
+  - version_constraint: semver("<= 4.0.0-rc2")
+    error_message: Please use v4.0.0 or later
+  - version_constraint: "true"
