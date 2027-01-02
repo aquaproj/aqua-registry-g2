@@ -1,0 +1,23 @@
+name: br-arruda/xp-mcp-server
+type: github_release
+repo_owner: br-arruda
+repo_name: xp-mcp-server
+repo_id: 1495291590
+description: CLI and local MCP server that keep the backlog of XP work as Markdown
+  files in Git
+files:
+  - name: xp
+github_artifact_attestations:
+  signer_workflow: br-arruda/xp-mcp-server/.github/workflows/ci.yml
+version_overrides:
+  - version_constraint: semver("> 0.16.1")
+    github_artifact_attestations:
+      signer_workflow: br-arruda/xp-mcp-server/.github/workflows/ci.yml
+  - version_constraint: semver("> 0.11.0")
+  - version_constraint: semver("<= 0.11.0")
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: "true"
+    github_artifact_attestations:
+      signer_workflow: br-arruda/xp-mcp-server/.github/workflows/ci.yml
