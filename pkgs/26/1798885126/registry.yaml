@@ -6,10 +6,16 @@ repo_id: 1091126745
 description: Sign in to the AWS CLI and SDKs with Microsoft Entra ID via SAML
 version_overrides:
   - version_constraint: semver("> 2.2.4")
+  # Up to v2.2.4, az2aws-windows-x64.zip is a tar archive, which aqua extracts or not
+  # by chance: the name says zip and the content says tar.
   - version_constraint: semver("> 1.9.3")
     supported_envs:
       - darwin
       - linux
   - version_constraint: semver("<= 1.9.3")
     no_asset: true
+  - version_constraint: "true"
+asset_filters:
+  - version_constraint: semver("> 1.9.3") and semver("<= 2.2.4")
+    all_assets_filter: not (Asset contains "windows")
   - version_constraint: "true"
