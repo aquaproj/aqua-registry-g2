@@ -11,8 +11,17 @@ files:
     src: tart.app/Contents/MacOS/tart
 supported_envs:
   - darwin
+version_overrides:
+  - version_constraint: semver(">= 2.5.0")
+  # Up to v2.4.4 tart is built for arm64 alone.
+  - version_constraint: semver("< 2.5.0")
+    supported_envs:
+      - darwin/arm64
+  - version_constraint: "true"
+# The archive is tart.tar.gz, but for v1.0.1 and v1.0.2, which have tart.zip, and
+# v2.5.0 to v2.23.0, which have one archive for each architecture.
 asset_rules:
   - envs:
       - darwin/amd64
       - darwin/arm64
-    filter: Asset matches "^tart[.]tar[.]gz([.].+)?$"
+    filter: Asset matches "^tart(-(amd|arm)64)?[.](tar[.]gz|zip)([.].+)?$"
