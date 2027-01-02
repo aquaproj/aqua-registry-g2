@@ -31,6 +31,16 @@ version_overrides:
     checksum:
       cosign:
         enabled: false
+  # The executable was tk up to v0.0.18 and gotk up to v0.1.8. The command stays flux, as in
+  # every other version.
+  - version_constraint: semver("<= 0.0.18") or Version startsWith "v0.0.1-"
+    files:
+      - name: flux
+        src: tk
+  - version_constraint: semver("<= 0.1.8")
+    files:
+      - name: flux
+        src: gotk
   - version_constraint: semver("<= 0.25.2")
     files:
       - name: flux
