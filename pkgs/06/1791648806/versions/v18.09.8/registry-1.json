@@ -17,6 +17,119 @@
           "src": "docker/docker"
         }
       ]
+    },
+    {
+      "os": "darwin",
+      "arch": "arm64",
+      "rosetta2": true,
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-18.09.8.tgz",
+      "url": "https://download.docker.com/mac/static/stable/x86_64/docker-18.09.8.tgz",
+      "format": "tgz",
+      "checksum": "74e80600f478bf5dc9d85ba7c3ba5106251df2872bdbe54a1778c1a35a7eb4d6",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "docker",
+          "src": "docker/docker"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-18.09.8.tgz",
+      "url": "https://download.docker.com/linux/static/stable/x86_64/docker-18.09.8.tgz",
+      "format": "tgz",
+      "checksum": "12277eff64363f51ba2f20dd258bdc2c3248022996c0251921193ec6fd179e52",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "containerd",
+          "src": "docker/containerd"
+        },
+        {
+          "name": "containerd-shim",
+          "src": "docker/containerd-shim"
+        },
+        {
+          "name": "ctr",
+          "src": "docker/ctr"
+        },
+        {
+          "name": "docker",
+          "src": "docker/docker"
+        },
+        {
+          "name": "docker-init",
+          "src": "docker/docker-init"
+        },
+        {
+          "name": "docker-proxy",
+          "src": "docker/docker-proxy"
+        },
+        {
+          "name": "dockerd",
+          "src": "docker/dockerd"
+        },
+        {
+          "name": "runc",
+          "src": "docker/runc"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-18.09.8.tgz",
+      "url": "https://download.docker.com/linux/static/stable/aarch64/docker-18.09.8.tgz",
+      "format": "tgz",
+      "checksum": "243f74025612ca940f7c4c151f98a87f87a71da7e6fdce92794401906ddbffc8",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "containerd",
+          "src": "docker/containerd"
+        },
+        {
+          "name": "containerd-shim",
+          "src": "docker/containerd-shim"
+        },
+        {
+          "name": "ctr",
+          "src": "docker/ctr"
+        },
+        {
+          "name": "docker",
+          "src": "docker/docker"
+        },
+        {
+          "name": "docker-init",
+          "src": "docker/docker-init"
+        },
+        {
+          "name": "docker-proxy",
+          "src": "docker/docker-proxy"
+        },
+        {
+          "name": "dockerd",
+          "src": "docker/dockerd"
+        },
+        {
+          "name": "runc",
+          "src": "docker/runc"
+        }
+      ]
     }
   ]
 }

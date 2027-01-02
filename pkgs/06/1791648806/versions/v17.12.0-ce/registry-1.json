@@ -18,6 +18,119 @@
           "src": "docker/docker"
         }
       ]
+    },
+    {
+      "os": "darwin",
+      "arch": "arm64",
+      "rosetta2": true,
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-17.12.0-ce.tgz",
+      "url": "https://download.docker.com/mac/static/stable/x86_64/docker-17.12.0-ce.tgz",
+      "format": "tgz",
+      "checksum": "dc673421e0368c2c970203350a9d0cb739bc498c897e832779369b0b2a9c6192",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "docker",
+          "src": "docker/docker"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-17.12.0-ce.tgz",
+      "url": "https://download.docker.com/linux/static/stable/x86_64/docker-17.12.0-ce.tgz",
+      "format": "tgz",
+      "checksum": "692e1c72937f6214b1038def84463018d8e320c8eaf8530546c84c2f8f9c767d",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "docker",
+          "src": "docker/docker"
+        },
+        {
+          "name": "docker-containerd",
+          "src": "docker/docker-containerd"
+        },
+        {
+          "name": "docker-containerd-ctr",
+          "src": "docker/docker-containerd-ctr"
+        },
+        {
+          "name": "docker-containerd-shim",
+          "src": "docker/docker-containerd-shim"
+        },
+        {
+          "name": "docker-init",
+          "src": "docker/docker-init"
+        },
+        {
+          "name": "docker-proxy",
+          "src": "docker/docker-proxy"
+        },
+        {
+          "name": "docker-runc",
+          "src": "docker/docker-runc"
+        },
+        {
+          "name": "dockerd",
+          "src": "docker/dockerd"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "linked_libc": "static",
+      "type": "http",
+      "repo_owner": "docker",
+      "repo_name": "cli",
+      "asset": "docker-17.12.0-ce.tgz",
+      "url": "https://download.docker.com/linux/static/stable/aarch64/docker-17.12.0-ce.tgz",
+      "format": "tgz",
+      "checksum": "b740a4475205ba8a0eb74262171be91f5a18f75554d5922d8247bf40e551f013",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "docker",
+          "src": "docker/docker"
+        },
+        {
+          "name": "docker-containerd",
+          "src": "docker/docker-containerd"
+        },
+        {
+          "name": "docker-containerd-ctr",
+          "src": "docker/docker-containerd-ctr"
+        },
+        {
+          "name": "docker-containerd-shim",
+          "src": "docker/docker-containerd-shim"
+        },
+        {
+          "name": "docker-init",
+          "src": "docker/docker-init"
+        },
+        {
+          "name": "docker-proxy",
+          "src": "docker/docker-proxy"
+        },
+        {
+          "name": "docker-runc",
+          "src": "docker/docker-runc"
+        },
+        {
+          "name": "dockerd",
+          "src": "docker/dockerd"
+        }
+      ]
     }
   ]
 }
