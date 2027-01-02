@@ -1,0 +1,15 @@
+name: kuma0128/az2aws
+type: github_release
+repo_owner: kuma0128
+repo_name: az2aws
+repo_id: 1091126745
+description: Sign in to the AWS CLI and SDKs with Microsoft Entra ID via SAML
+version_overrides:
+  - version_constraint: semver("> 2.2.4")
+  - version_constraint: semver("> 1.9.3")
+    supported_envs:
+      - darwin
+      - linux
+  - version_constraint: semver("<= 1.9.3")
+    no_asset: true
+  - version_constraint: "true"
