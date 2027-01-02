@@ -30,6 +30,14 @@ supported_envs:
   - darwin/arm64
 version_overrides:
   - version_constraint: semver(">= 4.3.0")
+  # The macOS build of 2.83 LTS is for Intel alone: the arm64 one came with 2.93.0.
+  - version_constraint: semver(">= 2.83.14, < 2.93.0")
+    windows_arm_emulation: true
+    rosetta2: true
+    supported_envs:
+      - linux/amd64
+      - windows
+      - darwin
   # blender-<version>-windows-arm64.zip came with 4.3.0: 4.2 LTS and older ship the x64 zip
   # alone, which Windows on Arm runs under emulation.
   - version_constraint: "true"
