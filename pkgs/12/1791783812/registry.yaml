@@ -8,6 +8,7 @@ url: https://golang.org/dl/go{{trimPrefix "go" .Version}}.{{.OS}}-{{.Arch}}.{{.F
 format: tar.gz
 version_filter: Version startsWith "go" and not (Version contains "rc" or Version contains "beta")
 version_source: github_tag
+version_prefix: go
 overrides:
   - goos: windows
     format: zip
@@ -16,3 +17,21 @@ files:
     src: go/bin/go
   - name: gofmt
     src: go/bin/gofmt
+version_overrides:
+  - version_constraint: semver(">= 1.17")
+  # There is no windows/arm64 build before go1.17.
+  - version_constraint: semver(">= 1.16")
+    windows_arm_emulation: true
+  # Nor a darwin/arm64 build before go1.16.
+  - version_constraint: semver(">= 1.8.5")
+    windows_arm_emulation: true
+    rosetta2: true
+  # Nor a linux/arm64 build before go1.8.5.
+  - version_constraint: semver("< 1.8.5")
+    windows_arm_emulation: true
+    rosetta2: true
+    supported_envs:
+      - darwin
+      - windows
+      - amd64
+  - version_constraint: "true"
