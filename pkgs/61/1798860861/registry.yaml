@@ -1,0 +1,24 @@
+name: kiki-ki/go-qo
+type: github_release
+repo_owner: kiki-ki
+repo_name: go-qo
+repo_id: 1103919843
+description: qo is an interactive TUI tool to query JSON and CSV using SQL
+files:
+  - name: qo
+version_overrides:
+  - version_constraint: semver("> 0.1.3")
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: semver("<= 0.1.3")
+    files:
+      - name: qo
+        src: go-qo
+    supported_envs:
+      - linux
+      - darwin
+  - version_constraint: "true"
+    supported_envs:
+      - linux
+      - darwin
