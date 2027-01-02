@@ -8,7 +8,7 @@ files:
   - name: kcl-language-server
   - name: kclvm_cli
 version_overrides:
-  - version_constraint: "true"
+  - version_constraint: semver(">= 0.4.5")
     files:
       - name: kcl-language-server
         src: kclvm/bin/kcl-language-server
@@ -17,4 +17,35 @@ version_overrides:
     supported_envs:
       - darwin
       - linux
-all_assets_filter: Asset startsWith "kclvm-"
+  # v0.4.5-alpha.2 has kcl-language-server for darwin/arm64 alone, and the versions
+  # before it don't have it.
+  - version_constraint: Version == "v0.4.5-alpha.2"
+    files:
+      - name: kclvm_cli
+        src: kclvm/bin/kclvm_cli
+    overrides:
+      - goos: darwin
+        goarch: arm64
+        files:
+          - name: kcl-language-server
+            src: kclvm/bin/kcl-language-server
+          - name: kclvm_cli
+            src: kclvm/bin/kclvm_cli
+    supported_envs:
+      - darwin
+      - linux
+  - version_constraint: semver("< 0.4.5")
+    files:
+      - name: kclvm_cli
+        src: kclvm/bin/kclvm_cli
+    supported_envs:
+      - darwin
+      - linux
+  - version_constraint: "true"
+asset_filters:
+  # v0.4.6-beta.1 has the archives of v0.4.6 too.
+  - version_constraint: Version == "v0.4.6-beta.1"
+    all_assets_filter: Asset startsWith "kclvm-v0.4.6-beta.1-"
+  # v0.4.4 has archives with plugins too.
+  - version_constraint: "true"
+    all_assets_filter: Asset startsWith "kclvm-" and not (Asset contains "-with-plugin")
