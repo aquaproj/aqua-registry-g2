@@ -38,6 +38,50 @@
       ]
     },
     {
+      "os": "linux",
+      "arch": "amd64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "openai",
+      "repo_name": "codex",
+      "repo_id": 965415649,
+      "asset": "codex-x86_64-unknown-linux-musl.tar.gz",
+      "format": "tar.gz",
+      "checksum": "16779e7b7857508a768a36d7d4e084eec336ec23946ed70a9b09489b8f861190",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "codex",
+          "src": "codex-x86_64-unknown-linux-musl"
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "variants": {
+        "libc": "musl"
+      },
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "openai",
+      "repo_name": "codex",
+      "repo_id": 965415649,
+      "asset": "codex-aarch64-unknown-linux-musl.tar.gz",
+      "format": "tar.gz",
+      "checksum": "1d7e00f2c22c3016b5bcb71c61010947b022a90e2901bc6baafe82256492c767",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "codex",
+          "src": "codex-aarch64-unknown-linux-musl"
+        }
+      ]
+    },
+    {
       "os": "windows",
       "arch": "amd64",
       "type": "github_release",
