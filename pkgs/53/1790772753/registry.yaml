@@ -29,7 +29,13 @@ supported_envs:
   - windows
   - darwin/arm64
 version_overrides:
+  # There is no macOS build for Intel from 5.0.0.
+  - version_constraint: semver(">= 5.0.0")
   - version_constraint: semver(">= 4.3.0")
+    supported_envs:
+      - linux/amd64
+      - windows
+      - darwin
   # The macOS build of 2.83 LTS is for Intel alone: the arm64 one came with 2.93.0.
   - version_constraint: semver(">= 2.83.14, < 2.93.0")
     windows_arm_emulation: true
@@ -42,3 +48,7 @@ version_overrides:
   # alone, which Windows on Arm runs under emulation.
   - version_constraint: "true"
     windows_arm_emulation: true
+    supported_envs:
+      - linux/amd64
+      - windows
+      - darwin
