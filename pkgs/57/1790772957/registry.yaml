@@ -25,6 +25,11 @@ version_overrides:
       - name: bunx
         src: '{{.AssetWithoutExt}}/bun'
         link: bunx
+  # Up to 0.0.36 the assets are the npm packages.
+  - version_constraint: semver("<= 0.0.36")
+    files:
+      - name: bun
+        src: package/bin/bun
   - version_constraint: semver("<= 0.1.4")
     files:
       - name: bun
@@ -39,4 +44,4 @@ version_overrides:
       - name: bunx
         src: '{{.AssetWithoutExt}}/bun'
         link: bunx
-all_assets_filter: not ((Asset matches "profile") or (Asset matches "baseline"))
+all_assets_filter: not ((Asset matches "profile") or (Asset matches "baseline") or (Asset matches "dSYM"))
