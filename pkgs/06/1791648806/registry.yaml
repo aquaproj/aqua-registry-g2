@@ -42,7 +42,7 @@ supported_envs:
   - amd64
 version_overrides:
   - version_constraint: semver(">= 23.0.0")
-  - version_constraint: semver("< 23.0.0")
+  - version_constraint: semver(">= 20.10.6")
     overrides:
       - goos: linux
         files:
@@ -64,6 +64,139 @@ version_overrides:
             src: docker/dockerd
           - name: runc
             src: docker/runc
+      - goos: windows
+        format: zip
+  # There is no darwin/arm64 build before v20.10.6, nor a Windows build from v17.09.1-ce to
+  # v20.10.5.
+  - version_constraint: semver(">= 20.10.0")
+    rosetta2: true
+    supported_envs:
+      - darwin
+      - linux
+    overrides:
+      - goos: linux
+        files:
+          - name: containerd
+            src: docker/containerd
+          - name: containerd-shim
+            src: docker/containerd-shim
+          - name: containerd-shim-runc-v2
+            src: docker/containerd-shim-runc-v2
+          - name: ctr
+            src: docker/ctr
+          - name: docker
+            src: docker/docker
+          - name: docker-init
+            src: docker/docker-init
+          - name: docker-proxy
+            src: docker/docker-proxy
+          - name: dockerd
+            src: docker/dockerd
+          - name: runc
+            src: docker/runc
+  # containerd-shim-runc-v2 is in the archives from v20.10.0.
+  - version_constraint: semver(">= 18.09.0")
+    rosetta2: true
+    supported_envs:
+      - darwin
+      - linux
+    overrides:
+      - goos: linux
+        files:
+          - name: containerd
+            src: docker/containerd
+          - name: containerd-shim
+            src: docker/containerd-shim
+          - name: ctr
+            src: docker/ctr
+          - name: docker
+            src: docker/docker
+          - name: docker-init
+            src: docker/docker-init
+          - name: docker-proxy
+            src: docker/docker-proxy
+          - name: dockerd
+            src: docker/dockerd
+          - name: runc
+            src: docker/runc
+  # Before v18.09.0, containerd and runc have docker's own names. A -ce version is older than
+  # the same version without it.
+  - version_constraint: semver("> 17.09.0")
+    rosetta2: true
+    supported_envs:
+      - darwin
+      - linux
+    overrides:
+      - goos: linux
+        files:
+          - name: docker
+            src: docker/docker
+          - name: docker-containerd
+            src: docker/docker-containerd
+          - name: docker-containerd-ctr
+            src: docker/docker-containerd-ctr
+          - name: docker-containerd-shim
+            src: docker/docker-containerd-shim
+          - name: docker-init
+            src: docker/docker-init
+          - name: docker-proxy
+            src: docker/docker-proxy
+          - name: docker-runc
+            src: docker/docker-runc
+          - name: dockerd
+            src: docker/dockerd
+  - version_constraint: Version == "v17.09.0-ce"
+    rosetta2: true
+    supported_envs:
+      - darwin
+      - linux
+      - windows/amd64
+    overrides:
+      - goos: linux
+        files:
+          - name: docker
+            src: docker/docker
+          - name: docker-containerd
+            src: docker/docker-containerd
+          - name: docker-containerd-ctr
+            src: docker/docker-containerd-ctr
+          - name: docker-containerd-shim
+            src: docker/docker-containerd-shim
+          - name: docker-init
+            src: docker/docker-init
+          - name: docker-proxy
+            src: docker/docker-proxy
+          - name: docker-runc
+            src: docker/docker-runc
+          - name: dockerd
+            src: docker/dockerd
+      - goos: windows
+        format: zip
+  - version_constraint: semver("< 17.09.0")
+    rosetta2: true
+    supported_envs:
+      - darwin
+      - linux/amd64
+      - windows/amd64
+    overrides:
+      - goos: linux
+        files:
+          - name: docker
+            src: docker/docker
+          - name: docker-containerd
+            src: docker/docker-containerd
+          - name: docker-containerd-ctr
+            src: docker/docker-containerd-ctr
+          - name: docker-containerd-shim
+            src: docker/docker-containerd-shim
+          - name: docker-init
+            src: docker/docker-init
+          - name: docker-proxy
+            src: docker/docker-proxy
+          - name: docker-runc
+            src: docker/docker-runc
+          - name: dockerd
+            src: docker/dockerd
       - goos: windows
         format: zip
   - version_constraint: "true"
