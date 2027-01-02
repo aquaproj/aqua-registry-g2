@@ -40,6 +40,25 @@
     },
     {
       "os": "linux",
+      "arch": "amd64",
+      "linked_libc": "static",
+      "type": "github_release",
+      "repo_owner": "schollz",
+      "repo_name": "croc",
+      "repo_id": 107286889,
+      "asset": "croc_4.1.0_Linux-64bit.tar.gz",
+      "format": "tar.gz",
+      "checksum": "2d4b243bb2f150d3b068bf1a4133b8eb45bd7493a4809cfa6ba914af6ef56d0a",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "croc",
+          "src": "croc"
+        }
+      ]
+    },
+    {
+      "os": "linux",
       "arch": "arm64",
       "linked_libc": "static",
       "type": "github_release",
@@ -54,6 +73,43 @@
         {
           "name": "croc",
           "src": "croc"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "type": "github_release",
+      "repo_owner": "schollz",
+      "repo_name": "croc",
+      "repo_id": 107286889,
+      "asset": "croc_4.1.0_Windows-64bit.zip",
+      "format": "zip",
+      "checksum": "fc7c1654d453eb518012f827e23c2d2bd0526899688c6602aa1a5a71e1859eab",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "croc",
+          "src": "croc.exe"
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "windows_arm_emulation": true,
+      "type": "github_release",
+      "repo_owner": "schollz",
+      "repo_name": "croc",
+      "repo_id": 107286889,
+      "asset": "croc_4.1.0_Windows-64bit.zip",
+      "format": "zip",
+      "checksum": "fc7c1654d453eb518012f827e23c2d2bd0526899688c6602aa1a5a71e1859eab",
+      "checksum_algorithm": "sha256",
+      "files": [
+        {
+          "name": "croc",
+          "src": "croc.exe"
         }
       ]
     }
