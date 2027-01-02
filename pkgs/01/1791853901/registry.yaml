@@ -5,11 +5,15 @@ repo_name: faas-cli
 repo_id: 87833671
 description: Official CLI for OpenFaaS
 # The Linux builds are named faas-cli and faas-cli-arm64, with no OS. faas-cli-armhf is 32-bit.
+# Each has its own rule, as 0.8.4 and versions up to 0.4.15-alpha have no arm64 build and
+# faas-cli would be taken for it.
 asset_rules:
   - envs:
       - linux/amd64
+    filter: Asset == "faas-cli"
+  - envs:
       - linux/arm64
-    filter: Asset matches "^faas-cli(-arm64)?$"
+    filter: Asset == "faas-cli-arm64"
 supported_envs:
   - darwin
   - linux
